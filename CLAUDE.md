@@ -56,6 +56,10 @@ npx vercel --yes --name [nom-du-prospect]
 1. `Confort Seven Architecture et Design` → `[NOM COMPLET]`
 2. `Confort Seven` → `[NOM COURT]`
 
+**Nom de projet déjà pris sur Vercel :** Si `--name [nom-du-prospect]` correspond à un nom de projet Vercel déjà utilisé (par un autre compte/organisation), Vercel crée quand même le projet mais l'alias de production prend un suffixe auto-généré (ex. `mobio` → `mobio-one.vercel.app`). Toujours lire l'URL `Aliased` dans la sortie de la commande et l'utiliser telle quelle dans la doc et les livrables — ne pas supposer que l'URL correspond exactement au nom de branche.
+
+**Coordonnées de contact non fournies :** Quand le prospect n'a pas encore donné ses vraies coordonnées, utiliser des placeholders cohérents et les signaler clairement au client : téléphone `+225 07 00 00 00 00`, WhatsApp `2250700000000`, email `contact@[nom-du-prospect].ci`, adresse `Cocody, Abidjan`. Le remplacement se fait ensuite en une seule passe de recherche/remplacement une fois les vraies infos connues.
+
 ## Points de personnalisation — template-immo.html
 
 | Quoi | Comment trouver |
@@ -218,6 +222,7 @@ Un seul bloc à modifier — le JS propage `nom`, `adresse`, liens WhatsApp et c
 | `caliel-consulting` | https://caliel-consulting.vercel.app | compta |
 | `soumko-voyage` | https://soumko-voyage.vercel.app | voyage |
 | `frean-kayeda-juvenal` | https://frean-kayeda-juvenal.vercel.app | archi |
+| `yavo-yapi-guillaume` | https://yavo-yapi-guillaume.vercel.app | archi |
 | `mobio` | https://mobio-one.vercel.app | archi |
 
 ## Vercel config
