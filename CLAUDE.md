@@ -154,41 +154,43 @@ Un seul bloc à modifier — le JS propage les valeurs partout automatiquement.
 
 ## Points de personnalisation — template-voyage.html
 
-**Bloc CONFIG JS centralisé (ligne ~1074 du template) :**
+> Template modernisé (août 2026) : direction « carnet de route » — hero minuit, cartes destinations en **timbres de passeport** (code IATA), section **Omra & Hajj** dédiée, offres en **cartes d'embarquement**, ligne d'itinéraire signature. Polices via Google Fonts `<link>` (Bricolage Grotesque / Newsreader / Space Mono) — plus de fonts base64 inline, fichier ~55 Ko. **Piège CSS connu :** la règle « revealed » doit être `html.js .reveal.in` (et non `.reveal.in`) sinon `html.js .reveal { opacity:0 }` la bat en spécificité et tout le contenu scroll-révélé reste invisible.
+
+**Bloc CONFIG JS centralisé (`const AGENCE`, ligne ~785 du template) :**
 
 ```js
 const AGENCE = {
   nom: "[Nom de l'Agence]",
-  whatsapp: "225XXXXXXXXXX",     // numéro WhatsApp sans + ni espaces
+  whatsapp: "225XXXXXXXXXX",     // format international sans + ni espaces (ex: 2250700000000)
   tel: "+225 XX XX XX XX XX",
   email: "contact@votreagence.ci",
   adresse: "Abidjan, Côte d'Ivoire"
 };
 ```
 
-Un seul bloc à modifier — le JS propage `nom`, `adresse`, liens WhatsApp et contact partout automatiquement.
+Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta), `tel`, `email`, `adresse` (bloc contact + footer) et tous les liens `wa.me` automatiquement.
 
-**Couleurs (variables CSS dans `:root`) :**
+**Couleurs (variables CSS dans `:root`, ligne ~24) :**
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `--ocean` | `#0077B6` | Couleur principale (bleu océan) |
-| `--orange` | `#FF8C42` | CTA et boutons d'action |
-| `--gold` | `#FFB627` | Accents et détails |
-| `--navy` | `#023E73` | Fond hero, nav scrollée |
+| `--ink` | `#14203A` | Bleu minuit — fond hero, bandes sombres, footer |
+| `--sand` | `#F4EDE1` | Parchemin chaud — fond de sections claires, cartes |
+| `--clay` | `#C56B3E` | Terre de Sienne — CTA principaux, ligne d'itinéraire, accents |
+| `--palm` | `#3B6B5A` | Vert oasis sourd — bande Omra & Hajj |
+| `--gold` | `#C6A15B` | Laiton — filets fins, sceaux, eyebrows sur fond sombre |
 
-**Stats codées en dur (ligne ~1135) :**
+**Tableaux de données JS (modifier directement) :**
 
-| Prop `n` | Affichage | Label |
+| Tableau | Ligne ~ | Contenu |
 |---|---|---|
-| `5000` | `+5 000` | Voyageurs satisfaits |
-| `50` | `+50` | Destinations couvertes |
-| `8` | `+8` | Ans d'expérience |
-| `24` | `24h/24` | Assistance 7j/7 |
-
-**Destinations (tableau `destinations` ligne ~1097) :** 8 destinations par défaut (Dubaï, Istanbul, La Mecque, Paris, Bangkok, Marrakech, Le Caire, Maldives) avec prix en FCFA. Modifier directement dans le JS.
-
-**Offres spéciales (tableau `offers` ligne ~1123) :** 3 offres mises en avant. Modifier prix `old`/`now` et contenu `inc[]`.
+| `destinations` | 819 | 8 escales : `code` (IATA), `name`, `country`, `dur`, `price` (FCFA), `promo` (label du sceau ou `""`). Alimente aussi le select du hero et celui du formulaire. |
+| `pilgrimage` | 830 | 3 forfaits Omra/Hajj : `gate`, `name`, `dur`, `inc[]`, `price` (texte libre), `wa` (message), `wide:true` pour la carte pleine largeur. |
+| `services` | 842 | 6 lignes du registre numéroté (`t`, `d`). |
+| `offers` | 851 | 3 cartes d'embarquement : `label`, `featured`, `route`, `name`, `inc[]`, `old`/`now` (FCFA), `seat`, `tarif`. |
+| `stats` | 863 | `pre` (`+` ou ``), `n` (compteur animé), `suf`, `lab`. Défauts : +6 000 · +45 · +12 · 24h/7j. |
+| `testimonials` | 870 | `init`, `name`, `dest`, `txt`. |
+| `steps` | 877 | 4 étapes (`t`, `d`). |
 
 ## Prospects déployés
 
