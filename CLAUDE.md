@@ -220,6 +220,7 @@ Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta),
 | `caliel-consulting` | https://caliel-consulting.vercel.app | compta |
 | `soumko-voyage` | https://soumko-voyage.vercel.app | voyage |
 | `frean-kayeda-juvenal` | https://frean-kayeda-juvenal.vercel.app | archi |
+| `el-khalil-group` | https://el-khalil-group.vercel.app | voyage (modernisé) — coordonnées placeholder |
 
 ## Vercel config
 
