@@ -15,6 +15,7 @@ A multi-template static website system for prospects in Abidjan (Côte d'Ivoire)
 | `templates/template-juridique.html` | Cabinet juridique / Avocat | Cabinet CJ2A — Me ADOU et Associés |
 | `templates/template-compta.html` | Cabinet comptable / Expert-comptable | [Nom du Cabinet] |
 | `templates/template-voyage.html` | Agence de voyage | [Nom de l'Agence] |
+| `templates/template-hotel.html` | Hôtellerie / Hôtel de luxe | [Nom de l'Hôtel] |
 
 ## Branch & deploy workflow
 
@@ -34,6 +35,8 @@ cp templates/template-juridique.html index.html # pour un cabinet juridique / av
 cp templates/template-compta.html index.html    # pour un cabinet comptable
 # OU
 cp templates/template-voyage.html index.html   # pour une agence de voyage
+# OU
+cp templates/template-hotel.html index.html    # pour un hôtel / résidence de luxe
 
 # Modifier index.html (voir points de personnalisation ci-dessous)
 git add index.html
@@ -191,6 +194,51 @@ Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta),
 | `stats` | 863 | `pre` (`+` ou ``), `n` (compteur animé), `suf`, `lab`. Défauts : +6 000 · +45 · +12 · 24h/7j. |
 | `testimonials` | 870 | `init`, `name`, `dest`, `txt`. |
 | `steps` | 877 | 4 étapes (`t`, `d`). |
+
+## Points de personnalisation — template-hotel.html
+
+> Template hôtellerie de luxe (sept. 2026), retravaillé au skill *frontend-design* depuis un export Claude Design. Direction « demeure ivoirienne » : fond **bois iroko** sombre, accent **laiton martelé** unique, deux bandes claires **chaux** pour le rythme, vert **lagune** et terre de **Katiola** utilisés une seule fois chacun. Typo : **Fraunces** (titres) + **Newsreader** (corps) via Google Fonts `<link>` — pas de serif « luxe » cliché, pas d'eyebrow tout-capitale (remplacé par un intertitre italic bas-de-casse + filet laiton), pas de méta pointées (fiches `label / valeur` à la place). Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s) + repère invisible pour le fond du nav. Fichier ~35 Ko.
+>
+> **Piège CSS connu (hérité du voyage) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
+> **Piège scroll :** ne pas remettre `overflow-x: hidden` sur `body` (seulement sur `html`) — sur `body` ça casse `window.scrollY` et le collant du nav sur certains navigateurs/extensions.
+
+**Bloc CONFIG JS centralisé (`const HOTEL`, ligne ~660) :**
+
+```js
+const HOTEL = {
+  nom: "[Nom de l'Hôtel]",
+  whatsapp: "225XXXXXXXXXX",              // format international sans + ni espaces (ex: 2250700000000)
+  tel: "+225 XX XX XX XX XX",
+  email: "reservations@votrehotel.ci",
+  adresse: "Boulevard de la Corniche, Cocody, Abidjan, Côte d'Ivoire"
+};
+```
+
+Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, meta, citations « L'équipe … » / « L'esprit … »), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact + légende carte) et tous les liens `wa.me` automatiquement.
+
+**Couleurs (variables CSS dans `:root`, ligne ~29) :**
+
+| Variable | Valeur | Rôle |
+|---|---|---|
+| `--iroko` | `#211C16` | Bois iroko — fond principal, cartes, footer |
+| `--chaux` | `#EFE9DC` | Mur à la chaux — bandes claires (chambres, avis) |
+| `--laiton` | `#A9803C` | Laiton martelé — accent unique : CTA, filets, chiffres |
+| `--laiton-hi` | `#D8B87C` | Laiton clair — chiffres et prix sur fond sombre |
+| `--lagune` | `#31564E` | Vert lagune — **une seule** bande (citation) + survol liens |
+| `--terre` | `#9C5433` | Poterie de Katiola — **un seul** repère (badge « Populaire ») |
+
+**Tableaux de données JS (modifier directement) :**
+
+| Tableau | Ligne ~ | Contenu |
+|---|---|---|
+| `figures` | 671 | 3 repères sous le hero : `n`, `lab`. Défauts : 1998 · 64 · 5. Ne pas dépasser 3. |
+| `planches` | 678 | 6 légendes de la galerie (mosaïque en planches sépia). Photo réelle : `style="--img:url('…')"` sur la `<figure>`. |
+| `chambres` | 688 | 3 chambres : `nom`, `flag` (badge terre ou `""`), `surface`, `vue`, `lit`, `desc`, `prix`. Photo : `--img` sur `.room__img`. |
+| `forfaits` | 710 | 3 forfaits : `nom`, `sub`, `inc[]`, `prix`. |
+| `services` | 729 | 4 services : `icon` (clé du set `ICONS` : `plate`, `spa`, `waves`, `board`), `nom`, `desc`. |
+| `avis` | 737 | 3 avis : `txt`, `nom`, `ville` (5 étoiles fixes). |
+
+Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:root` (elle se pose au-dessus du dégradé crépuscule).
 
 ## Prospects déployés
 

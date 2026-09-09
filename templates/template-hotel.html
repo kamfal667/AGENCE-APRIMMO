@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Nom de l'Hôtel] — Hôtel 5 étoiles au bord de la lagune à Abidjan | Chambres, suites, séminaires</title>
+<meta name="description" content="[Nom de l'Hôtel], hôtel de luxe face à la baie de Cocody à Abidjan. Chambres et suites, restaurant, spa, piscine à débordement et salle de séminaire. Demande de réservation sur WhatsApp.">
+<meta name="theme-color" content="#211C16">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Nom de l'Hôtel] — L'élégance ivoirienne au bord de la lagune">
+<meta property="og:description" content="Hôtel 5 étoiles à Abidjan : chambres et suites face à la lagune, restaurant, spa, piscine et séminaires. Demande de réservation.">
+<meta property="og:locale" content="fr_FR">
+<!-- TODO: remplacer par l'URL réelle après déploiement -->
+<meta property="og:url" content="https://votrehotel.example">
+<meta property="og:image" content="https://votrehotel.example/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     [Nom de l'Hôtel] — hôtellerie de luxe, Abidjan
+     Palette nommée d'après les matières de la maison :
+     iroko (bois), chaux (murs), laiton (accent), lagune, terre de Katiola.
+     ============================================================ */
+  :root {
+    --iroko:     #211C16;   /* bois iroko sombre — fond principal */
+    --iroko-2:   #2E2820;   /* panneaux surélevés sur fond sombre */
+    --iroko-3:   #3A342A;   /* cartes chambres */
+    --chaux:     #EFE9DC;   /* mur à la chaux — bandes claires */
+    --chaux-2:   #E3DAC6;   /* chaux ombrée — cartes sur bande claire */
+    --laiton:    #A9803C;   /* laiton martelé — accent unique */
+    --laiton-hi: #D8B87C;   /* laiton clair — chiffres sur fond sombre */
+    --lagune:    #31564E;   /* vert lagune — une seule bande + survol */
+    --terre:     #9C5433;   /* poterie de Katiola — un seul repère */
+    --wa:        #25D366;
+
+    --on-dark:      #E9E2D4;
+    --on-dark-mut:  #A79E8B;
+    --on-light:     #2A241C;
+    --on-light-mut: #6B6153;
+
+    --line-dark:  rgba(233,226,212,.16);
+    --line-light: rgba(42,36,28,.14);
+
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body:    "Newsreader", Georgia, "Times New Roman", serif;
+
+    --nav-h: 68px;
+    --shadow: 0 24px 60px -30px rgba(0,0,0,.7);
+
+    /* Photo de couverture : renseigner l'URL puis retirer les commentaires.
+       Ex : --hero-photo: url("hero.jpg"); */
+    /* --hero-photo: url("..."); */
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    overflow-x: hidden;
+  }
+  html.js .reveal { opacity: 0; transform: translateY(20px); }
+  html.js .reveal.in { opacity: 1; transform: none; }
+
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--on-dark);
+    background: var(--iroko);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.08;
+    letter-spacing: -.012em;
+    margin: 0;
+  }
+  p { margin: 0 0 1em; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: color-mix(in srgb, var(--laiton) 40%, transparent); }
+  :focus-visible { outline: 2px solid var(--laiton); outline-offset: 3px; }
+
+  .shell { width: min(1180px, 92vw); margin-inline: auto; }
+  .band  { padding-block: clamp(60px, 8vw, 104px); position: relative; }
+  .band--light { background: var(--chaux); color: var(--on-light); }
+  .band--lagune { background: var(--lagune); color: #F0EDE4; }
+  section { position: relative; }
+
+  /* ---------- reveal (léger, sans IntersectionObserver) ---------- */
+  .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .d1 { transition-delay: .06s; } .d2 { transition-delay: .12s; }
+  .d3 { transition-delay: .18s; } .d4 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+    .hero__name { animation: none !important; }
+    .hero__rule::after { animation: none !important; }
+  }
+
+  /* ---------- chapitre (remplace l'eyebrow tout-capitale) ---------- */
+  .chapitre {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--body); font-style: italic; font-size: 16px;
+    color: var(--laiton); margin: 0 0 22px;
+  }
+  .chapitre::before { content: ""; width: 32px; height: 1px; background: var(--laiton); flex: none; }
+  .band--light .chapitre { color: #916A2C; }
+
+  .sec-head { max-width: 34ch; margin: 0 0 42px; }
+  .sec-head.wide { max-width: 46ch; }
+  .sec-head h2 { font-size: clamp(28px, 4vw, 44px); text-wrap: balance; }
+  .sec-head p { font-size: 18px; color: var(--on-dark-mut); margin: 16px 0 0; }
+  .band--light .sec-head p { color: var(--on-light-mut); }
+
+  /* ---------- boutons ---------- */
+  .btn {
+    --bg: var(--laiton); --fg: #17130D;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    font-family: var(--display); font-weight: 500; font-size: 15px;
+    padding: 14px 26px; border: 0; cursor: pointer; border-radius: 2px;
+    background: var(--bg); color: var(--fg); line-height: 1.15; text-align: center;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .btn svg { width: 17px; height: 17px; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.55); }
+  .btn--laiton:hover { background: #BB9048; }
+  .btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px var(--line-dark); }
+  .band--light .btn--ghost { box-shadow: inset 0 0 0 1px var(--line-light); }
+  .btn--ghost:hover { --bg: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
+  .btn--wa { --bg: var(--wa); --fg: #05331B; }
+  .btn--wa:hover { background: #1FBE5B; }
+  .btn--block { width: 100%; }
+
+  .link-quiet {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-style: italic; color: var(--on-dark-mut);
+    border-bottom: 1px solid var(--line-dark); padding-bottom: 2px;
+    transition: color .2s, border-color .2s;
+  }
+  .link-quiet:hover { color: var(--on-dark); border-color: currentColor; }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
+    display: flex; align-items: center;
+    transition: background .3s ease, box-shadow .3s ease;
+  }
+  header.nav.solid {
+    background: color-mix(in srgb, var(--iroko) 92%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--line-dark);
+  }
+  .nav .shell { display: flex; align-items: center; gap: 22px; }
+  .brand {
+    font-family: var(--display); font-weight: 500; font-size: 21px;
+    letter-spacing: -.01em; color: var(--on-dark); margin-right: auto;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    font-size: 15px; color: var(--on-dark-mut); padding: 8px 12px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--laiton); }
+  .nav-cta { margin-left: 6px; padding: 11px 22px; font-size: 14px; }
+  .hamburger { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
+  .hamburger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--on-dark); transition: .3s; }
+  .hamburger span:nth-child(1) { top: 16px; }
+  .hamburger span:nth-child(2) { top: 22px; }
+  .hamburger span:nth-child(3) { top: 28px; }
+  body.menu-open .hamburger span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+  body.menu-open .hamburger span:nth-child(2) { opacity: 0; }
+  body.menu-open .hamburger span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+  .drawer {
+    position: fixed; inset: var(--nav-h) 0 0 0; z-index: 99;
+    background: var(--iroko); display: flex; flex-direction: column; padding: 24px 7vw;
+    transform: translateY(-10px); opacity: 0; pointer-events: none; transition: .25s;
+  }
+  body.menu-open .drawer { transform: none; opacity: 1; pointer-events: auto; }
+  .drawer a { font-size: 18px; color: var(--on-dark); padding: 16px 2px; border-bottom: 1px solid var(--line-dark); }
+  .drawer .btn { margin-top: 22px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; min-height: 100svh;
+    display: flex; align-items: flex-end;
+    padding: calc(var(--nav-h) + 40px) 0 clamp(44px, 8vw, 88px);
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute; inset: 0; pointer-events: none;
+    /* Crépuscule sur la lagune : dégradés superposés + tissage bogolan discret.
+       Une photo (--hero-photo) se pose au-dessus si elle est renseignée. */
+    background:
+      var(--hero-photo, none),
+      radial-gradient(120% 80% at 78% 22%, rgba(168,87,51,.42), transparent 55%),
+      radial-gradient(90% 60% at 12% 8%, rgba(49,86,78,.5), transparent 60%),
+      linear-gradient(180deg, #2B241B 0%, #241E17 45%, #1B1712 100%);
+    background-size: cover, auto, auto, auto;
+    background-position: center;
+  }
+  .hero__bg::after {
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(233,226,212,.05) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(0deg, rgba(233,226,212,.04) 0 2px, transparent 2px 9px);
+    mask-image: linear-gradient(180deg, transparent 30%, #000 100%);
+  }
+  .hero__scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, var(--iroko) 6%, color-mix(in srgb, var(--iroko) 55%, transparent) 34%, transparent 62%);
+  }
+  .hero__inner { position: relative; max-width: 760px; }
+  .hero__place { font-style: italic; font-size: clamp(16px, 2.2vw, 19px); color: var(--laiton-hi); margin: 0 0 20px; }
+  .hero__name {
+    font-size: clamp(44px, 9vw, 96px); font-weight: 400; line-height: .98;
+    color: #F6F1E6; margin: 0 0 22px;
+  }
+  html.js .hero__name { animation: nameIn 1s cubic-bezier(.2,.7,.2,1) .15s both; }
+  @keyframes nameIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero__lede {
+    font-style: italic; font-size: clamp(18px, 2.4vw, 23px);
+    color: var(--on-dark); max-width: 30ch; margin: 0 0 34px;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+
+  /* ---------- bande chiffres (une seule filet de laiton) ---------- */
+  .figures {
+    position: relative; margin-top: clamp(48px, 8vw, 84px);
+    display: flex; flex-wrap: wrap; gap: clamp(28px, 6vw, 72px);
+    padding-top: 26px;
+  }
+  .hero__rule, .figures::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: var(--line-dark);
+  }
+  .figures::after {
+    content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 64px;
+    background: var(--laiton);
+    animation: ruleIn 1.1s cubic-bezier(.2,.7,.2,1) .5s both;
+  }
+  @keyframes ruleIn { from { width: 0; } to { width: 64px; } }
+  .figure b {
+    display: block; font-family: var(--display); font-weight: 400;
+    font-size: clamp(34px, 5vw, 46px); color: var(--laiton-hi);
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .figure span { display: block; font-style: italic; font-size: 15px; color: var(--on-dark-mut); margin-top: 8px; }
+
+  /* ---------- HISTOIRE ---------- */
+  .histoire { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 7vw, 88px); align-items: start; }
+  .histoire h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 26px; text-wrap: balance; }
+  .histoire p { color: var(--on-dark-mut); margin: 0 0 20px; }
+  .dropcap::first-letter {
+    float: left; font-family: var(--display); font-weight: 400;
+    font-size: 4.6em; line-height: .78; padding: 8px 12px 0 0; color: var(--laiton);
+  }
+  .pull {
+    margin: 30px 0 0; padding-left: 22px; border-left: 2px solid var(--laiton);
+  }
+  .pull p { font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--on-dark); margin: 0 0 10px; }
+  .pull cite { font-style: italic; font-size: 14px; color: var(--on-dark-mut); }
+  /* Fond d'attente des visuels : une trame diagonale + filet laiton, pour que
+     l'emplacement se lise clairement tant qu'aucune photo (--img) n'est posée. */
+  .plate, .planches figure, .map {
+    background:
+      var(--img, none),
+      repeating-linear-gradient(135deg, rgba(216,184,124,.07) 0 2px, transparent 2px 13px),
+      linear-gradient(135deg, #3C362B, #2A251E);
+    background-size: cover, auto, auto;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .plates { display: flex; flex-direction: column; gap: 24px; }
+  .plate {
+    position: relative; border: 6px solid var(--iroko-2); outline: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent);
+    filter: sepia(.16) saturate(.9) contrast(1.03);
+    display: flex; align-items: flex-end; padding: 14px;
+  }
+  .plate:nth-child(1) { aspect-ratio: 4/5; }
+  .plate:nth-child(2) { aspect-ratio: 16/10; margin-left: clamp(20px, 6vw, 52px); }
+  .plate figcaption, .planches figcaption, .map span {
+    font-style: italic; font-size: 12.5px; color: var(--on-dark);
+    background: color-mix(in srgb, var(--iroko) 82%, transparent); padding: 5px 10px;
+  }
+
+  /* ---------- PLANCHES (galerie) ---------- */
+  .planches { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(120px, 15vw, 168px); gap: 10px; }
+  .planches figure {
+    position: relative; overflow: hidden; margin: 0;
+    border: 5px solid var(--iroko-2); outline: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent);
+    filter: sepia(.18) saturate(.85) contrast(1.04);
+    display: flex; align-items: flex-end;
+  }
+  .planches figcaption { width: 100%; }
+  .planches figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .planches figure:nth-child(2) { grid-column: span 2; }
+  .planches figure:nth-child(5) { grid-column: span 2; }
+  .planches figure:nth-child(6) { grid-column: span 2; }
+
+  /* ---------- CHAMBRES ---------- */
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; }
+  .room {
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--line-light); background: var(--chaux-2);
+  }
+  .room.is-flag { border-color: var(--laiton); }
+  .room__img {
+    aspect-ratio: 4/3; position: relative;
+    background: var(--img, linear-gradient(135deg, #d8cdb6, #c6bb9f)) center/cover no-repeat;
+    background-color: #cec3aa;
+  }
+  .room__flag {
+    position: absolute; top: 12px; left: 12px;
+    font-family: var(--display); font-size: 13px; color: #fff;
+    background: var(--terre); padding: 4px 12px;
+  }
+  .room__b { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .room__b h3 { font-size: 23px; color: var(--on-light); }
+  .room__b > p { font-size: 15px; color: var(--on-light-mut); margin: 0; flex: 1; }
+  .spec { margin: 0; display: flex; flex-direction: column; }
+  .spec > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line-light); font-size: 14px; }
+  .spec dt { font-style: italic; color: var(--on-light-mut); margin: 0; }
+  .spec dd { margin: 0; color: var(--on-light); }
+  .room__price {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-top: 16px; border-top: 1px solid var(--line-light);
+  }
+  .room__price b { font-family: var(--display); font-weight: 400; font-size: 22px; color: #8A5F26; font-variant-numeric: tabular-nums; }
+  .room__price span { font-style: italic; font-size: 13px; color: var(--on-light-mut); }
+  .band--light .btn--block { color: #17130D; }
+
+  /* ---------- FORFAITS ---------- */
+  .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
+  .offer {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 30px 26px; background: var(--iroko-2); border-top: 2px solid var(--laiton);
+  }
+  .offer h3 { font-size: 21px; color: var(--on-dark); }
+  .offer > p { font-style: italic; font-size: 14px; color: var(--on-dark-mut); margin: 0; }
+  .offer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .offer li { display: flex; gap: 10px; font-size: 15px; color: var(--on-dark-mut); }
+  .offer li svg { width: 16px; height: 16px; flex: none; color: var(--laiton); margin-top: 4px; }
+  .offer__price { margin-top: auto; padding-top: 14px; font-family: var(--display); font-size: 19px; color: var(--laiton-hi); font-variant-numeric: tabular-nums; }
+
+  /* ---------- CITATION ---------- */
+  .quote { text-align: center; }
+  .quote p {
+    max-width: 22ch; margin: 0 auto; font-family: var(--display); font-style: italic;
+    font-weight: 400; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.35; color: #F3EFE4;
+  }
+  .quote cite { display: block; margin-top: 22px; font-style: italic; font-size: 15px; color: rgba(240,237,228,.7); }
+
+  /* ---------- EXPERIENCE / SERVICES ---------- */
+  .grid-svc {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark);
+  }
+  .svc { background: var(--iroko); padding: 36px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .svc svg { width: 26px; height: 26px; color: var(--laiton); }
+  .svc h3 { font-size: 20px; color: var(--on-dark); }
+  .svc p { font-size: 15px; color: var(--on-dark-mut); margin: 0; }
+
+  /* ---------- AVIS ---------- */
+  .avis { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 34px; }
+  .avis figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .avis .stars { display: flex; gap: 3px; color: var(--laiton); }
+  .avis .stars svg { width: 16px; height: 16px; fill: currentColor; }
+  .avis blockquote { margin: 0; font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.55; color: var(--on-light); }
+  .avis figcaption { font-style: italic; font-size: 14px; color: var(--on-light-mut); }
+
+  /* ---------- CONTACT ---------- */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 64px); }
+  .contact h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 26px; }
+  .map {
+    aspect-ratio: 16/10; border: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent); margin-bottom: 28px;
+    display: flex; align-items: flex-end; padding: 12px;
+  }
+  .coords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .coords li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: var(--on-dark-mut); }
+  .coords svg { width: 19px; height: 19px; flex: none; color: var(--laiton); margin-top: 4px; }
+  .coords a { color: inherit; }
+  .coords a:hover { color: var(--laiton); }
+
+  form.book { display: flex; flex-direction: column; gap: 18px; }
+  form.book h3 { font-size: 23px; color: var(--on-dark); margin: 0 0 4px; }
+  .field label { display: block; font-style: italic; font-size: 14px; color: var(--on-dark-mut); margin-bottom: 7px; }
+  .field input, .field textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--on-dark);
+    background: transparent; border: 1px solid var(--line-dark); border-radius: 2px;
+    padding: 11px 13px;
+  }
+  .field textarea { min-height: 104px; resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--laiton); }
+  .field.err input, .field.err textarea { border-color: var(--terre); }
+
+  /* ---------- FOOTER ---------- */
+  footer.foot { background: var(--iroko); border-top: 1px solid var(--line-dark); padding: 46px 0 34px; }
+  .foot .shell { display: flex; flex-wrap: wrap; gap: 22px 34px; align-items: center; justify-content: space-between; }
+  .foot__brand { font-family: var(--display); font-size: 20px; color: var(--on-dark); }
+  .foot__nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  .foot__nav a { font-size: 14px; color: var(--on-dark-mut); }
+  .foot__nav a:hover { color: var(--laiton); }
+  .foot__social { display: flex; gap: 14px; }
+  .foot__social a { color: var(--on-dark-mut); }
+  .foot__social a:hover { color: var(--laiton); }
+  .foot__copy { font-style: italic; font-size: 13px; color: var(--on-dark-mut); width: 100%; }
+
+  /* ---------- WhatsApp flottant ---------- */
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 90;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--iroko-2); border: 1px solid var(--laiton);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow); transition: transform .18s ease;
+  }
+  .wa-float:hover { transform: translateY(-3px); }
+  .wa-float svg { width: 26px; height: 26px; fill: var(--laiton-hi); }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px);
+    background: var(--iroko-2); color: var(--on-dark); border: 1px solid var(--laiton);
+    padding: 13px 22px; font-style: italic; font-size: 15px; border-radius: 2px;
+    opacity: 0; pointer-events: none; transition: .3s; z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .histoire { grid-template-columns: 1fr; }
+    .plates { flex-direction: row; }
+    .plate:nth-child(2) { margin-left: 0; }
+    .planches { grid-template-columns: repeat(2, 1fr); }
+    .planches figure:nth-child(1) { grid-column: span 2; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .plates { flex-direction: column; }
+    .figures { gap: 22px 40px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="shell">
+      <a href="#hero" class="brand" id="hotelNameNav">[Nom de l'Hôtel]</a>
+      <nav class="nav-links">
+        <a href="#histoire">La maison</a>
+        <a href="#chambres">Chambres</a>
+        <a href="#forfaits">Forfaits</a>
+        <a href="#experience">Expérience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--laiton nav-cta" href="#reservation">Réserver</a>
+      <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="drawer" id="drawer">
+    <a href="#histoire">La maison</a>
+    <a href="#chambres">Chambres &amp; suites</a>
+    <a href="#forfaits">Forfaits</a>
+    <a href="#experience">Expérience</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn--laiton" href="#reservation">Réserver un séjour</a>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__scrim"></div>
+    <div class="shell">
+      <div class="hero__inner">
+        <p class="hero__place">Abidjan, au bord de la lagune</p>
+        <h1 class="hero__name" id="hotelNameHero">[Nom de l'Hôtel]</h1>
+        <p class="hero__lede">L'élégance ivoirienne face à la baie de Cocody, entre raffinement international et savoir-faire local.</p>
+        <div class="hero__actions">
+          <a href="#reservation" class="btn btn--laiton">Réserver un séjour</a>
+          <a href="#histoire" class="link-quiet">Découvrir la maison</a>
+        </div>
+        <div class="figures reveal" id="figures"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTOIRE ===================== -->
+  <section class="band" id="histoire">
+    <div class="shell histoire">
+      <div class="reveal">
+        <p class="chapitre">notre histoire</p>
+        <h2>Une demeure pensée pour l'hospitalité</h2>
+        <p class="dropcap">Ouvert en 1998 face à la baie de Cocody et entièrement repensé en 2023, l'hôtel marie l'architecture des grandes demeures coloniales à un langage contemporain africain. Ses volumes ouverts, ses vérandas et ses jardins suspendus dialoguent avec la lagune, en toute saison.</p>
+        <p>Chaque espace a été façonné avec des artisans ivoiriens : bois iroko, laiton martelé, tissages bogolan et poteries de Katiola composent un décor où le grand luxe international rencontre les savoir-faire locaux.</p>
+        <blockquote class="pull">
+          <p>«&nbsp;Chaque détail raconte une histoire ivoirienne.&nbsp;»</p>
+          <cite id="quoteTeam">— L'équipe de la maison</cite>
+        </blockquote>
+      </div>
+      <div class="plates reveal d1">
+        <figure class="plate"><figcaption>Hall d'accueil &amp; jardin intérieur</figcaption></figure>
+        <figure class="plate"><figcaption>Détail — laiton martelé</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANCHES / GALERIE ===================== -->
+  <section class="band" style="padding-top:0">
+    <div class="shell">
+      <div class="planches reveal" id="planches"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CHAMBRES ===================== -->
+  <section class="band band--light" id="chambres">
+    <div class="shell">
+      <div class="sec-head wide reveal">
+        <p class="chapitre">séjourner</p>
+        <h2>Chambres &amp; suites</h2>
+        <p>Trois univers tournés vers la lagune ou les jardins, pensés pour le repos comme pour le séjour d'affaires.</p>
+      </div>
+      <div class="rooms" id="rooms"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FORFAITS ===================== -->
+  <section class="band" id="forfaits">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <p class="chapitre">forfaits</p>
+        <h2>Séjours pensés pour l'occasion</h2>
+      </div>
+      <div class="offers" id="offers"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CITATION ===================== -->
+  <section class="band band--lagune">
+    <div class="shell quote reveal">
+      <p>«&nbsp;Ici, le luxe se vit au rythme de la lagune, entre raffinement international et âme ivoirienne.&nbsp;»</p>
+      <cite id="quoteSpirit">L'esprit de la maison</cite>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section class="band" id="experience">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <p class="chapitre">l'expérience</p>
+        <h2>Services &amp; instants</h2>
+      </div>
+      <div class="grid-svc reveal" id="services"></div>
+    </div>
+  </section>
+
+  <!-- ===================== AVIS ===================== -->
+  <section class="band band--light">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <p class="chapitre">avis</p>
+        <h2>Ce qu'en disent nos hôtes</h2>
+      </div>
+      <div class="avis reveal" id="avis"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="band" id="contact">
+    <div class="shell contact">
+      <div class="reveal">
+        <p class="chapitre">nous trouver</p>
+        <h2>Localisation &amp; contact</h2>
+        <div class="map"><span id="mapCaption">Carte — [adresse]</span></div>
+        <ul class="coords">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span id="hotelAdresse">[adresse]</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 18l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 2 6a2 2 0 0 1 2-2Z"/></svg>
+            <a id="hotelTel" href="#">[téléphone]</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a id="hotelEmail" href="#">[email]</a>
+          </li>
+        </ul>
+      </div>
+
+      <div id="reservation">
+        <form class="book" id="bookForm" novalidate>
+          <h3>Demande de réservation</h3>
+          <div class="field">
+            <label for="bkNom">Nom complet</label>
+            <input id="bkNom" name="nom" type="text" placeholder="Votre nom" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="bkTel">Téléphone</label>
+            <input id="bkTel" name="tel" type="tel" placeholder="+225 …" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="bkEmail">Email <span style="opacity:.6">(facultatif)</span></label>
+            <input id="bkEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="bkMsg">Dates souhaitées &amp; message</label>
+            <textarea id="bkMsg" name="message" placeholder="Ex : du 12 au 15 novembre, Suite Junior, 2 personnes"></textarea>
+          </div>
+          <button type="submit" class="btn btn--laiton btn--block">Envoyer la demande</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="foot">
+    <div class="shell">
+      <span class="foot__brand" id="hotelNameFoot">[Nom de l'Hôtel]</span>
+      <nav class="foot__nav">
+        <a href="#histoire">La maison</a>
+        <a href="#chambres">Chambres</a>
+        <a href="#forfaits">Forfaits</a>
+        <a href="#experience">Expérience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="foot__social">
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h6"/><path d="M14 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5Z"/></svg></a>
+      </div>
+      <span class="foot__copy">© <span id="year"></span> <span id="hotelNameCopy">[Nom de l'Hôtel]</span>. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flottant -->
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Réserver sur WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.13 1.02-2.42.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.6.82 2.07.89 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.18.29.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.45 1.52.29.15.46.13.63-.08.18-.2.75-.87.95-1.17.2-.29.4-.24.66-.14.27.1 1.72.81 2.02.96.29.15.49.22.56.35.07.13.07.75-.17 1.44z"/></svg>
+  </a>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   CONFIG HÔTEL — à personnaliser puis déployer sur Vercel
+   ============================================================ */
+const HOTEL = {
+  nom: "[Nom de l'Hôtel]",
+  whatsapp: "225XXXXXXXXXX",              // format international sans + ni espaces (ex : 2250700000000)
+  tel: "+225 XX XX XX XX XX",
+  email: "reservations@votrehotel.ci",
+  adresse: "Boulevard de la Corniche, Cocody, Abidjan, Côte d'Ivoire"
+};
+
+/* ============ DATA — modifier directement ============ */
+
+/* Bande de chiffres sous le hero (3 repères, pas plus) */
+const figures = [
+  { n: "1998", lab: "année d'ouverture" },
+  { n: "64",   lab: "chambres & suites" },
+  { n: "5",    lab: "étoiles" }
+];
+
+/* Galerie — 6 planches (légendes) ; --img renseigne la photo */
+const planches = [
+  "Terrasse & lagune",
+  "Restaurant Le Baobab",
+  "Spa Origines",
+  "Piscine à débordement",
+  "Suite présidentielle",
+  "Jardins suspendus"
+];
+
+/* Chambres & suites */
+const chambres = [
+  {
+    nom: "Chambre Deluxe", flag: "",
+    surface: "32 m²", vue: "Jardin", lit: "King size",
+    desc: "Une chambre lumineuse aux matières naturelles, avec espace bureau et balcon privatif.",
+    prix: "85 000 FCFA"
+  },
+  {
+    nom: "Suite Junior", flag: "Populaire",
+    surface: "55 m²", vue: "Lagune", lit: "King size + salon",
+    desc: "Un salon indépendant, une terrasse privée et une vue dégagée sur la baie de Cocody.",
+    prix: "140 000 FCFA"
+  },
+  {
+    nom: "Suite Présidentielle", flag: "",
+    surface: "120 m²", vue: "Panoramique", lit: "King size + majordome",
+    desc: "Le sommet de l'hôtel : terrasse panoramique, salle à manger privée et service de majordome dédié.",
+    prix: "320 000 FCFA"
+  }
+];
+
+/* Forfaits */
+const forfaits = [
+  {
+    nom: "Escapade Romantique", sub: "2 nuits en Suite Junior",
+    inc: ["Champagne à l'arrivée", "Soin duo au spa Origines", "Dîner privé en terrasse"],
+    prix: "Dès 310 000 FCFA"
+  },
+  {
+    nom: "Forfait Affaires", sub: "1 nuit en Chambre Deluxe",
+    inc: ["Petit-déjeuner inclus", "Demi-journée salle Akwaba", "Navette aéroport"],
+    prix: "Dès 120 000 FCFA"
+  },
+  {
+    nom: "Lune de Miel", sub: "3 nuits en Suite Présidentielle",
+    inc: ["Transferts aéroport privés", "Dîner aux chandelles", "Service de majordome"],
+    prix: "Dès 980 000 FCFA"
+  }
+];
+
+/* Services (icône = clé du set SVG ci-dessous) */
+const services = [
+  { icon: "plate",  nom: "Restaurant Le Baobab", desc: "Cuisine ivoirienne revisitée à partir de produits locaux, servie en salle ou en terrasse face à la lagune." },
+  { icon: "spa",    nom: "Spa Origines",         desc: "Rituels de bien-être inspirés des traditions ouest-africaines, soins au karité et à l'huile de baobab." },
+  { icon: "waves",  nom: "Piscine à débordement", desc: "Face à la lagune, bar piscine et transats privés, ouverte du lever au coucher du soleil." },
+  { icon: "board",  nom: "Salle Akwaba",         desc: "200 m² modulables, équipement audiovisuel complet, jusqu'à 150 personnes pour séminaires et réceptions." }
+];
+
+/* Avis clients */
+const avis = [
+  { txt: "Un service impeccable et une attention aux détails rare. La vue sur la lagune depuis la suite est inoubliable.", nom: "Aïcha K.", ville: "Abidjan" },
+  { txt: "Le restaurant Le Baobab mérite le déplacement à lui seul. Cuisine locale sublimée, cadre somptueux.", nom: "Jean-Marc D.", ville: "Paris" },
+  { txt: "Séjour organisé pour notre conférence : salle Akwaba parfaitement équipée, équipe très réactive.", nom: "Fatou S.", ville: "Dakar" }
+];
+
+/* ============ ICÔNES SVG (inline, aucune dépendance) ============ */
+const ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>',
+  star:  '<svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7Z"/></svg>',
+  plate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18M19 3c-1.7 0-3 2.2-3 5s1.3 5 3 5v8"/></svg>',
+  spa:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2.5 3 4 6 4 9a4 4 0 0 1-8 0c0-3 1.5-6 4-9Z"/><path d="M4 14c3 .5 5 2 6.5 4M20 14c-3 .5-5 2-6.5 4"/></svg>',
+  waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2M2 14c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/></svg>',
+  board: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18M4 4v10h16V4M12 14v4m-4 3 4-3 4 3"/></svg>'
+};
+
+/* ============ CONFIG → DOM ============ */
+const waLink = msg => `https://wa.me/${HOTEL.whatsapp}?text=${encodeURIComponent(msg)}`;
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+document.documentElement.classList.add("js");
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* nom de l'hôtel partout */
+  ["hotelNameNav", "hotelNameHero", "hotelNameFoot", "hotelNameCopy"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = HOTEL.nom;
+  });
+  const title = document.querySelector("title");
+  if (title) title.textContent = title.textContent.replace(/\[Nom de l'Hôtel\]/g, HOTEL.nom);
+  document.querySelectorAll("meta[content]").forEach(m => {
+    if (m.content.includes("[Nom de l'Hôtel]")) m.content = m.content.replace(/\[Nom de l'Hôtel\]/g, HOTEL.nom);
+  });
+
+  /* coordonnées */
+  const adr = document.getElementById("hotelAdresse");
+  if (adr) adr.textContent = HOTEL.adresse;
+  const mapCap = document.getElementById("mapCaption");
+  if (mapCap) mapCap.textContent = "Carte — " + HOTEL.adresse;
+  const tel = document.getElementById("hotelTel");
+  if (tel) { tel.textContent = HOTEL.tel; tel.href = "tel:" + HOTEL.tel.replace(/[^+\d]/g, ""); }
+  const mail = document.getElementById("hotelEmail");
+  if (mail) { mail.textContent = HOTEL.email; mail.href = "mailto:" + HOTEL.email; }
+
+  document.getElementById("quoteTeam").textContent = "— L'équipe " + HOTEL.nom;
+  document.getElementById("quoteSpirit").textContent = "L'esprit " + HOTEL.nom;
+
+  const wf = document.getElementById("waFloat");
+  if (wf) wf.href = waLink(`Bonjour, je souhaite des informations pour un séjour à l'hôtel ${HOTEL.nom}.`);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  render();
+  initReveal();
+  initNav();
+  initForm();
+
+  /* le contenu injecté a changé la hauteur : recaler sur l'ancre si besoin */
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  }
+});
+
+/* ============ RENDER ============ */
+function render() {
+  document.getElementById("figures").innerHTML = figures.map(f => `
+    <div class="figure"><b>${escapeHtml(f.n)}</b><span>${escapeHtml(f.lab)}</span></div>`).join("");
+
+  document.getElementById("planches").innerHTML = planches.map(cap => `
+    <figure><figcaption>${escapeHtml(cap)}</figcaption></figure>`).join("");
+
+  document.getElementById("rooms").innerHTML = chambres.map((c, i) => `
+    <article class="room${c.flag ? " is-flag" : ""} reveal d${(i % 3) + 1}">
+      <div class="room__img">${c.flag ? `<span class="room__flag">${escapeHtml(c.flag)}</span>` : ""}</div>
+      <div class="room__b">
+        <h3>${escapeHtml(c.nom)}</h3>
+        <dl class="spec">
+          <div><dt>Surface</dt><dd>${escapeHtml(c.surface)}</dd></div>
+          <div><dt>Vue</dt><dd>${escapeHtml(c.vue)}</dd></div>
+          <div><dt>Lit</dt><dd>${escapeHtml(c.lit)}</dd></div>
+        </dl>
+        <p>${escapeHtml(c.desc)}</p>
+        <div class="room__price"><b>${escapeHtml(c.prix)}</b><span>par nuit</span></div>
+        <a class="btn btn--laiton btn--block" data-wa="Bonjour, je souhaite réserver la ${c.nom} (${c.prix} / nuit).">Réserver</a>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("offers").innerHTML = forfaits.map((f, i) => `
+    <article class="offer reveal d${(i % 3) + 1}">
+      <h3>${escapeHtml(f.nom)}</h3>
+      <p>${escapeHtml(f.sub)}</p>
+      <ul>${f.inc.map(x => `<li>${ICONS.check}<span>${escapeHtml(x)}</span></li>`).join("")}</ul>
+      <div class="offer__price">${escapeHtml(f.prix)}</div>
+      <a class="btn btn--laiton btn--block" data-wa="Bonjour, je suis intéressé(e) par le forfait « ${f.nom} » (${f.sub}).">Réserver</a>
+    </article>`).join("");
+
+  document.getElementById("services").innerHTML = services.map(s => `
+    <div class="svc">${ICONS[s.icon] || ""}<h3>${escapeHtml(s.nom)}</h3><p>${escapeHtml(s.desc)}</p></div>`).join("");
+
+  document.getElementById("avis").innerHTML = avis.map(a => `
+    <figure>
+      <div class="stars">${ICONS.star.repeat(5)}</div>
+      <blockquote>«&nbsp;${escapeHtml(a.txt)}&nbsp;»</blockquote>
+      <figcaption>${escapeHtml(a.nom)} — ${escapeHtml(a.ville)}</figcaption>
+    </figure>`).join("");
+
+  /* liens WhatsApp délégués */
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    if (el.tagName === "A") { el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; }
+    else el.addEventListener("click", () => window.open(waLink(el.dataset.wa), "_blank", "noopener"));
+  });
+}
+
+/* ============ REVEAL ============ */
+function initReveal() {
+  const els = [...document.querySelectorAll(".reveal")];
+  const revealAll = () => els.forEach(el => el.classList.add("in"));
+
+  if (!("IntersectionObserver" in window)) { revealAll(); return; }
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(el => io.observe(el));
+
+  /* filet de sécurité : si rien ne s'est déclenché (scroll capté ailleurs,
+     onglet en arrière-plan…), on montre tout au bout de 2,5 s */
+  setTimeout(revealAll, 2500);
+}
+
+/* ============ NAV ============ */
+function initNav() {
+  const nav = document.getElementById("nav");
+  const burger = document.getElementById("burger");
+
+  /* fond opaque du nav dès qu'on quitte le haut de page — via un repère
+     invisible pour ne pas dépendre des évènements scroll */
+  const sentinel = document.createElement("div");
+  sentinel.style.cssText = "position:absolute;top:40px;left:0;width:1px;height:1px;pointer-events:none";
+  document.body.appendChild(sentinel);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => nav.classList.toggle("solid", !e.isIntersecting))
+      .observe(sentinel);
+  } else {
+    nav.classList.add("solid");
+  }
+  window.addEventListener("scroll", () => nav.classList.toggle("solid", window.scrollY > 40), { passive: true });
+  burger.addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll("#drawer a").forEach(a =>
+    a.addEventListener("click", () => {
+      document.body.classList.remove("menu-open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
+}
+
+/* ============ FORMULAIRE → WhatsApp ============ */
+function initForm() {
+  const form = document.getElementById("bookForm");
+  const toast = document.getElementById("toast");
+  const say = msg => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3400); };
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = form.elements;
+    let ok = true;
+    [...form.querySelectorAll(".field")].forEach(g => g.classList.remove("err"));
+    ["nom", "tel", "message"].forEach(name => {
+      if (!f[name].value.trim()) { f[name].closest(".field").classList.add("err"); ok = false; }
+    });
+    if (f.email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) {
+      f.email.closest(".field").classList.add("err"); ok = false;
+    }
+    if (!ok) { say("Merci de compléter les champs requis"); return; }
+
+    const L = [
+      "Demande de réservation — " + HOTEL.nom, "",
+      "Nom : " + f.nom.value.trim(),
+      "Tél : " + f.tel.value.trim()
+    ];
+    if (f.email.value.trim()) L.push("Email : " + f.email.value.trim());
+    L.push("", "Message : " + f.message.value.trim());
+
+    window.open(waLink(L.join("\n")), "_blank", "noopener");
+    say("Votre demande s'ouvre dans WhatsApp");
+    form.reset();
+  });
+}
+</script>
+
+</body></html>
