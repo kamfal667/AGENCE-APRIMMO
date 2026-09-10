@@ -149,26 +149,63 @@
   }
   @keyframes fly { 0% { left: 4%; } 55% { left: 96%; } 55.01% { opacity: 0; } 60% { opacity: 0; left: 4%; } 65%,100% { opacity: 1; left: 4%; } }
 
-  /* ---------- NAV ---------- */
+  /* ---------- NAV (classique : logo à gauche, liens à droite) ---------- */
   header.nav {
     position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
     display: flex; align-items: center;
     transition: background .3s ease, box-shadow .3s ease;
   }
-  header.nav.solid { background: rgba(244,237,225,.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
-  .nav .shell { display: flex; align-items: center; gap: 20px; }
-  .brand { display: flex; align-items: baseline; gap: 10px; color: #fff; transition: color .3s; }
-  .brand b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
-  .brand i { font-family: var(--mono); font-style: normal; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; opacity: .65; }
-  .nav.solid .brand { color: var(--ink); }
-  .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-  .nav-links a {
-    font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
-    color: rgba(255,255,255,.82); padding: 9px 12px; transition: color .2s;
+  header.nav::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(20,32,58,.6), rgba(20,32,58,0));
+    transition: opacity .3s ease;
   }
-  .nav.solid .nav-links a { color: var(--muted); }
+  header.nav.solid::before { opacity: 0; }
+  header.nav.solid {
+    background: rgba(255,255,255,.93);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line), 0 14px 34px -26px rgba(20,32,58,.55);
+  }
+  .nav .shell { display: flex; align-items: center; }
+
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; transition: color .3s; }
+  .brand__mark {
+    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%;
+    display: grid; place-items: center; color: currentColor;
+    border: 1.5px solid rgba(255,255,255,.45);
+    transition: color .3s, border-color .3s, background .3s;
+  }
+  .brand__mark svg { width: 18px; height: 18px; }
+  .nav.solid .brand__mark { border-color: var(--clay); color: var(--clay); background: rgba(197,107,62,.08); }
+  .brand__txt { display: flex; flex-direction: column; line-height: 1; }
+  .brand__txt b { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+  .brand__txt i {
+    font-family: var(--mono); font-style: normal; font-size: 9.5px;
+    letter-spacing: .18em; text-transform: uppercase; opacity: .68; margin-top: 4px;
+  }
+  .nav.solid .brand { color: var(--ink); }
+
+  .nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+  .nav-links a {
+    position: relative; font-family: var(--display); font-weight: 600; font-size: 14.5px;
+    color: rgba(255,255,255,.86); padding: 8px 15px; transition: color .2s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 15px; right: 15px; bottom: 3px; height: 2px;
+    background: var(--clay); transform: scaleX(0); transform-origin: left;
+    transition: transform .22s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.solid .nav-links a { color: var(--text); }
   .nav-links a:hover { color: var(--clay); }
-  .nav-cta { margin-left: 8px; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta { margin-left: 24px; position: relative; }
+  .nav-cta::before {
+    content: ""; position: absolute; left: -24px; top: 50%; transform: translateY(-50%);
+    width: 1px; height: 26px; background: rgba(255,255,255,.28);
+  }
+  .nav.solid .nav-cta::before { background: var(--line); }
+
   .hamburger { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
   .hamburger span { position: absolute; left: 9px; right: 9px; height: 2px; background: #fff; transition: .3s; }
   .nav.solid .hamburger span { background: var(--ink); }
@@ -195,6 +232,17 @@
     padding-top: calc(var(--nav-h) + 28px); padding-bottom: 56px;
   }
   .hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .hero__photo {
+    position: absolute; inset: 0;
+    background: url("https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1680&q=60&auto=format&fit=crop") center/cover no-repeat;
+    opacity: .26;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,0) 92%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,0) 92%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(108deg, rgba(20,32,58,.9) 0%, rgba(20,32,58,.62) 46%, rgba(20,32,58,.3) 100%);
+  }
   .hero__arc {
     position: absolute; width: 150vmax; height: 150vmax; right: -50vmax; top: -46vmax;
     border-radius: 50%;
@@ -253,36 +301,55 @@
   .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
   .stamp {
     position: relative; background: var(--paper); border: 1px solid var(--line);
-    padding: 24px 22px 22px; overflow: hidden;
+    overflow: hidden; display: flex; flex-direction: column;
     transition: transform .26s cubic-bezier(.2,.7,.2,1), box-shadow .26s;
   }
   .stamp:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .stamp__code { font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: .02em; color: var(--ink); line-height: 1; }
-  .stamp__city { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 0; font-family: var(--display); font-weight: 700; font-size: 18px; }
+  .stamp__img {
+    position: relative; height: 156px; background-size: cover; background-position: center;
+    background-color: var(--ink);
+  }
+  .stamp__img::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,32,58,0) 34%, rgba(20,32,58,.58) 100%);
+  }
+  .stamp__body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .stamp__code {
+    position: absolute; left: 16px; bottom: 11px; z-index: 1; color: #fff;
+    font-family: var(--display); font-weight: 800; font-size: 33px; letter-spacing: .03em;
+    line-height: 1; text-shadow: 0 2px 14px rgba(20,32,58,.5);
+  }
+  .stamp__city { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: var(--display); font-weight: 700; font-size: 18px; }
   .stamp__city span { font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .stamp__rule { height: 1px; background: var(--line); margin: 16px 0 12px; }
+  .stamp__rule { height: 1px; background: var(--line); margin: 14px 0 12px; }
   .stamp__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .stamp__price { margin-top: 4px; font-family: var(--body); font-size: 15px; color: var(--muted); }
   .stamp__price b { font-family: var(--display); font-weight: 800; font-size: 21px; color: var(--text); }
-  .stamp__cta { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+  .stamp__cta { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
   .stamp__cta::after { content: "→"; transition: transform .2s; }
   .stamp:hover .stamp__cta::after { transform: translateX(4px); }
   .stamp__seal {
-    position: absolute; top: 14px; right: 12px; width: 68px; height: 68px;
-    border: 2px solid var(--clay); border-radius: 50%; color: var(--clay);
+    position: absolute; top: 12px; right: 12px; z-index: 1; width: 64px; height: 64px;
+    border: 2px solid #fff; border-radius: 50%; color: #fff;
     display: grid; place-items: center; text-align: center; transform: rotate(-14deg);
     font-family: var(--mono); font-weight: 700; font-size: 9px; letter-spacing: .12em;
-    text-transform: uppercase; opacity: .82;
+    text-transform: uppercase; background: rgba(169,85,45,.62); backdrop-filter: blur(2px);
+    text-shadow: 0 1px 6px rgba(20,32,58,.5);
   }
   .dest-note { margin: 40px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
     text-transform: uppercase; color: var(--muted); }
 
   /* ---------- PILGRIMAGE ---------- */
-  .band--palm { background: var(--palm); color: #fff; }
+  .band--palm {
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(43,79,65,.88), rgba(43,79,65,.93)),
+      url("https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1680&q=55&auto=format&fit=crop") center/cover no-repeat var(--palm);
+  }
   .band--palm::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background: radial-gradient(circle at 88% 12%, rgba(198,161,91,.2), transparent 45%);
+    background: radial-gradient(circle at 88% 12%, rgba(198,161,91,.22), transparent 45%);
   }
   .pilgrim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .pilgrim-lede { grid-column: 1 / -1; font-family: var(--body); font-style: italic; font-size: clamp(18px, 2.4vw, 24px);
@@ -326,7 +393,8 @@
   .pass.featured .pass__stub { border-color: var(--line-ink); }
   .pass.featured .pass__price b { color: #fff; }
   .pass.featured .pass__inc li { color: rgba(255,255,255,.86); }
-  .pass__head { padding: 24px 26px 18px; }
+  .pass__img { height: 128px; background-size: cover; background-position: center; background-color: var(--ink); }
+  .pass__head { padding: 22px 26px 18px; }
   .pass__label { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); }
   .pass__head h3 { font-size: 22px; margin: 10px 0 4px; }
   .pass__route { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
@@ -483,6 +551,10 @@
     .stat-grid { grid-template-columns: 1fr; }
     .stat { border-left: 0; padding-left: 0; }
   }
+  @media (max-width: 400px) {
+    .brand__txt i { display: none; }
+    .brand__mark { width: 34px; height: 34px; }
+  }
 </style>
 </head>
 <body>
@@ -490,7 +562,12 @@
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="shell">
-      <a href="#hero" class="brand"><b id="agenceNameNav">Sahel Voyages</b><i>Abidjan</i></a>
+      <a href="#hero" class="brand" aria-label="Accueil">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>
+        </span>
+        <span class="brand__txt"><b id="agenceNameNav">Sahel Voyages</b><i>Abidjan · Côte d'Ivoire</i></span>
+      </a>
       <nav class="nav-links">
         <a href="#destinations">Destinations</a>
         <a href="#pelerinage">Omra &amp; Hajj</a>
@@ -518,6 +595,7 @@
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="hero">
     <div class="hero__bg">
+      <div class="hero__photo"></div>
       <div class="hero__arc"></div>
       <div class="hero__glow"></div>
       <div class="hero__grain"></div>
@@ -817,14 +895,14 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ============ DATA ============ */
 const destinations = [
-  { code: "DXB", name: "Dubaï",     country: "Émirats A. U.",   dur: "5 j / 4 nuits",  price: 690000,  promo: "Promo" },
-  { code: "IST", name: "Istanbul",  country: "Turquie",         dur: "6 j / 5 nuits",  price: 575000,  promo: "" },
-  { code: "JED", name: "Djeddah",   country: "Arabie Saoudite", dur: "Porte de La Mecque", price: 1150000, promo: "" },
-  { code: "CDG", name: "Paris",     country: "France",          dur: "5 j / 4 nuits",  price: 820000,  promo: "" },
-  { code: "BKK", name: "Bangkok",   country: "Thaïlande",       dur: "7 j / 6 nuits",  price: 980000,  promo: "Promo" },
-  { code: "RAK", name: "Marrakech", country: "Maroc",           dur: "4 j / 3 nuits",  price: 410000,  promo: "Promo" },
-  { code: "CAI", name: "Le Caire",  country: "Égypte",          dur: "6 j / 5 nuits",  price: 560000,  promo: "" },
-  { code: "MLE", name: "Maldives",  country: "Malé",            dur: "7 j / 6 nuits",  price: 1450000, promo: "" }
+  { code: "DXB", name: "Dubaï",     country: "Émirats A. U.",   dur: "5 j / 4 nuits",  price: 690000,  promo: "Promo", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c" },
+  { code: "IST", name: "Istanbul",  country: "Turquie",         dur: "6 j / 5 nuits",  price: 575000,  promo: "",      img: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b" },
+  { code: "JED", name: "Djeddah",   country: "Arabie Saoudite", dur: "Porte de La Mecque", price: 1150000, promo: "",   img: "https://images.unsplash.com/photo-1578895101408-1a36b834405b" },
+  { code: "CDG", name: "Paris",     country: "France",          dur: "5 j / 4 nuits",  price: 820000,  promo: "",      img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34" },
+  { code: "BKK", name: "Bangkok",   country: "Thaïlande",       dur: "7 j / 6 nuits",  price: 980000,  promo: "Promo", img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed" },
+  { code: "RAK", name: "Marrakech", country: "Maroc",           dur: "4 j / 3 nuits",  price: 410000,  promo: "Promo", img: "https://images.unsplash.com/photo-1597212618440-806262de4f6b" },
+  { code: "CAI", name: "Le Caire",  country: "Égypte",          dur: "6 j / 5 nuits",  price: 560000,  promo: "",      img: "https://images.unsplash.com/photo-1539768942893-daf53e448371" },
+  { code: "MLE", name: "Maldives",  country: "Malé",            dur: "7 j / 6 nuits",  price: 1450000, promo: "",      img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8" }
 ];
 
 const pilgrimage = [
@@ -851,13 +929,16 @@ const services = [
 const offers = [
   { label: "Le plus demandé", featured: true, route: "ABJ ✈ JED", name: "Omra Confort",
     inc: ["Vol aller-retour inclus", "Hôtel proche du Haram", "Visa Omra inclus", "Transferts + accompagnateur"],
-    old: 1350000, now: 1150000, seat: "12 jours", tarif: "Tout inclus" },
+    old: 1350000, now: 1150000, seat: "12 jours", tarif: "Tout inclus",
+    img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53" },
   { label: "Meilleure offre", featured: false, route: "ABJ ✈ DXB", name: "Escapade Dubaï VIP",
     inc: ["Vol aller-retour inclus", "Hôtel 5★ + petit-déjeuner", "Visa & assistance", "Excursion désert + dîner"],
-    old: 890000, now: 690000, seat: "5 j / 4 nuits", tarif: "Tout inclus" },
+    old: 890000, now: 690000, seat: "5 j / 4 nuits", tarif: "Tout inclus",
+    img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c" },
   { label: "Nouveau", featured: false, route: "ABJ ✈ MLE", name: "Lune de miel Maldives",
     inc: ["Vol aller-retour inclus", "Villa sur pilotis", "Visa à l'arrivée", "Dîner privé + spa"],
-    old: 1690000, now: 1450000, seat: "7 j / 6 nuits", tarif: "Tout inclus" }
+    old: 1690000, now: 1450000, seat: "7 j / 6 nuits", tarif: "Tout inclus",
+    img: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd" }
 ];
 
 const stats = [
@@ -907,13 +988,17 @@ const $ = s => document.querySelector(s);
 
 $("#destGrid").innerHTML = destinations.map((d, i) => `
   <article class="stamp reveal d${(i % 4) + 1}">
-    ${d.promo ? `<span class="stamp__seal">${d.promo}</span>` : ""}
-    <div class="stamp__code">${d.code}</div>
-    <div class="stamp__city">${d.name} <span>${d.country}</span></div>
-    <div class="stamp__rule"></div>
-    <div class="stamp__meta">${d.dur}</div>
-    <div class="stamp__price">à partir de <b>${fmt(d.price)}</b> FCFA</div>
-    <a class="stamp__cta" data-wa="Bonjour, je souhaite un devis pour ${d.name} (${d.dur}).">Réserver ${d.code}</a>
+    <div class="stamp__img" style="background-image:url('${d.img}?w=560&q=55&auto=format&fit=crop')">
+      ${d.promo ? `<span class="stamp__seal">${d.promo}</span>` : ""}
+      <span class="stamp__code">${d.code}</span>
+    </div>
+    <div class="stamp__body">
+      <div class="stamp__city">${d.name} <span>${d.country}</span></div>
+      <div class="stamp__rule"></div>
+      <div class="stamp__meta">${d.dur}</div>
+      <div class="stamp__price">à partir de <b>${fmt(d.price)}</b> FCFA</div>
+      <a class="stamp__cta" data-wa="Bonjour, je souhaite un devis pour ${d.name} (${d.dur}).">Réserver ${d.code}</a>
+    </div>
   </article>`).join("");
 
 $("#pilgrimGrid").innerHTML = pilgrimage.map((p, i) => `
@@ -936,6 +1021,7 @@ $("#servLedger").innerHTML = services.map((s, i) => `
 
 $("#offGrid").innerHTML = offers.map((o, i) => `
   <article class="pass ${o.featured ? "featured" : ""} reveal d${i + 1}">
+    <div class="pass__img" style="background-image:url('${o.img}?w=680&q=55&auto=format&fit=crop')"></div>
     <div class="pass__head">
       <div class="pass__label">${o.label}</div>
       <h3>${o.name}</h3>

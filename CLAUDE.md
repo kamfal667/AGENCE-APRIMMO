@@ -157,7 +157,11 @@ Un seul bloc à modifier — le JS propage les valeurs partout automatiquement.
 
 ## Points de personnalisation — template-voyage.html
 
-> Template modernisé (août 2026) : direction « carnet de route » — hero minuit, cartes destinations en **timbres de passeport** (code IATA), section **Omra & Hajj** dédiée, offres en **cartes d'embarquement**, ligne d'itinéraire signature. Polices via Google Fonts `<link>` (Bricolage Grotesque / Newsreader / Space Mono) — plus de fonts base64 inline, fichier ~55 Ko. **Piège CSS connu :** la règle « revealed » doit être `html.js .reveal.in` (et non `.reveal.in`) sinon `html.js .reveal { opacity:0 }` la bat en spécificité et tout le contenu scroll-révélé reste invisible.
+> Template modernisé (août 2026) : direction « carnet de route » — hero minuit, cartes destinations en **timbres de passeport** (code IATA), section **Omra & Hajj** dédiée, offres en **cartes d'embarquement**, ligne d'itinéraire signature. Polices via Google Fonts `<link>` (Bricolage Grotesque / Newsreader / Space Mono) — plus de fonts base64 inline, fichier ~65 Ko. **Piège CSS connu :** la règle « revealed » doit être `html.js .reveal.in` (et non `.reveal.in`) sinon `html.js .reveal { opacity:0 }` la bat en spécificité et tout le contenu scroll-révélé reste invisible.
+>
+> **Header (sept. 2026) : refonte « classique ».** `header.nav` = logo rond (SVG avion inline) + nom empilé avec micro-baseline `Abidjan · Côte d'Ivoire` collés **à gauche** (`.brand__mark` + `.brand__txt`), liens `.nav-links` en Bricolage bas-de-casse poussés **à droite** (`margin-left:auto`), filet vertical puis CTA WhatsApp. Transparent sur le hero (dégradé `header.nav::before` pour la lisibilité) → `.solid` blanc au scroll. Rien touché au drawer mobile.
+>
+> **Images libres de droits (Unsplash, hotlink — pas de base64).** URLs `images.unsplash.com/photo-…` avec suffixe `?w=…&q=…&auto=format&fit=crop`. Emplacements : fond hero (`.hero__photo`, calque masqué + `.hero::after` dégradé encre) ; photo en tête de chaque timbre destination (`.stamp__img`, champ `img` du tableau `destinations`, le code IATA passe en incrustation bas-gauche) ; fond de la bande Omra & Hajj (`.band--palm`, double dégradé vert par-dessus la photo de Médine) ; bandeau photo en tête de chaque carte d'embarquement (`.pass__img`, champ `img` du tableau `offers`). Pour changer une photo d'une destination/offre : remplacer l'ID `photo-…` dans le tableau JS ; tester l'URL (HTTP 200) avant de committer.
 
 **Bloc CONFIG JS centralisé (`const AGENCE`, ligne ~785 du template) :**
 
@@ -187,10 +191,10 @@ Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta),
 
 | Tableau | Ligne ~ | Contenu |
 |---|---|---|
-| `destinations` | 819 | 8 escales : `code` (IATA), `name`, `country`, `dur`, `price` (FCFA), `promo` (label du sceau ou `""`). Alimente aussi le select du hero et celui du formulaire. |
+| `destinations` | 819 | 8 escales : `code` (IATA), `name`, `country`, `dur`, `price` (FCFA), `promo` (label du sceau ou `""`), `img` (URL Unsplash de la photo du timbre). Alimente aussi le select du hero et celui du formulaire. |
 | `pilgrimage` | 830 | 3 forfaits Omra/Hajj : `gate`, `name`, `dur`, `inc[]`, `price` (texte libre), `wa` (message), `wide:true` pour la carte pleine largeur. |
 | `services` | 842 | 6 lignes du registre numéroté (`t`, `d`). |
-| `offers` | 851 | 3 cartes d'embarquement : `label`, `featured`, `route`, `name`, `inc[]`, `old`/`now` (FCFA), `seat`, `tarif`. |
+| `offers` | 851 | 3 cartes d'embarquement : `label`, `featured`, `route`, `name`, `inc[]`, `old`/`now` (FCFA), `seat`, `tarif`, `img` (URL Unsplash du bandeau). |
 | `stats` | 863 | `pre` (`+` ou ``), `n` (compteur animé), `suf`, `lab`. Défauts : +6 000 · +45 · +12 · 24h/7j. |
 | `testimonials` | 870 | `init`, `name`, `dest`, `txt`. |
 | `steps` | 877 | 4 étapes (`t`, `d`). |
