@@ -272,7 +272,9 @@ Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:roo
 | `caliel-consulting` | https://caliel-consulting.vercel.app | compta |
 | `soumko-voyage` | https://soumko-voyage.vercel.app | voyage |
 | `frean-kayeda-juvenal` | https://frean-kayeda-juvenal.vercel.app | archi |
-| `el-khalil-group` | https://el-khalil-group.vercel.app | voyage (modernisé) — coordonnées placeholder |
+| `el-khalil-group` | https://el-khalil-group.vercel.app | voyage (header classique + images) — coordonnées placeholder |
+| `way-sarl` | https://way-sarl.vercel.app | voyage (header classique + images) — coordonnées placeholder |
+| `aero-serve-sarl` | https://aero-serve-sarl.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 
 ## Vercel config
 
