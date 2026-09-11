@@ -275,6 +275,7 @@ Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:roo
 | `el-khalil-group` | https://el-khalil-group.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `way-sarl` | https://way-sarl.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `aero-serve-sarl` | https://aero-serve-sarl.vercel.app | voyage (header classique + images) — coordonnées placeholder |
+| `blirox-travels-n-tour` | https://blirox-travels-n-tour.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 
 ## Vercel config
 
