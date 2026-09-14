@@ -328,6 +328,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `blirox-travels-n-tour` | https://blirox-travels-n-tour.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `bal-de-change` | https://bal-de-change.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `evenementiel-demo` | https://evenementiel-demo-amber.vercel.app | événementiel — démo du template, pas un prospect réel, coordonnées placeholder |
+| `tour-d-ivoire` | https://tour-d-ivoire.vercel.app | voyage — coordonnées placeholder |
 
 ## Vercel config
 
