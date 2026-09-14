@@ -323,6 +323,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `aero-serve-sarl` | https://aero-serve-sarl.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `blirox-travels-n-tour` | https://blirox-travels-n-tour.vercel.app | voyage (header classique + images) — coordonnées placeholder |
 | `bal-de-change` | https://bal-de-change.vercel.app | voyage (header classique + images) — coordonnées placeholder |
+| `evenementiel-demo` | https://evenementiel-demo-amber.vercel.app | événementiel — démo du template, pas un prospect réel, coordonnées placeholder |
 
 ## Vercel config
 
