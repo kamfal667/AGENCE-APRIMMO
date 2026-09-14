@@ -16,6 +16,7 @@ A multi-template static website system for prospects in Abidjan (Côte d'Ivoire)
 | `templates/template-compta.html` | Cabinet comptable / Expert-comptable | [Nom du Cabinet] |
 | `templates/template-voyage.html` | Agence de voyage | [Nom de l'Agence] |
 | `templates/template-hotel.html` | Hôtellerie / Hôtel de luxe | [Nom de l'Hôtel] |
+| `templates/template-evenementiel.html` | Agence événementielle | [Nom de l'Agence] |
 
 ## Branch & deploy workflow
 
@@ -37,6 +38,8 @@ cp templates/template-compta.html index.html    # pour un cabinet comptable
 cp templates/template-voyage.html index.html   # pour une agence de voyage
 # OU
 cp templates/template-hotel.html index.html    # pour un hôtel / résidence de luxe
+# OU
+cp templates/template-evenementiel.html index.html # pour une agence événementielle
 
 # Modifier index.html (voir points de personnalisation ci-dessous)
 git add index.html
@@ -243,6 +246,49 @@ Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, 
 | `avis` | 737 | 3 avis : `txt`, `nom`, `ville` (5 étoiles fixes). |
 
 Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:root` (elle se pose au-dessus du dégradé crépuscule).
+
+## Points de personnalisation — template-evenementiel.html
+
+> Template agence événementielle (sept. 2026), conçu au skill *frontend-design*. Direction « nuit de gala » : fond **indigo minuit** sombre pour hero/galerie/contact/footer, sections claires en **lilas pâle** (volontairement pas la crème chaude cliché des designs IA), accent **laiton doré** + **framboise** en couleur unique pour la bande citation. Typo : **Instrument Serif** italique (titres, gros et éditorial) + **Manrope** (corps) via Google Fonts `<link>`. Hero en deux colonnes (contenu / collage photo) au lieu du hero plein cadre des autres templates. **Vraies photos Unsplash** (pas de placeholders) sur le hero, la section « à propos », les 6 cartes de services et la galerie « réalisations » — toutes vérifiées HTTP 200 avant intégration. Aucune vidéo hotlinkée : pas de source fiable et durable trouvée pour un fond vidéo libre de droits, remplacé par une légère animation confettis en CSS dans le hero. Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s).
+>
+> **Piège CSS connu (hérité du voyage/hôtel) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
+> **Piège galerie :** les `<figure>` de `.galerie` contiennent un `<img>` **et** un `<figcaption>` — l'`<img>` doit être `position:absolute;inset:0` (retiré du flux flex), sinon les deux enfants se partagent l'espace en `flex-direction:row` et la légende se retrouve écrasée dans une colonne étroite.
+
+**Bloc CONFIG JS centralisé (`const AGENCE`, ligne ~660) :**
+
+```js
+const AGENCE = {
+  nom: "[Nom de l'Agence]",
+  whatsapp: "225XXXXXXXXXX",     // format international sans + ni espaces (ex : 2250700000000)
+  tel: "+225 XX XX XX XX XX",
+  email: "contact@votreagence.ci",
+  adresse: "Cocody, Abidjan, Côte d'Ivoire"
+};
+```
+
+Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, meta, citations), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact + légende carte) et tous les liens `wa.me` automatiquement.
+
+**Couleurs (variables CSS dans `:root`) :**
+
+| Variable | Valeur | Rôle |
+|---|---|---|
+| `--minuit` | `#170F26` | Indigo-noir — hero, galerie, contact, footer |
+| `--voile` | `#F6EFF7` | Lilas pâle — fond des sections claires |
+| `--or` | `#C6963C` | Laiton doré — accent, prix, chiffres |
+| `--framboise` | `#C42A61` | Framboise — **une seule** bande (citation) |
+
+**Tableaux de données JS (modifier directement) :**
+
+| Tableau | Contenu |
+|---|---|
+| `figures` | 3 repères sous le hero : `n`, `lab`. Défauts : 180+ événements · 12 000+ invités · 9 ans. |
+| `services` | 6 cartes avec photo : `nom`, `desc`, `img` (URL Unsplash). |
+| `galerie` | 6 photos « réalisations » : `cap` (légende), `img` (URL Unsplash). |
+| `formules` | 3 formules : `nom`, `flag` (badge or ou `""`), `sub`, `inc[]`, `prix`. |
+| `etapes` | 4 étapes du processus (`t`, `d`) — vraie séquence, numérotée 01-04. |
+| `avis` | 3 avis : `txt`, `nom`, `ville` (5 étoiles fixes). |
+
+Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`) : URLs codées dans `render()`, à remplacer directement par leur `id`.
 
 ## Prospects déployés
 
