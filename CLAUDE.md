@@ -330,6 +330,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `evenementiel-demo` | https://evenementiel-demo-amber.vercel.app | événementiel — démo du template, pas un prospect réel, coordonnées placeholder |
 | `tour-d-ivoire` | https://tour-d-ivoire.vercel.app | voyage — coordonnées placeholder |
 | `group-dim` | https://group-dim.vercel.app | voyage — coordonnées placeholder |
+| `cerveau-bleu` | https://cerveau-bleu.vercel.app | événementiel — coordonnées placeholder |
 
 ## Vercel config
 
