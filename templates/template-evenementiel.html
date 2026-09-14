@@ -228,6 +228,7 @@
     inset: 0 14% 0 0; aspect-ratio: 4/5; height: 100%; width: auto; max-width: none;
     transform: rotate(-2.4deg);
   }
+  .hero__video { object-fit: cover; width: 100%; background: var(--minuit-2); }
   .hero__img--b {
     right: 0; bottom: -6%; width: 46%; aspect-ratio: 5/4;
     transform: rotate(3deg);
@@ -281,11 +282,22 @@
   .svc__b p { font-size: 15px; color: var(--on-light-mut); margin: 0; }
 
   /* ---------- GALERIE ---------- */
-  .galerie { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(120px, 15vw, 172px); gap: 10px; }
-  .galerie figure {
-    position: relative; margin: 0; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-end;
+  .galerie-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 34px; }
+  .tab {
+    font-family: var(--corps); font-weight: 600; font-size: 14px; color: var(--on-dark-mut);
+    background: transparent; border: 1px solid var(--line-dark); border-radius: 999px;
+    padding: 9px 19px; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
   }
+  .tab:hover { color: var(--on-dark); border-color: var(--or-clair); }
+  .tab.active { background: var(--or); border-color: var(--or); color: #241605; }
+
+  .galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .galerie figure {
+    position: relative; margin: 0; overflow: hidden; aspect-ratio: 4/5;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .galerie figure.is-hidden { display: none; }
   .galerie figure img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     transition: transform .5s cubic-bezier(.2,.7,.2,1);
@@ -293,15 +305,11 @@
   .galerie figure:hover img { transform: scale(1.06); }
   .galerie figure::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(11,6,20,.68) 0%, transparent 46%);
+    background: linear-gradient(to top, rgba(11,6,20,.78) 0%, transparent 55%);
   }
-  .galerie figcaption { position: relative; z-index: 1; color: #fff; font-size: 13.5px; font-weight: 600; padding: 14px; }
-  .galerie figure:nth-child(1) { grid-column: span 3; grid-row: span 2; }
-  .galerie figure:nth-child(2) { grid-column: span 3; }
-  .galerie figure:nth-child(3) { grid-column: span 3; }
-  .galerie figure:nth-child(4) { grid-column: span 2; }
-  .galerie figure:nth-child(5) { grid-column: span 2; }
-  .galerie figure:nth-child(6) { grid-column: span 2; }
+  .galerie figcaption { position: relative; z-index: 1; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .galerie figcaption .cat { font-size: 11.5px; font-weight: 700; color: var(--or-clair); }
+  .galerie figcaption .cap { font-size: 14.5px; font-weight: 600; }
 
   /* ---------- FORMULES ---------- */
   .formules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
@@ -407,6 +415,9 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+    .galerie { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 980px) {
     .hero__grid { grid-template-columns: 1fr; min-height: auto; padding-top: 20px; }
     .hero__visual { order: -1; height: clamp(280px, 70vw, 420px); }
@@ -418,7 +429,6 @@
     .nav-cta { display: none; }
     .hamburger { display: block; }
     .galerie { grid-template-columns: repeat(2, 1fr); }
-    .galerie figure:nth-child(1), .galerie figure:nth-child(2), .galerie figure:nth-child(3) { grid-column: span 2; }
     .contact { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
@@ -473,7 +483,7 @@
       </div>
       <div class="hero__visual reveal d1">
         <div class="confetti"><span style="left:8%;top:12%;animation-delay:0s"></span><span style="left:72%;top:6%;animation-delay:1.4s"></span><span style="left:40%;top:0%;animation-delay:2.6s"></span><span style="left:88%;top:34%;animation-delay:.8s"></span><span style="left:20%;top:60%;animation-delay:2s"></span><span style="left:60%;top:70%;animation-delay:3.4s"></span></div>
-        <div class="hero__img hero__img--a" id="heroImgA"></div>
+        <video class="hero__img hero__img--a hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
         <div class="hero__img hero__img--b" id="heroImgB"></div>
       </div>
     </div>
@@ -514,10 +524,12 @@
   <!-- ===================== RÉALISATIONS ===================== -->
   <section class="band band--dark" id="realisations">
     <div class="shell">
-      <div class="sec-head reveal">
+      <div class="sec-head wide reveal">
         <p class="chapitre">nos réalisations</p>
         <h2>Quelques instants qu'on nous a confiés</h2>
+        <p>Mariages, corporate, anniversaires, lancements : un aperçu par type d'événement.</p>
       </div>
+      <div class="galerie-tabs reveal" id="galerieTabs"></div>
       <div class="galerie reveal" id="galerieGrid"></div>
     </div>
   </section>
@@ -674,14 +686,38 @@ const services = [
   { nom: "Traiteur & coordination jour-J", desc: "Un chef d'orchestre sur place du premier invité au dernier service, pour que vous restiez dans l'instant.", img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=70&auto=format&fit=crop" }
 ];
 
-/* Galerie « réalisations » — 6 photos avec légende */
+/* Vidéo de fond du hero (silencieuse, en boucle) + image de secours si elle ne charge pas */
+const HERO_VIDEO = "https://cdn.coverr.co/videos/coverr-family-waving-sparklers-around-4496/720p.mp4";
+const HERO_VIDEO_POSTER = "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=70&auto=format&fit=crop";
+
+/* Catégories de la galerie « réalisations » (pour les onglets de filtre) */
+const GALERIE_CATS = [
+  { key: "tous",          label: "Tous" },
+  { key: "mariages",      label: "Mariages" },
+  { key: "corporate",     label: "Corporate" },
+  { key: "anniversaires", label: "Anniversaires" },
+  { key: "soirees",       label: "Soirées" },
+  { key: "decoration",    label: "Décoration" },
+  { key: "traiteur",      label: "Traiteur" }
+];
+
+/* Galerie « réalisations » — une photo par événement, classée par catégorie(s) */
 const galerie = [
-  { cap: "Mariage en pleine lumière", img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=70&auto=format&fit=crop" },
-  { cap: "Réception & retrouvailles",  img: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=900&q=70&auto=format&fit=crop" },
-  { cap: "Ambiance DJ",                img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900&q=70&auto=format&fit=crop" },
-  { cap: "Soirée de lancement",        img: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&q=70&auto=format&fit=crop" },
-  { cap: "Showroom & exposition",      img: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=700&q=70&auto=format&fit=crop" },
-  { cap: "Réception en plein air",     img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&q=70&auto=format&fit=crop" }
+  { cap: "Mariage en pleine lumière",     cats: ["mariages"],               img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Table d'exception",             cats: ["mariages", "decoration"], img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Réception & retrouvailles",     cats: ["mariages", "traiteur"],   img: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Arche florale sur mesure",      cats: ["mariages", "decoration"], img: "https://images.unsplash.com/photo-1587271636175-90d58cdad458?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Assemblée générale",            cats: ["corporate"],              img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Séminaire d'entreprise",        cats: ["corporate"],              img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Conférence produit",            cats: ["corporate"],              img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Bal du soir",                   cats: ["decoration", "corporate"],img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Ambiance DJ",                   cats: ["soirees"],                img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Nuit de gala",                  cats: ["soirees"],                img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=70&auto=format&fit=crop" },
+  { cap: "Soirée de lancement",           cats: ["soirees", "corporate"],   img: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&q=70&auto=format&fit=crop" },
+  { cap: "Showroom & exposition",         cats: ["corporate", "soirees"],   img: "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=700&q=70&auto=format&fit=crop" },
+  { cap: "Réception en plein air",        cats: ["anniversaires", "soirees"], img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700&q=70&auto=format&fit=crop" },
+  { cap: "Anniversaire haut en couleur",  cats: ["anniversaires"],          img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&q=70&auto=format&fit=crop" },
+  { cap: "Service à table",               cats: ["traiteur"],               img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=70&auto=format&fit=crop" }
 ];
 
 /* Formules */
@@ -766,6 +802,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   initNav();
   initForm();
+  initGalerie();
 
   if (location.hash) {
     const t = document.querySelector(location.hash);
@@ -778,9 +815,18 @@ function render() {
   document.getElementById("figures").innerHTML = figures.map(f => `
     <div class="figure"><b>${escapeHtml(f.n)}</b><span>${escapeHtml(f.lab)}</span></div>`).join("");
 
-  const heroA = document.getElementById("heroImgA");
+  const heroVideo = document.getElementById("heroVideo");
   const heroB = document.getElementById("heroImgB");
-  if (heroA) heroA.style.backgroundImage = `url('https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=72&auto=format&fit=crop')`;
+  if (heroVideo) {
+    heroVideo.setAttribute("poster", HERO_VIDEO_POSTER);
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      heroVideo.removeAttribute("autoplay");
+    } else {
+      heroVideo.src = HERO_VIDEO;
+      heroVideo.play().catch(() => {}); // lecture bloquée par le navigateur : le poster reste affiché
+    }
+  }
   if (heroB) heroB.style.backgroundImage = `url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700&q=72&auto=format&fit=crop')`;
 
   const storyA = document.getElementById("storyImgA");
@@ -796,8 +842,15 @@ function render() {
       <div class="svc__b"><h3>${escapeHtml(s.nom)}</h3><p>${escapeHtml(s.desc)}</p></div>
     </article>`).join("");
 
+  document.getElementById("galerieTabs").innerHTML = GALERIE_CATS.map(c => `
+    <button class="tab${c.key === "tous" ? " active" : ""}" data-cat="${c.key}" type="button">${escapeHtml(c.label)}</button>`).join("");
+
+  const catLabel = key => (GALERIE_CATS.find(c => c.key === key) || {}).label || key;
   document.getElementById("galerieGrid").innerHTML = galerie.map(g => `
-    <figure><img src="${g.img}" alt="${escapeHtml(g.cap)}" loading="lazy"><figcaption>${escapeHtml(g.cap)}</figcaption></figure>`).join("");
+    <figure data-cats="${g.cats.join(" ")}">
+      <img src="${g.img}" alt="${escapeHtml(g.cap)}" loading="lazy">
+      <figcaption><span class="cat">${escapeHtml(catLabel(g.cats[0]))}</span><span class="cap">${escapeHtml(g.cap)}</span></figcaption>
+    </figure>`).join("");
 
   document.getElementById("formulesGrid").innerHTML = formules.map((f, i) => `
     <article class="formule${f.flag ? " is-flag" : ""} reveal d${(i % 3) + 1}">
@@ -845,6 +898,21 @@ function initReveal() {
   els.forEach(el => io.observe(el));
 
   setTimeout(revealAll, 2500);
+}
+
+/* ============ GALERIE (filtre par catégorie) ============ */
+function initGalerie() {
+  const tabs = [...document.querySelectorAll("#galerieTabs .tab")];
+  const figs = [...document.querySelectorAll("#galerieGrid figure")];
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const cat = tab.dataset.cat;
+    figs.forEach(f => {
+      const show = cat === "tous" || f.dataset.cats.split(" ").includes(cat);
+      f.classList.toggle("is-hidden", !show);
+    });
+  }));
 }
 
 /* ============ NAV ============ */
