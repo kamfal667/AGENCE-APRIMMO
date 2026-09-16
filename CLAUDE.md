@@ -333,6 +333,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `cerveau-bleu` | https://cerveau-bleu.vercel.app | événementiel — coordonnées placeholder |
 | `koba-groupe` | https://koba-groupe.vercel.app | événementiel — coordonnées placeholder |
 | `lamaisondumaroc` | https://lamaisondumaroc.vercel.app | événementiel — coordonnées placeholder |
+| `belle-surprise-events` | https://belle-surprise-events.vercel.app | événementiel — coordonnées placeholder |
 
 ## Vercel config
 
