@@ -334,6 +334,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `koba-groupe` | https://koba-groupe.vercel.app | événementiel — coordonnées placeholder |
 | `lamaisondumaroc` | https://lamaisondumaroc.vercel.app | événementiel — coordonnées placeholder |
 | `belle-surprise-events` | https://belle-surprise-events.vercel.app | événementiel — coordonnées placeholder |
+| `allure-divine-event` | https://allure-divine-event.vercel.app | événementiel — coordonnées placeholder |
 
 ## Vercel config
 
