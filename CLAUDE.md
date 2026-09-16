@@ -332,6 +332,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `group-dim` | https://group-dim.vercel.app | voyage — coordonnées placeholder |
 | `cerveau-bleu` | https://cerveau-bleu.vercel.app | événementiel — coordonnées placeholder |
 | `koba-groupe` | https://koba-groupe.vercel.app | événementiel — coordonnées placeholder |
+| `lamaisondumaroc` | https://lamaisondumaroc.vercel.app | événementiel — coordonnées placeholder |
 
 ## Vercel config
 
