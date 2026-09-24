@@ -16,7 +16,9 @@ A multi-template static website system for prospects in Abidjan (Côte d'Ivoire)
 | `templates/template-compta.html` | Cabinet comptable / Expert-comptable | [Nom du Cabinet] |
 | `templates/template-voyage.html` | Agence de voyage | [Nom de l'Agence] |
 | `templates/template-hotel.html` | Hôtellerie / Hôtel de luxe | [Nom de l'Hôtel] |
-| `templates/template-evenementiel.html` | Agence événementielle | [Nom de l'Agence] |
+| `templates/template-evenementiel.html` | Agence événementielle (legacy) | [Nom de l'Agence] |
+
+> **Agences événementielles / sites événementiels (mariages, cérémonies, corporate) : depuis sept. 2026, nouveau prospect = skill Site Immersif, pas `template-evenementiel.html`.** Voir [Agences événementielles — nouveau workflow](#agences-événementielles--nouveau-workflow-skill-site-immersif) plus bas. `template-evenementiel.html` reste dans `templates/` pour référence et pour les prospects déjà déployés dessus (`evenementiel-demo`, `cerveau-bleu`, `koba-groupe`, `lamaisondumaroc`, `belle-surprise-events`, `allure-divine-event`) — ne pas le copier pour un nouveau prospect événementiel.
 
 ## Branch & deploy workflow
 
@@ -39,7 +41,8 @@ cp templates/template-voyage.html index.html   # pour une agence de voyage
 # OU
 cp templates/template-hotel.html index.html    # pour un hôtel / résidence de luxe
 # OU
-cp templates/template-evenementiel.html index.html # pour une agence événementielle
+# OU (agence événementielle / mariages / cérémonies — NE PAS cp template-evenementiel.html) :
+# voir "Agences événementielles — nouveau workflow (skill Site Immersif)" plus bas
 
 # Modifier index.html (voir points de personnalisation ci-dessous)
 git add index.html
@@ -247,8 +250,10 @@ Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, 
 
 Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:root` (elle se pose au-dessus du dégradé crépuscule).
 
-## Points de personnalisation — template-evenementiel.html
+## Points de personnalisation — template-evenementiel.html (legacy)
 
+> **Ce template n'est plus utilisé pour les nouveaux prospects événementiels** (voir section suivante). Conservé pour référence et pour les prospects déjà déployés dessus (`evenementiel-demo`, `cerveau-bleu`, `koba-groupe`, `lamaisondumaroc`, `belle-surprise-events`, `allure-divine-event`).
+>
 > Template agence événementielle (sept. 2026), conçu au skill *frontend-design*. Direction « nuit de gala » : fond **indigo minuit** sombre pour hero/galerie/contact/footer, sections claires en **lilas pâle** (volontairement pas la crème chaude cliché des designs IA), accent **laiton doré** + **framboise** en couleur unique pour la bande citation. Typo : **Instrument Serif** italique (titres, gros et éditorial) + **Manrope** (corps) via Google Fonts `<link>`. Hero en deux colonnes (contenu / cadre visuel) au lieu du hero plein cadre des autres templates. **Vraies photos Unsplash** (pas de placeholders) sur l'à propos, les 6 cartes de services et la galerie « réalisations » — toutes vérifiées HTTP 200 avant intégration. Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s).
 >
 > **Vidéo de fond en hero :** `<video autoplay muted loop playsinline>` hotlinkée depuis `cdn.coverr.co` (Coverr — libre de droits, licence disponible sur coverr.co/license), pas de clé API ni de dépendance : l'URL directe suffit (`https://cdn.coverr.co/videos/<slug>/720p.mp4`, confirmée avec `curl -r 0-1` → `Content-Range` + `video/mp4`, taille ~2-5 Mo). `poster` = photo Unsplash de secours, affichée si la vidéo ne charge pas ou si `prefers-reduced-motion: reduce` (l'attribut `autoplay` est alors retiré en JS). Pour changer la vidéo : remplacer `HERO_VIDEO` (et `HERO_VIDEO_POSTER`) en tête du bloc DATA — tester d'abord l'URL avec `curl -r 0-1 -D-` (doit renvoyer `content-type: video/mp4`).
@@ -294,6 +299,25 @@ Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, 
 
 Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`) : URLs codées dans `render()`, à remplacer directement par leur `id`.
 
+## Agences événementielles — nouveau workflow (skill Site Immersif)
+
+**Depuis sept. 2026, c'est la base pour TOUT nouveau prospect événementiel** (agence événementielle, organisateur de mariages/cérémonies, événementiel corporate…) — à la place de `templates/template-evenementiel.html`. Le skill est installé dans le repo à `.claude/skills/site-immersif-skill/` (`SKILL.md` + `assets/`), donc découvert automatiquement par Claude Code à chaque session sur ce projet — pas besoin de le rejoindre en pièce jointe.
+
+**Pourquoi ce changement :** le template statique (bento/galerie figée) a été remplacé par un moteur one-page ultra-animé (scroll scrubé façon scrollytelling, scènes épinglées, zoom-texte, rideau de lames) qui se décline par le contenu plutôt que par le HTML — un seul fichier (`content.js`) à réécrire, le reste (`index.html`, `app.js`, `styles.css`) est copié **verbatim** depuis le skill et ne doit jamais être modifié. Deux prospects déjà livrés avec ce workflow : `monsieur-ceremonies` (thème sombre, accent lime) et `ophirciel` (thème clair, accent cyan) — s'y référer comme exemples concrets.
+
+**Différences avec le workflow standard `cp template-X.html index.html` :**
+
+1. Branche créée normalement (`git checkout -b [nom-du-prospect]` depuis `main`).
+2. Invoquer le skill (`Skill site-immersif-skill` ou laisser Claude le déclencher en demandant "un site événementiel/une agence événementielle pour X") — il pose **7 questions** en cases à cocher (`AskUserQuestion`, 2 appels de 4 puis 3) : secteur, nom, thème (sombre/clair), accent, positionnement, e-mail, photos client. Ne jamais deviner ces réponses en texte libre.
+3. Le skill copie ses fichiers canoniques (`index.html`, `app.js`, `styles.css` depuis `assets/`, `content.example.js` → `content.js`) **à la racine du repo** (pas dans un sous-dossier — c'est l'adaptation à la convention "un `index.html` par branche" de ce repo), et crée `images/`.
+4. Seule écriture créative : `content.js` (textes) + 2 valeurs dans `styles.css` (`--lime`/`--lime-ink` pour l'accent, l'URL de fond dans `body.static .spot::before`) + `data-theme="dark"` sur `<html>` si thème sombre.
+5. **Visuels** : si le prospect n'a pas de photos, sourcer 40 images depuis Unsplash/Pexels (jamais de génération IA, jamais `source.unsplash.com`), les **télécharger en local** dans `images/` (aucune URL distante ne doit subsister dans `content.js`, hors `brand.socials`). Construire une planche-contact HTML servie en local (`python3 -m http.server`) pour curer la direction artistique avant d'assigner les images aux 40 emplacements (hero, 10 floaters, 8 preuve masonry, 1 processus, 20 traînée souris).
+6. **Vérification obligatoire avant livraison** : servir en local (copier `assets/serve.mjs`, adapter `ROOT`/`PORT`), parcourir toutes les scènes via `window.__ea.scrub(y)`/`resume()`, vérifier zéro erreur console (hors extension Chrome), tester en vrai iframe 320/375/414 px (pas l'émulateur du panneau) — pas de scroll horizontal, header mobile flottant, empilement numéro/texte du processus.
+7. Commit uniquement `index.html`, `app.js`, `styles.css`, `content.js`, `images/` (pas le zip du skill, pas les scripts de preview locaux dans `.claude/`).
+8. Déploiement Vercel identique au workflow standard (`rm -rf .vercel && npx vercel --yes --name [nom-du-prospect]`).
+
+Détail complet des 7 questions, des règles d'écriture (`positioning` ≤ 42 caractères, `[[…]]` du manifeste ≤ 3 mots, layout `masonry` vs `bento`, etc.) et de la checklist de vérification scène par scène : voir `.claude/skills/site-immersif-skill/SKILL.md`.
+
 ## Prospects déployés
 
 | Branche | URL Vercel | Template |
@@ -335,6 +359,8 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 | `lamaisondumaroc` | https://lamaisondumaroc.vercel.app | événementiel — coordonnées placeholder |
 | `belle-surprise-events` | https://belle-surprise-events.vercel.app | événementiel — coordonnées placeholder |
 | `allure-divine-event` | https://allure-divine-event.vercel.app | événementiel — coordonnées placeholder |
+| `monsieur-ceremonies` | https://monsieur-ceremonies.vercel.app | événementiel — **Site Immersif** (sombre, accent lime), pas encore pushé sur GitHub |
+| `ophirciel` | https://ophirciel.vercel.app | événementiel — **Site Immersif** (clair, accent cyan), pas encore pushé sur GitHub |
 
 ## Vercel config
 
