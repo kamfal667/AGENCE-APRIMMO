@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Site Immo</title>
+  <meta name="description" content="Site généré depuis le template Site Immo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-wordmark">Lumière Immobilier</p>
+      <span class="loader-rule"><i id="loaderBar"></i></span>
+    </div>
+  </div>
+
+  <!-- ══════════ CONTENU ══════════ -->
+  <main class="smooth" id="smooth">
+
+    <!-- ─── SCÈNE 1 · HERO — deux photos en fondu enchaîné ─── -->
+    <section class="scene s-hero" id="hero" data-pin="3">
+      <div class="pin">
+        <div class="hero-photo" aria-hidden="true">
+          <img class="hp-a" id="heroPhotoA" src="https://picsum.photos/id/1078/1800/1200" alt="">
+          <img class="hp-b" id="heroPhotoB" src="https://picsum.photos/id/1080/1800/1200" alt="">
+        </div>
+        <p class="hero-kicker mono" id="heroKicker">LUMIÈRE IMMOBILIER — ABIDJAN</p>
+        <p class="hero-tagline" id="heroTagline">Vendre, acheter, louer et investir à Abidjan.</p>
+        <h1 class="hero-wordmark" id="heroWordmark">Lumière<br>Immobilier</h1>
+        <div class="hero-cue" id="heroCue" aria-hidden="true">
+          <span class="mono">DÉCOUVRIR</span>
+          <svg viewBox="0 0 14 20" fill="none"><path d="M7 0v18M1 12l6 6 6-6" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CHIFFRES CLÉS (bande simple, révélée au scroll) ─── -->
+    <section class="stats" id="stats" aria-hidden="false"></section>
+
+    <!-- ─── SCÈNE 2 · MANIFESTE (remplissage caractère par caractère) ─── -->
+    <section class="scene s-fill" id="manifeste" data-pin="3">
+      <div class="pin">
+        <div class="fill-wrap">
+          <p class="mono fill-eyebrow smoke">NOTRE APPROCHE</p>
+          <p class="fill-text" id="fillText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SCÈNE 3 · BIENS — rail horizontal de cartes ─── -->
+    <section class="scene s-listings" id="biens" data-pin="6">
+      <div class="pin">
+        <div class="listings-head">
+          <h2 id="listingsTitle"></h2>
+          <p id="listingsSub"></p>
+        </div>
+        <div class="listings-track" id="listingsTrack"></div>
+        <div class="listings-progress" aria-hidden="true"><i id="listingsBar"></i></div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES — liste numérotée (révélée au scroll) ─── -->
+    <section class="services" id="services">
+      <div class="services-inner">
+        <div class="services-head reveal">
+          <p class="mono smoke">CE QUE NOUS FAISONS</p>
+          <h2 id="servicesTitle"></h2>
+        </div>
+        <ul id="servicesList"></ul>
+      </div>
+    </section>
+
+    <!-- ─── SCÈNE 4 · TÉMOIGNAGE ─── -->
+    <section class="scene s-quote" id="temoignage" data-pin="3">
+      <div class="pin">
+        <div class="q-stack">
+          <span class="q-glyph" aria-hidden="true">“</span>
+          <blockquote class="q-block">
+            <p class="q-text" id="quoteText"></p>
+          </blockquote>
+          <div class="q-sign">
+            <span class="q-rule" aria-hidden="true"></span>
+            <div class="q-sign-row" id="quoteAuthorWrap">
+              <p class="q-name" id="quoteAuthor"></p>
+              <p class="q-ctx mono smoke" id="figKicker"></p>
+              <p class="q-fig" id="bigFigure"><span class="fig-pre" id="figPre"></span><span class="fig-val" id="figVal">0</span><span class="fig-unit" id="figUnit"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer" id="contact">
+      <p class="footer-kicker mono reveal">UN PROJET IMMOBILIER EN TÊTE ?</p>
+      <a class="footer-mail reveal" href="mailto:contact@votreagence.ci"><span class="footer-mail-text">contact@votreagence.ci</span></a>
+      <p class="footer-reassurance mono reveal">RÉPONSE SOUS 24 H — ESTIMATION GRATUITE</p>
+      <h2 class="footer-name" id="footerName" aria-label="Lumière Immobilier">Lumière Immobilier</h2>
+      <div class="footer-bottom">
+        <p>© 2026 — ABIDJAN, CÔTE D'IVOIRE</p>
+        <p><a href="https://www.instagram.com/votreagence" target="_blank" rel="noopener">INSTAGRAM ↗</a>&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/company/votreagence" target="_blank" rel="noopener">LINKEDIN ↗</a></p>
+        <p>AGENCE IMMOBILIÈRE, ABIDJAN</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ══════════ CHROME FIXE — nav pill sombre flottante ══════════ -->
+  <header class="dock" id="dock">
+    <a class="dock-wordmark" href="#hero" data-nav>Lumière Immobilier</a>
+    <nav class="dock-nav" aria-label="Navigation principale">
+      <a class="dock-link mono" href="#biens" data-nav>BIENS</a>
+      <a class="dock-link mono" href="#services" data-nav>SERVICES</a>
+    </nav>
+    <a class="dock-cta mono" href="#contact" data-nav>CONTACT</a>
+  </header>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
