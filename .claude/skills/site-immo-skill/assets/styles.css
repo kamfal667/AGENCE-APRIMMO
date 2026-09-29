@@ -295,7 +295,7 @@ body.is-ready .dock { transform: translate(-50%, 0); }
 /* ═══════════ FOOTER ═══════════ */
 .footer { position: relative; background: var(--char); color: var(--paper); padding: 16vh var(--gutter) 60px; text-align: left; overflow: hidden; }
 .footer-kicker { margin-bottom: 20px; color: rgba(255,255,255,0.55); }
-.footer-mail { display: inline-block; font-size: var(--t-heading-lg); font-weight: 300; letter-spacing: -0.02em; color: var(--paper); }
+.footer-mail { display: inline-block; font-size: var(--t-heading-lg); font-weight: 300; letter-spacing: -0.02em; color: var(--paper); max-width: 100%; overflow-wrap: anywhere; }
 .footer-reassurance { margin-top: 16px; color: rgba(255,255,255,0.55); }
 .footer-name { margin-top: 8vh; font-size: var(--t-display); font-weight: 300; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; color: var(--paper); }
 .footer-name .ch { display: inline-block; overflow: hidden; vertical-align: bottom; }
@@ -366,8 +366,8 @@ body.static .footer-name .chi { transform: none; }
   .s-desc { max-width: none; width: 100%; }
 
   .q-sign-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .footer-mail { font-size: clamp(30px, 9vw, 46px); }
-  .footer-name { font-size: clamp(42px, 15vw, 72px); }
+  .footer-mail { font-size: clamp(24px, 7.6vw, 46px); }
+  .footer-name { font-size: clamp(36px, 13vw, 72px); white-space: normal; overflow-wrap: break-word; }
   .footer-bottom { flex-direction: column; gap: 10px; }
 
   /* les scènes restent animées sur mobile : seuls quelques réglages

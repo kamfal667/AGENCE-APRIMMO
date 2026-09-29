@@ -506,6 +506,8 @@ body.is-ready .fl img { transform: scale(1); }
   display: inline-block;
   font-size: var(--t-heading); letter-spacing: -0.02em;
   position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;   /* une adresse e-mail est un seul « mot » : sans ça elle déborde au lieu de passer à la ligne */
 }
 .footer-mail-text { position: relative; }
 .footer-mail-text::after {
@@ -772,8 +774,12 @@ body.static .footer-name .chi { transform: none; }
 
   /* objections + footer */
   .final-text { max-width: none; }
-  .footer-mail { font-size: clamp(26px, 8.4vw, 44px); }
-  .footer-name { font-size: clamp(40px, 16vw, 78px); }
+  .footer-mail { font-size: clamp(22px, 7vw, 44px); }
+  /* un nom long ne tiendra jamais sur une ligne à cette largeur : on autorise
+     le retour à la ligne (le rideau de lettres se joue toujours par mot,
+     les espaces restent des points de coupure naturels) plutôt que de le
+     laisser déborder et se faire couper par le `overflow: hidden` du footer */
+  .footer-name { font-size: clamp(34px, 13vw, 78px); white-space: normal; overflow-wrap: break-word; }
   .footer-bottom { flex-direction: column; gap: 10px; }
 
   /* ── RYTHME VERTICAL : les paddings du mode statique sont en vh et
