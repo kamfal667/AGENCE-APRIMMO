@@ -16,12 +16,12 @@ A multi-template static website system for prospects in Abidjan (Côte d'Ivoire)
 | `templates/template-compta.html` | Cabinet comptable / Expert-comptable | [Nom du Cabinet] |
 | `templates/template-voyage.html` | Agence de voyage | [Nom de l'Agence] |
 | `templates/template-hotel.html` | Hôtellerie / Hôtel de luxe | [Nom de l'Hôtel] |
-| `templates/template-evenementiel.html` | Agence événementielle (legacy, fichier unique) | [Nom de l'Agence] |
-| `templates/template-evenementiel/` (dossier) | Agence événementielle / site événementiel — **template par défaut depuis sept. 2026** | [Nom de l'Agence] |
+| `templates/template-evenementiel.html` | Agence événementielle — **template par défaut depuis sept. 2026 (2e passage)** | [Nom de l'Agence] |
+| `templates/template-evenementiel/` (dossier) | Agence événementielle / site événementiel — moteur Site Immersif, alternative sur mesure | [Nom de l'Agence] |
 
-> **Agences événementielles / sites événementiels (mariages, cérémonies, corporate) : le nouveau prospect standard = `templates/template-evenementiel/`, pas `template-evenementiel.html`.** C'est un site complet et fonctionnel (moteur Site Immersif : scroll scrubé, scènes épinglées) déjà rempli d'un contenu générique **et de ses 40 visuels déjà téléchargés en local** — on ne repart PAS de zéro et on ne resourcer PAS d'images à chaque prospect : on copie le dossier et on ne remplace que ce qui identifie l'agence (voir [Points de personnalisation — template-evenementiel (Site Immersif)](#points-de-personnalisation--template-evenementiel-site-immersif) plus bas). `template-evenementiel.html` (l'ancien template statique) reste dans `templates/` pour référence et pour les prospects déjà déployés dessus (`evenementiel-demo`, `cerveau-bleu`, `koba-groupe`, `lamaisondumaroc`, `belle-surprise-events`, `allure-divine-event`) — ne pas le copier pour un nouveau prospect.
+> **Agences événementielles / sites événementiels (mariages, cérémonies, corporate) : le nouveau prospect standard = `templates/template-evenementiel.html`, pas le dossier `templates/template-evenementiel/`.** C'est un fichier unique, statique, sans dépendance JS lourde — on copie le fichier et on personnalise le bloc `AGENCE` (voir [Points de personnalisation — template-evenementiel.html](#points-de-personnalisation--template-evenementielhtml) plus bas). Le dossier `templates/template-evenementiel/` (moteur Site Immersif, scroll scrubé) reste disponible pour un prospect qui veut spécifiquement ce rendu animé, mais ce n'est plus le choix par défaut — demander confirmation avant de l'utiliser pour un nouveau prospect.
 >
-> Si un prospect a une identité visuelle vraiment différente du contenu par défaut (ex. événementiel corporate pur, comme `ophirciel`) et que les 40 visuels ne conviennent pas du tout : repartir du skill `site-immersif-skill` (`.claude/skills/`) pour une génération sur mesure (7 questions, sourcing d'images dédié) plutôt que de forcer la base par-dessus — voir [Cas particulier — repartir du skill](#cas-particulier--repartir-du-skill-site-immersif) plus bas.
+> Si un prospect a une identité visuelle vraiment différente du contenu par défaut (ex. événementiel corporate pur, comme `ophirciel`) : repartir du skill `site-immersif-skill` (`.claude/skills/`) pour une génération sur mesure (7 questions, sourcing d'images dédié) — voir [Cas particulier — repartir du skill](#cas-particulier--repartir-du-skill-site-immersif) plus bas.
 
 ## Branch & deploy workflow
 
@@ -44,11 +44,10 @@ cp templates/template-voyage.html index.html   # pour une agence de voyage
 # OU
 cp templates/template-hotel.html index.html    # pour un hôtel / résidence de luxe
 # OU
-cp templates/template-evenementiel/{index.html,app.js,styles.css,content.js} . \
-  && cp -R templates/template-evenementiel/images .   # pour une agence événementielle / site événementiel (NE PAS cp template-evenementiel.html, l'ancien fichier unique)
+cp templates/template-evenementiel.html index.html   # pour une agence événementielle / site événementiel (par défaut — ne pas utiliser le dossier templates/template-evenementiel/ sans confirmation)
 
 # Modifier index.html (voir points de personnalisation ci-dessous)
-git add index.html                              # + app.js styles.css content.js images/ pour l'événementiel
+git add index.html
 git commit -m "feat: version [nom-du-prospect]"
 git push origin [nom-du-prospect]
 
@@ -253,9 +252,9 @@ Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, 
 
 Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:root` (elle se pose au-dessus du dégradé crépuscule).
 
-## Points de personnalisation — template-evenementiel.html (legacy)
+## Points de personnalisation — template-evenementiel.html
 
-> **Ce template n'est plus utilisé pour les nouveaux prospects événementiels** (voir section suivante). Conservé pour référence et pour les prospects déjà déployés dessus (`evenementiel-demo`, `cerveau-bleu`, `koba-groupe`, `lamaisondumaroc`, `belle-surprise-events`, `allure-divine-event`).
+> **Template par défaut pour tout nouveau prospect événementiel** (redevenu le standard depuis fin sept. 2026, voir la table des templates plus haut).
 >
 > Template agence événementielle (sept. 2026), conçu au skill *frontend-design*. Direction « nuit de gala » : fond **indigo minuit** sombre pour hero/galerie/contact/footer, sections claires en **lilas pâle** (volontairement pas la crème chaude cliché des designs IA), accent **laiton doré** + **framboise** en couleur unique pour la bande citation. Typo : **Instrument Serif** italique (titres, gros et éditorial) + **Manrope** (corps) via Google Fonts `<link>`. Hero en deux colonnes (contenu / cadre visuel) au lieu du hero plein cadre des autres templates. **Vraies photos Unsplash** (pas de placeholders) sur l'à propos, les 6 cartes de services et la galerie « réalisations » — toutes vérifiées HTTP 200 avant intégration. Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s).
 >
@@ -304,7 +303,7 @@ Photos du hero et de la section « à propos » (`heroImgA`/`B`, `storyImgA`/`B`
 
 ## Points de personnalisation — template-evenementiel (Site Immersif)
 
-**Base par défaut pour tout nouveau prospect événementiel** (agence événementielle, organisateur de mariages/cérémonies…), à la place de `templates/template-evenementiel.html`. C'est le moteur one-page ultra-animé du skill *site-immersif-skill* (scroll scrubé, scènes épinglées, zoom-texte, rideau de lames), déjà rempli d'un contenu générique « toutes cérémonies » (thème sombre, accent lime — les réglages par défaut du skill) **et de ses 40 visuels déjà téléchargés en local dans `images/`**. Construit à partir du site livré à `monsieur-ceremonies`, seul le nom et les identifiants ont été neutralisés.
+**Alternative sur demande** (pas le choix par défaut — voir la table des templates plus haut, `templates/template-evenementiel.html` est le standard). À utiliser seulement si le prospect veut spécifiquement le rendu animé scroll-scrubé, ou sur confirmation explicite. C'est le moteur one-page ultra-animé du skill *site-immersif-skill* (scroll scrubé, scènes épinglées, zoom-texte, rideau de lames), déjà rempli d'un contenu générique « toutes cérémonies » (thème sombre, accent lime — les réglages par défaut du skill) **et de ses 40 visuels déjà téléchargés en local dans `images/`**. Construit à partir du site livré à `monsieur-ceremonies`, seul le nom et les identifiants ont été neutralisés.
 
 **Ce qui est déjà écrit et ne demande normalement aucune modification :** `app.js`, `styles.css` (hors accent/thème), la mise en page des 8 réalisations (masonry), la devise (« Émotion / Précision / Élégance »), les 3 étapes du processus, les objections, et les 40 images.
 
@@ -370,6 +369,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `allure-divine-event` | https://allure-divine-event.vercel.app | événementiel — coordonnées placeholder |
 | `monsieur-ceremonies` | https://monsieur-ceremonies.vercel.app | événementiel — **Site Immersif** (sombre, accent lime) — source de `templates/template-evenementiel/`, pas encore pushé sur GitHub |
 | `ophirciel` | https://ophirciel.vercel.app | événementiel — **Site Immersif sur mesure** (clair, accent cyan, visuels corporate dédiés — pas la base par défaut), pas encore pushé sur GitHub |
+| `stephys-eden` | https://stephys-eden.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 
 ## Vercel config
 
