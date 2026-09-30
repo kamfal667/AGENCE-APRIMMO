@@ -206,6 +206,23 @@
     html.js .stripe--finale { transform: none !important; }
   }
 
+  /* ---------- animations de contenu : un élément qui grossit ou vient par-dessus, différent à chaque section ---------- */
+  html.js .fx-pop         { opacity: 0; transform: scale(.4); }
+  html.js .fx-pop.in      { opacity: 1; transform: scale(1); transition: transform 1s cubic-bezier(.22,1.6,.36,1), opacity .5s ease; }
+
+  html.js .fx-grow        { opacity: 0; transform: scale(.55); }
+  html.js .fx-grow.in     { opacity: 1; transform: scale(1); transition: transform 1.1s cubic-bezier(.16,1,.3,1), opacity .6s ease; }
+
+  html.js .fx-over        { opacity: 0; transform: translateY(64px); }
+  html.js .fx-over.in     { opacity: 1; transform: translateY(0); transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .7s ease .1s; }
+
+  html.js .fx-side        { opacity: 0; transform: translateX(-64px); }
+  html.js .fx-side.in     { opacity: 1; transform: translateX(0); transition: transform 1s cubic-bezier(.16,1,.3,1), opacity .7s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .fx-pop, html.js .fx-grow, html.js .fx-over, html.js .fx-side { opacity: 1 !important; transform: none !important; }
+  }
+
   /* ---------- NAV ---------- */
   header.nav {
     position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
@@ -711,7 +728,7 @@
       <div class="sec-head split reveal">
         <div>
           <span class="chapitre">Chambres &amp; suites</span>
-          <h2>Dormez au calme, <em style="color:var(--terre)">au cœur de la ville.</em></h2>
+          <h2 class="fx-pop" style="transform-origin:left center">Dormez au calme, <em style="color:var(--terre)">au cœur de la ville.</em></h2>
         </div>
         <div style="display:flex;align-items:center;gap:10px;font-size:13px">
           <span style="color:var(--encre-mut)">Prix en</span>
@@ -731,11 +748,11 @@
   <section class="band band--fonce band--fx" id="experience">
     <div class="sect-fx" data-fx="diagonal-r" aria-hidden="true"></div>
     <div class="shell">
-      <div class="sec-head reveal" style="max-width:56ch">
+      <div class="sec-head fx-over" style="max-width:56ch;position:relative;z-index:2;margin-bottom:-52px">
         <span class="chapitre">L'expérience</span>
-        <h2 style="color:var(--clair)">Ici, la journée finit <em style="color:var(--saumon)">sur le toit.</em></h2>
+        <h2 style="color:var(--clair);text-shadow:0 4px 26px rgba(10,20,15,.55)">Ici, la journée finit <em style="color:var(--saumon)">sur le toit.</em></h2>
       </div>
-      <div class="exp-grid" id="experiences"></div>
+      <div class="exp-grid" id="experiences" style="position:relative;z-index:1"></div>
       <div class="exp-cta reveal">
         <a href="#reservation" class="btn" style="--bg:var(--orange);--fg:var(--vert)">Réserver mon séjour</a>
         <a href="#" class="link-quiet" id="waTableLink" target="_blank" rel="noopener">Réserver une table ou un soin sur WhatsApp</a>
@@ -779,7 +796,7 @@
         </div>
       </div>
 
-      <div class="quote-box reveal d1">
+      <div class="quote-box fx-grow d1">
         <div id="quoteOpen">
           <h3>Demander un devis</h3>
           <p class="sub">Réponse sous 24 h ouvrées.</p>
@@ -837,7 +854,7 @@
           </div>
         </div>
       </div>
-      <div class="map-embed reveal d1">
+      <div class="map-embed fx-grow d1">
         <iframe id="mapFrame" title="Plan d'accès" loading="lazy"></iframe>
       </div>
     </div>
@@ -852,7 +869,7 @@
           <span class="chapitre">Ils sont revenus</span>
           <h2>On en parle <em style="color:var(--terre)">mieux que nous.</em></h2>
         </div>
-        <div class="avis-scores">
+        <div class="avis-scores fx-pop" style="transform-origin:right center">
           <div><b>4,7</b><span>Google · 412 avis</span></div>
           <div><b>4,5</b><span>Tripadvisor · 218 avis</span></div>
         </div>
@@ -893,7 +910,7 @@
     <div class="sect-fx" data-fx="slide-down" aria-hidden="true"></div>
     <div class="shell" style="width:min(820px,92vw)">
       <span class="chapitre reveal">Questions fréquentes</span>
-      <h2 class="reveal" style="font-size:clamp(28px,4vw,48px);margin:0 0 34px">Avant de réserver.</h2>
+      <h2 class="fx-side" style="font-size:clamp(28px,4vw,48px);margin:0 0 34px">Avant de réserver.</h2>
       <div class="faq-list reveal" id="faqList"></div>
       <p style="margin:26px 0 0;font-size:14.5px">Une autre question ? <a href="#" id="waQuestionLink2" target="_blank" rel="noopener" style="color:var(--terre);text-decoration:underline">Écrivez-nous sur WhatsApp</a>, la réception répond jour et nuit.</p>
     </div>
@@ -903,7 +920,7 @@
   <section class="reserver-band" id="reservation">
     <div class="stripe stripe--finale"></div>
     <div class="shell" style="padding:clamp(72px,10vw,128px) 0 56px">
-      <h2 class="reserver-head reveal">Akwaba. <em>Votre chambre vous attend.</em></h2>
+      <h2 class="reserver-head fx-pop" style="transform-origin:left center">Akwaba. <em>Votre chambre vous attend.</em></h2>
       <p class="reserver-sub reveal">Réservez en direct : meilleur tarif, petit-déjeuner offert, annulation flexible.</p>
 
       <div class="booking reveal d1" style="color:var(--encre)">
@@ -1185,8 +1202,8 @@ function render() {
       <figcaption>${escapeHtml(a.nom)} · ${escapeHtml(a.ville)}</figcaption>
     </figure>`).join("");
 
-  document.getElementById("offers").innerHTML = offers.map(o => `
-    <article class="offer offer--${o.style}">
+  document.getElementById("offers").innerHTML = offers.map((o, i) => `
+    <article class="offer offer--${o.style} ${o.style === "sombre" ? "fx-pop" : "reveal"} d${i + 1}">
       <span class="tag">${escapeHtml(o.tag)}</span>
       <h3>${o.nom}</h3>
       <ul>${o.inc.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
@@ -1197,7 +1214,7 @@ function render() {
     </article>`).join("");
 
   document.getElementById("galerieGrid").innerHTML = galerie.map(g => `
-    <figure class="${g.layout}">
+    <figure class="${g.layout}${g.layout === "big" ? " fx-grow" : ""}">
       <img src="${img(g.img,520)}" srcset="${img(g.img,420)} 420w, ${img(g.img,700)} 700w, ${img(g.img,1000)} 1000w" sizes="(max-width:700px) 46vw, 24vw" loading="lazy" alt="${escapeHtml(g.cap)}">
       <figcaption>${escapeHtml(g.cap)}</figcaption>
     </figure>`).join("");
@@ -1357,7 +1374,7 @@ function bindFaq() {
 
 /* ============ REVEAL ============ */
 function initReveal() {
-  const els = [...document.querySelectorAll(".reveal")];
+  const els = [...document.querySelectorAll(".reveal, .fx-pop, .fx-grow, .fx-over, .fx-side")];
   const revealAll = () => els.forEach(el => el.classList.add("in"));
   if (!("IntersectionObserver" in window)) { revealAll(); return; }
   const io = new IntersectionObserver((entries, obs) => {
