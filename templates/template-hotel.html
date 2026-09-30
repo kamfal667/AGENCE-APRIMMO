@@ -3,13 +3,13 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Nom de l'Hôtel] — Hôtel 5 étoiles au bord de la lagune à Abidjan | Chambres, suites, séminaires</title>
-<meta name="description" content="[Nom de l'Hôtel], hôtel de luxe face à la baie de Cocody à Abidjan. Chambres et suites, restaurant, spa, piscine à débordement et salle de séminaire. Demande de réservation sur WhatsApp.">
-<meta name="theme-color" content="#211C16">
+<title>[Nom de l'Hôtel] — Boutique-hôtel 4 étoiles à Abidjan | Chambres, séminaires, rooftop</title>
+<meta name="description" content="[Nom de l'Hôtel], boutique-hôtel à Abidjan. Chambres et suites, rooftop, restaurant, piscine, spa et salles de séminaire. Réservation directe, meilleur tarif garanti.">
+<meta name="theme-color" content="#17392C">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="[Nom de l'Hôtel] — L'élégance ivoirienne au bord de la lagune">
-<meta property="og:description" content="Hôtel 5 étoiles à Abidjan : chambres et suites face à la lagune, restaurant, spa, piscine et séminaires. Demande de réservation.">
+<meta property="og:title" content="[Nom de l'Hôtel] — Votre adresse à Abidjan">
+<meta property="og:description" content="Boutique-hôtel à Abidjan : chambres et suites, rooftop, restaurant, piscine, spa et séminaires. Réservation directe, meilleur tarif garanti.">
 <meta property="og:locale" content="fr_FR">
 <!-- TODO: remplacer par l'URL réelle après déploiement -->
 <meta property="og:url" content="https://votrehotel.example">
@@ -18,439 +18,528 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   /* ============================================================
-     [Nom de l'Hôtel] — hôtellerie de luxe, Abidjan
-     Palette nommée d'après les matières de la maison :
-     iroko (bois), chaux (murs), laiton (accent), lagune, terre de Katiola.
+     [Nom de l'Hôtel] — boutique-hôtel, Abidjan
+     Direction « carnet tropical » : vert forêt profond, terracotta,
+     crème chaude, laiton doré. Booking widget fonctionnel, sans
+     dépendance externe (dates natives, liens WhatsApp calculés).
      ============================================================ */
   :root {
-    --iroko:     #211C16;   /* bois iroko sombre — fond principal */
-    --iroko-2:   #2E2820;   /* panneaux surélevés sur fond sombre */
-    --iroko-3:   #3A342A;   /* cartes chambres */
-    --chaux:     #EFE9DC;   /* mur à la chaux — bandes claires */
-    --chaux-2:   #E3DAC6;   /* chaux ombrée — cartes sur bande claire */
-    --laiton:    #A9803C;   /* laiton martelé — accent unique */
-    --laiton-hi: #D8B87C;   /* laiton clair — chiffres sur fond sombre */
-    --lagune:    #31564E;   /* vert lagune — une seule bande + survol */
-    --terre:     #9C5433;   /* poterie de Katiola — un seul repère */
-    --wa:        #25D366;
+    --vert:      #17392C;   /* vert forêt — fond hero/bandes sombres */
+    --vert-2:    #1F4A39;   /* vert clair — survol, panneaux */
+    --terre:     #C0532B;   /* terracotta — CTA principal */
+    --terre-hi:  #A8431F;   /* terracotta survol */
+    --creme:     #F5EDE1;   /* fond de page */
+    --carte:     #FBF6EE;   /* cartes, panneaux clairs */
+    --or:        #B68235;   /* laiton — puces, chiffres */
+    --or-clair:  #F0C27E;   /* laiton clair — sur fond sombre */
+    --orange:    #E2762F;   /* accent secondaire — bande offres */
+    --saumon:    #F4A261;   /* italique d'emphase sur fond sombre */
+    --terre-2:   #7D5411;   /* texte doré sur fond clair */
+    --wa:        #1F8F55;
 
-    --on-dark:      #E9E2D4;
-    --on-dark-mut:  #A79E8B;
-    --on-light:     #2A241C;
-    --on-light-mut: #6B6153;
+    --encre:     #201F1D;
+    --encre-mut: #605D5D;
+    --clair:     #FFF8EE;
 
-    --line-dark:  rgba(233,226,212,.16);
-    --line-light: rgba(42,36,28,.14);
+    --ligne:     rgba(32,31,29,.14);
+    --ligne-dark:rgba(240,194,126,.22);
 
     --display: "Fraunces", Georgia, "Times New Roman", serif;
-    --body:    "Newsreader", Georgia, "Times New Roman", serif;
+    --body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-    --nav-h: 68px;
-    --shadow: 0 24px 60px -30px rgba(0,0,0,.7);
-
-    /* Photo de couverture : renseigner l'URL puis retirer les commentaires.
-       Ex : --hero-photo: url("hero.jpg"); */
-    /* --hero-photo: url("..."); */
+    --nav-h: 64px;
+    --shadow: 0 20px 50px -22px rgba(10,28,20,.5);
   }
 
   * { box-sizing: border-box; }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--nav-h) + 16px);
+    scroll-padding-top: calc(var(--nav-h) + 14px);
     overflow-x: hidden;
   }
-  html.js .reveal { opacity: 0; transform: translateY(20px); }
+  html.js .reveal { opacity: 0; transform: translateY(22px); }
   html.js .reveal.in { opacity: 1; transform: none; }
+  .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .d1 { transition-delay: .07s; } .d2 { transition-delay: .14s; }
+  .d3 { transition-delay: .21s; } .d4 { transition-delay: .28s; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+    .hero__name, .hero__bg, .stripe { animation: none !important; }
+  }
 
   body {
     margin: 0;
     font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--on-dark);
-    background: var(--iroko);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--encre);
+    background: var(--creme);
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
     font-family: var(--display);
     font-weight: 400;
     font-optical-sizing: auto;
-    line-height: 1.08;
-    letter-spacing: -.012em;
+    line-height: 1.02;
+    letter-spacing: -.015em;
     margin: 0;
+    text-wrap: balance;
   }
   p { margin: 0 0 1em; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
-  ::selection { background: color-mix(in srgb, var(--laiton) 40%, transparent); }
-  :focus-visible { outline: 2px solid var(--laiton); outline-offset: 3px; }
+  em { font-style: italic; }
+  ::selection { background: color-mix(in srgb, var(--terre) 30%, transparent); }
+  :focus-visible { outline: 2px solid var(--terre); outline-offset: 3px; }
+  table { border-collapse: collapse; }
 
-  .shell { width: min(1180px, 92vw); margin-inline: auto; }
-  .band  { padding-block: clamp(60px, 8vw, 104px); position: relative; }
-  .band--light { background: var(--chaux); color: var(--on-light); }
-  .band--lagune { background: var(--lagune); color: #F0EDE4; }
+  .shell { width: min(1240px, 92vw); margin-inline: auto; }
+  .band  { padding-block: clamp(64px, 9vw, 116px); position: relative; }
+  .band--fonce  { background: var(--vert); color: var(--clair); }
+  .band--claire { background: var(--carte); color: var(--encre); }
+  .band--orange { background: var(--terre); color: var(--clair); }
   section { position: relative; }
 
-  /* ---------- reveal (léger, sans IntersectionObserver) ---------- */
-  .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-  .d1 { transition-delay: .06s; } .d2 { transition-delay: .12s; }
-  .d3 { transition-delay: .18s; } .d4 { transition-delay: .24s; }
-  @media (prefers-reduced-motion: reduce) {
-    html.js .reveal { opacity: 1 !important; transform: none !important; }
-    html { scroll-behavior: auto; }
-    .hero__name { animation: none !important; }
-    .hero__rule::after { animation: none !important; }
-  }
-
-  /* ---------- chapitre (remplace l'eyebrow tout-capitale) ---------- */
+  /* ---------- chapitre (eyebrow) ---------- */
   .chapitre {
-    display: flex; align-items: center; gap: 14px;
-    font-family: var(--body); font-style: italic; font-size: 16px;
-    color: var(--laiton); margin: 0 0 22px;
+    display: block; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--terre); margin: 0 0 14px; font-weight: 600;
   }
-  .chapitre::before { content: ""; width: 32px; height: 1px; background: var(--laiton); flex: none; }
-  .band--light .chapitre { color: #916A2C; }
+  .band--fonce .chapitre, .band--orange .chapitre { color: var(--or-clair); }
 
-  .sec-head { max-width: 34ch; margin: 0 0 42px; }
-  .sec-head.wide { max-width: 46ch; }
-  .sec-head h2 { font-size: clamp(28px, 4vw, 44px); text-wrap: balance; }
-  .sec-head p { font-size: 18px; color: var(--on-dark-mut); margin: 16px 0 0; }
-  .band--light .sec-head p { color: var(--on-light-mut); }
+  .sec-head { max-width: 40ch; margin: 0 0 40px; }
+  .sec-head.wide { max-width: 56ch; }
+  .sec-head h2 { font-size: clamp(30px, 4.6vw, 56px); }
+  .sec-head p { font-size: 17px; color: var(--encre-mut); margin: 16px 0 0; }
+  .band--fonce .sec-head p, .band--orange .sec-head p { color: rgba(255,248,238,.78); }
+  .sec-head.split { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; max-width: none; }
 
   /* ---------- boutons ---------- */
   .btn {
-    --bg: var(--laiton); --fg: #17130D;
+    --bg: var(--terre); --fg: var(--clair);
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    font-family: var(--display); font-weight: 500; font-size: 15px;
-    padding: 14px 26px; border: 0; cursor: pointer; border-radius: 2px;
+    font-family: var(--display); font-weight: 600; font-size: 16px;
+    padding: 13px 24px; border: 0; cursor: pointer; border-radius: 4px;
     background: var(--bg); color: var(--fg); line-height: 1.15; text-align: center;
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    min-height: 46px;
   }
   .btn svg { width: 17px; height: 17px; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.55); }
-  .btn--laiton:hover { background: #BB9048; }
-  .btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px var(--line-dark); }
-  .band--light .btn--ghost { box-shadow: inset 0 0 0 1px var(--line-light); }
-  .btn--ghost:hover { --bg: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
-  .btn--wa { --bg: var(--wa); --fg: #05331B; }
-  .btn--wa:hover { background: #1FBE5B; }
+  .btn:hover { background: var(--terre-hi); transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(0,0,0,.4); }
+  .btn--vert { --bg: var(--vert); --fg: var(--clair); }
+  .btn--vert:hover { background: var(--vert-2); }
+  .btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px var(--ligne); }
+  .band--fonce .btn--ghost, .band--orange .btn--ghost { box-shadow: inset 0 0 0 1px var(--ligne-dark); }
+  .btn--ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px currentColor; transform: none; }
+  .btn--wa { --bg: var(--wa); --fg: #fff; }
+  .btn--wa:hover { background: #24A863; }
   .btn--block { width: 100%; }
+  .btn--sm { padding: 10px 16px; font-size: 14.5px; min-height: 40px; }
 
   .link-quiet {
     display: inline-flex; align-items: center; gap: 7px;
-    font-style: italic; color: var(--on-dark-mut);
-    border-bottom: 1px solid var(--line-dark); padding-bottom: 2px;
+    font-style: italic; color: var(--encre-mut); font-size: 15px;
+    border-bottom: 1px solid var(--ligne); padding-bottom: 2px;
     transition: color .2s, border-color .2s;
   }
-  .link-quiet:hover { color: var(--on-dark); border-color: currentColor; }
+  .band--fonce .link-quiet, .band--orange .link-quiet { color: rgba(255,248,238,.75); border-color: var(--ligne-dark); }
+  .link-quiet:hover { color: var(--terre); border-color: currentColor; }
+  .band--fonce .link-quiet:hover, .band--orange .link-quiet:hover { color: var(--or-clair); }
+
+  /* ---------- ruban décoratif (transition entre bandes) ---------- */
+  .stripe {
+    height: 9px;
+    background: repeating-linear-gradient(90deg,
+      var(--vert) 0 22px, var(--terre) 22px 28px, var(--or) 28px 32px,
+      var(--creme) 32px 35px, var(--vert) 35px 52px, var(--orange) 52px 58px, var(--or) 58px 60px);
+    background-size: 220px 100%;
+    animation: stripeShift 26s linear infinite;
+  }
+  @keyframes stripeShift { to { background-position: 220px 0; } }
 
   /* ---------- NAV ---------- */
   header.nav {
     position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
     display: flex; align-items: center;
-    transition: background .3s ease, box-shadow .3s ease;
+    transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
   }
   header.nav.solid {
-    background: color-mix(in srgb, var(--iroko) 92%, transparent);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 var(--line-dark);
+    background: color-mix(in srgb, var(--creme) 94%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--ligne);
   }
-  .nav .shell { display: flex; align-items: center; gap: 22px; }
-  .brand {
-    font-family: var(--display); font-weight: 500; font-size: 21px;
-    letter-spacing: -.01em; color: var(--on-dark); margin-right: auto;
+  .nav .shell { display: flex; align-items: center; gap: 24px; }
+  .brand { display: flex; flex-direction: column; line-height: 1; margin-right: auto; }
+  .brand__name {
+    font-family: var(--display); font-weight: 600; font-size: 26px;
+    letter-spacing: -.01em; color: var(--clair);
   }
-  .nav-links { display: flex; align-items: center; gap: 4px; }
-  .nav-links a {
-    font-size: 15px; color: var(--on-dark-mut); padding: 8px 12px;
-    transition: color .2s;
+  header.nav.solid .brand__name { color: var(--vert); }
+  .brand__tag {
+    font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--or-clair); margin-top: 3px;
   }
-  .nav-links a:hover { color: var(--laiton); }
-  .nav-cta { margin-left: 6px; padding: 11px 22px; font-size: 14px; }
-  .hamburger { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
-  .hamburger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--on-dark); transition: .3s; }
+  header.nav.solid .brand__tag { color: var(--terre); }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-links a { font-size: 14.5px; color: var(--clair); padding: 9px 12px; transition: color .2s; }
+  header.nav.solid .nav-links a { color: var(--encre); }
+  .nav-links a:hover { color: var(--or-clair); }
+  header.nav.solid .nav-links a:hover { color: var(--terre); }
+  .nav-tel { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--clair); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  header.nav.solid .nav-tel { color: var(--encre); }
+  .nav-tel svg { width: 15px; height: 15px; }
+  .nav-cta { margin-left: 4px; padding: 10px 20px; font-size: 14px; min-height: 40px; }
+  .hamburger { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; flex: none; }
+  .hamburger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--clair); transition: .3s; }
+  header.nav.solid .hamburger span { background: var(--encre); }
   .hamburger span:nth-child(1) { top: 16px; }
   .hamburger span:nth-child(2) { top: 22px; }
   .hamburger span:nth-child(3) { top: 28px; }
   body.menu-open .hamburger span:nth-child(1) { top: 22px; transform: rotate(45deg); }
   body.menu-open .hamburger span:nth-child(2) { opacity: 0; }
   body.menu-open .hamburger span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+  body.menu-open .hamburger span { background: var(--encre); }
 
   .drawer {
     position: fixed; inset: var(--nav-h) 0 0 0; z-index: 99;
-    background: var(--iroko); display: flex; flex-direction: column; padding: 24px 7vw;
+    background: var(--creme); display: flex; flex-direction: column; padding: 20px 7vw;
     transform: translateY(-10px); opacity: 0; pointer-events: none; transition: .25s;
+    overflow-y: auto;
   }
   body.menu-open .drawer { transform: none; opacity: 1; pointer-events: auto; }
-  .drawer a { font-size: 18px; color: var(--on-dark); padding: 16px 2px; border-bottom: 1px solid var(--line-dark); }
-  .drawer .btn { margin-top: 22px; }
+  .drawer a { font-size: 18px; color: var(--encre); padding: 15px 2px; border-bottom: 1px solid var(--ligne); }
+  .drawer a.btn { color: var(--fg); border-bottom: 0; }
+  .drawer .btn { margin-top: 20px; }
 
   /* ---------- HERO ---------- */
   .hero {
-    position: relative; min-height: 100svh;
-    display: flex; align-items: flex-end;
-    padding: calc(var(--nav-h) + 40px) 0 clamp(44px, 8vw, 88px);
-    overflow: hidden;
+    position: relative; min-height: clamp(640px, 96svh, 980px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    overflow: hidden; background: var(--vert);
   }
   .hero__bg {
-    position: absolute; inset: 0; pointer-events: none;
-    /* Crépuscule sur la lagune : dégradés superposés + tissage bogolan discret.
-       Une photo (--hero-photo) se pose au-dessus si elle est renseignée. */
-    background:
-      var(--hero-photo, none),
-      radial-gradient(120% 80% at 78% 22%, rgba(168,87,51,.42), transparent 55%),
-      radial-gradient(90% 60% at 12% 8%, rgba(49,86,78,.5), transparent 60%),
-      linear-gradient(180deg, #2B241B 0%, #241E17 45%, #1B1712 100%);
-    background-size: cover, auto, auto, auto;
-    background-position: center;
+    position: absolute; inset: 0; z-index: 0;
   }
-  .hero__bg::after {
-    content: ""; position: absolute; inset: 0; opacity: .5;
-    background-image:
-      repeating-linear-gradient(90deg, rgba(233,226,212,.05) 0 2px, transparent 2px 9px),
-      repeating-linear-gradient(0deg, rgba(233,226,212,.04) 0 2px, transparent 2px 9px);
-    mask-image: linear-gradient(180deg, transparent 30%, #000 100%);
+  .hero__bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    animation: kenburns 24s ease-in-out infinite alternate;
   }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
   .hero__scrim {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, var(--iroko) 6%, color-mix(in srgb, var(--iroko) 55%, transparent) 34%, transparent 62%);
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(to top, rgba(14,36,27,.94) 0%, rgba(14,36,27,.6) 36%, rgba(14,36,27,.15) 66%, rgba(14,36,27,.42) 100%);
   }
-  .hero__inner { position: relative; max-width: 760px; }
-  .hero__place { font-style: italic; font-size: clamp(16px, 2.2vw, 19px); color: var(--laiton-hi); margin: 0 0 20px; }
+  .hero__inner { position: relative; z-index: 2; padding: calc(var(--nav-h) + 56px) 0 40px; }
+  .hero__kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--or-clair); margin: 0 0 18px; }
   .hero__name {
-    font-size: clamp(44px, 9vw, 96px); font-weight: 400; line-height: .98;
-    color: #F6F1E6; margin: 0 0 22px;
+    max-width: 880px; font-weight: 400; font-size: clamp(42px, 7.2vw, 100px);
+    line-height: .98; letter-spacing: -.02em; color: var(--clair); margin: 0;
   }
   html.js .hero__name { animation: nameIn 1s cubic-bezier(.2,.7,.2,1) .15s both; }
   @keyframes nameIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero__name em { color: var(--saumon); }
   .hero__lede {
-    font-style: italic; font-size: clamp(18px, 2.4vw, 23px);
-    color: var(--on-dark); max-width: 30ch; margin: 0 0 34px;
+    margin: 20px 0 0; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.55; color: var(--creme);
   }
-  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
 
-  /* ---------- bande chiffres (une seule filet de laiton) ---------- */
+  /* ---------- booking widget ---------- */
+  .booking {
+    margin-top: 36px; background: var(--carte); border-radius: 6px;
+    box-shadow: 0 18px 48px rgba(10,28,20,.35); padding: 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end;
+  }
+  .booking label {
+    display: flex; flex-direction: column; gap: 6px; font-size: 10.5px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--terre-2); font-weight: 600;
+  }
+  .booking input[type=date] {
+    border: 1px solid var(--ligne); border-radius: 4px; background: #fff;
+    padding: 11px 10px; font: inherit; font-size: 14.5px; color: var(--encre);
+    letter-spacing: 0; text-transform: none; min-height: 46px; box-sizing: border-box; width: 100%;
+  }
+  .stepper {
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--ligne); border-radius: 4px; background: #fff;
+    min-height: 46px; padding: 0 4px;
+  }
+  .stepper button {
+    width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer;
+    color: var(--vert); font-size: 19px; border-radius: 4px; transition: background .15s;
+    font-family: var(--body);
+  }
+  .stepper button:hover { background: var(--creme); }
+  .stepper button:active { transform: scale(.92); }
+  .stepper span { font-size: 14.5px; font-variant-numeric: tabular-nums; color: var(--encre); }
+  .booking .btn { min-height: 46px; }
+  .booking-result {
+    grid-column: 1/-1; border-top: 1px solid var(--ligne); padding-top: 14px; margin-top: 2px;
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+  }
+  .booking-result[hidden] { display: none; }
+  .booking-result p { margin: 0; flex: 1 1 300px; font-size: 14.5px; color: var(--encre); }
+  .booking-result .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .hero__badges {
+    position: relative; z-index: 2; margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--creme);
+  }
+  .hero__badges span { display: flex; align-items: center; gap: 7px; }
+  .hero__badges svg { width: 14px; height: 14px; color: var(--or-clair); flex: none; }
+  .hero__badges .note { color: var(--or-clair); font-weight: 600; }
+
+  /* ---------- bande chiffres ---------- */
   .figures {
-    position: relative; margin-top: clamp(48px, 8vw, 84px);
-    display: flex; flex-wrap: wrap; gap: clamp(28px, 6vw, 72px);
-    padding-top: 26px;
+    display: flex; flex-wrap: wrap; gap: clamp(26px, 5vw, 64px);
+    padding: 26px 0 0; margin-top: clamp(40px, 6vw, 68px);
+    border-top: 1px solid var(--ligne-dark); position: relative; z-index: 2;
   }
-  .hero__rule, .figures::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
-    background: var(--line-dark);
-  }
-  .figures::after {
-    content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 64px;
-    background: var(--laiton);
-    animation: ruleIn 1.1s cubic-bezier(.2,.7,.2,1) .5s both;
-  }
-  @keyframes ruleIn { from { width: 0; } to { width: 64px; } }
   .figure b {
-    display: block; font-family: var(--display); font-weight: 400;
-    font-size: clamp(34px, 5vw, 46px); color: var(--laiton-hi);
+    display: block; font-family: var(--display); font-weight: 500;
+    font-size: clamp(30px, 4.4vw, 42px); color: var(--or-clair);
     font-variant-numeric: tabular-nums; line-height: 1;
   }
-  .figure span { display: block; font-style: italic; font-size: 15px; color: var(--on-dark-mut); margin-top: 8px; }
+  .figure span { display: block; font-size: 13.5px; color: rgba(245,237,225,.72); margin-top: 7px; }
 
-  /* ---------- HISTOIRE ---------- */
-  .histoire { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 7vw, 88px); align-items: start; }
-  .histoire h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 26px; text-wrap: balance; }
-  .histoire p { color: var(--on-dark-mut); margin: 0 0 20px; }
-  .dropcap::first-letter {
-    float: left; font-family: var(--display); font-weight: 400;
-    font-size: 4.6em; line-height: .78; padding: 8px 12px 0 0; color: var(--laiton);
-  }
-  .pull {
-    margin: 30px 0 0; padding-left: 22px; border-left: 2px solid var(--laiton);
-  }
-  .pull p { font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--on-dark); margin: 0 0 10px; }
-  .pull cite { font-style: italic; font-size: 14px; color: var(--on-dark-mut); }
-  /* Fond d'attente des visuels : une trame diagonale + filet laiton, pour que
-     l'emplacement se lise clairement tant qu'aucune photo (--img) n'est posée. */
-  .plate, .planches figure, .map {
-    background:
-      var(--img, none),
-      repeating-linear-gradient(135deg, rgba(216,184,124,.07) 0 2px, transparent 2px 13px),
-      linear-gradient(135deg, #3C362B, #2A251E);
-    background-size: cover, auto, auto;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .plates { display: flex; flex-direction: column; gap: 24px; }
-  .plate {
-    position: relative; border: 6px solid var(--iroko-2); outline: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent);
-    filter: sepia(.16) saturate(.9) contrast(1.03);
-    display: flex; align-items: flex-end; padding: 14px;
-  }
-  .plate:nth-child(1) { aspect-ratio: 4/5; }
-  .plate:nth-child(2) { aspect-ratio: 16/10; margin-left: clamp(20px, 6vw, 52px); }
-  .plate figcaption, .planches figcaption, .map span {
-    font-style: italic; font-size: 12.5px; color: var(--on-dark);
-    background: color-mix(in srgb, var(--iroko) 82%, transparent); padding: 5px 10px;
-  }
-
-  /* ---------- PLANCHES (galerie) ---------- */
-  .planches { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(120px, 15vw, 168px); gap: 10px; }
-  .planches figure {
-    position: relative; overflow: hidden; margin: 0;
-    border: 5px solid var(--iroko-2); outline: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent);
-    filter: sepia(.18) saturate(.85) contrast(1.04);
-    display: flex; align-items: flex-end;
-  }
-  .planches figcaption { width: 100%; }
-  .planches figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-  .planches figure:nth-child(2) { grid-column: span 2; }
-  .planches figure:nth-child(5) { grid-column: span 2; }
-  .planches figure:nth-child(6) { grid-column: span 2; }
+  /* ---------- bande confiance ---------- */
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; align-items: flex-start; }
+  .trust__rating { display: flex; gap: 14px; align-items: flex-start; }
+  .trust__rating b { font-family: var(--display); font-size: 38px; line-height: 1; color: var(--vert); font-variant-numeric: tabular-nums; }
+  .trust__rating .stars { color: var(--or); letter-spacing: .1em; margin-bottom: 4px; }
+  .trust__item { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; }
+  .trust__item svg { width: 24px; height: 24px; color: var(--terre); flex: none; }
+  .trust__pay { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .trust__pay .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { border: 1px solid var(--ligne); border-radius: 3px; padding: 3px 9px; font-size: 12px; color: var(--encre-mut); }
 
   /* ---------- CHAMBRES ---------- */
-  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; }
+  .cur-switch { display: flex; border: 1px solid var(--ligne); border-radius: 4px; overflow: hidden; }
+  .cur-switch button { border: 0; padding: 8px 13px; cursor: pointer; font-size: 13px; background: transparent; color: var(--encre); font: inherit; transition: background .15s, color .15s; }
+  .cur-switch button.active { background: var(--vert); color: var(--clair); }
+
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
   .room {
-    display: flex; flex-direction: column; overflow: hidden;
-    border: 1px solid var(--line-light); background: var(--chaux-2);
+    display: flex; flex-direction: column; background: var(--carte);
+    border: 1px solid var(--ligne); border-radius: 6px; overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease;
   }
-  .room.is-flag { border-color: var(--laiton); }
-  .room__img {
-    aspect-ratio: 4/3; position: relative;
-    background: var(--img, linear-gradient(135deg, #d8cdb6, #c6bb9f)) center/cover no-repeat;
-    background-color: #cec3aa;
-  }
+  .room:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .room__img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+  .room__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .room:hover .room__img img { transform: scale(1.06); }
   .room__flag {
-    position: absolute; top: 12px; left: 12px;
-    font-family: var(--display); font-size: 13px; color: #fff;
-    background: var(--terre); padding: 4px 12px;
+    position: absolute; top: 12px; left: 12px; background: var(--carte); color: var(--terre);
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px; font-weight: 600;
   }
-  .room__b { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-  .room__b h3 { font-size: 23px; color: var(--on-light); }
-  .room__b > p { font-size: 15px; color: var(--on-light-mut); margin: 0; flex: 1; }
-  .spec { margin: 0; display: flex; flex-direction: column; }
-  .spec > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line-light); font-size: 14px; }
-  .spec dt { font-style: italic; color: var(--on-light-mut); margin: 0; }
-  .spec dd { margin: 0; color: var(--on-light); }
+  .room__b { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+  .room__b h3 { font-size: 25px; font-weight: 600; color: var(--vert); }
+  .room__b > p.specs { margin: 0; font-size: 13.5px; color: var(--encre-mut); }
+  .room__perks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+  .room__perks li { display: flex; gap: 8px; align-items: baseline; }
+  .room__perks li::before { content: "◆"; color: var(--or); font-size: 9px; }
   .room__price {
-    display: flex; align-items: baseline; justify-content: space-between;
-    padding-top: 16px; border-top: 1px solid var(--line-light);
+    margin-top: auto; padding-top: 15px; border-top: 1px solid var(--ligne);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
-  .room__price b { font-family: var(--display); font-weight: 400; font-size: 22px; color: #8A5F26; font-variant-numeric: tabular-nums; }
-  .room__price span { font-style: italic; font-size: 13px; color: var(--on-light-mut); }
-  .band--light .btn--block { color: #17130D; }
+  .room__price .lab { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-mut); }
+  .room__price b { font-family: var(--display); font-size: 25px; font-weight: 600; color: var(--encre); font-variant-numeric: tabular-nums; }
+  .room__price span.per { font-size: 13px; font-weight: 400; color: var(--encre-mut); font-family: var(--body); }
+  .note-tarif { margin: 22px 0 0; font-size: 13px; color: var(--encre-mut); }
 
-  /* ---------- FORFAITS ---------- */
-  .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
-  .offer {
-    display: flex; flex-direction: column; gap: 14px;
-    padding: 30px 26px; background: var(--iroko-2); border-top: 2px solid var(--laiton);
-  }
-  .offer h3 { font-size: 21px; color: var(--on-dark); }
-  .offer > p { font-style: italic; font-size: 14px; color: var(--on-dark-mut); margin: 0; }
-  .offer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .offer li { display: flex; gap: 10px; font-size: 15px; color: var(--on-dark-mut); }
-  .offer li svg { width: 16px; height: 16px; flex: none; color: var(--laiton); margin-top: 4px; }
-  .offer__price { margin-top: auto; padding-top: 14px; font-family: var(--display); font-size: 19px; color: var(--laiton-hi); font-variant-numeric: tabular-nums; }
+  /* ---------- EXPERIENCE (grille éditoriale numérotée) ---------- */
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(28px, 4vw, 48px); }
+  .exp { display: flex; flex-direction: column; gap: 18px; }
+  .exp:nth-child(even) { margin-top: clamp(0px, 6vw, 72px); }
+  .exp__img { aspect-ratio: 4/5; border: 6px solid var(--vert-2); outline: 1px solid var(--ligne-dark); overflow: hidden; }
+  .exp__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .exp:hover .exp__img img { transform: scale(1.05); }
+  .exp__head { display: flex; align-items: baseline; gap: 14px; }
+  .exp__num { font-family: var(--display); font-size: 17px; color: var(--or-clair); font-variant-numeric: tabular-nums; }
+  .exp__head h3 { font-size: 30px; font-weight: 400; color: var(--clair); }
+  .exp > p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(245,237,225,.78); }
+  .exp-cta { margin-top: 52px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 
-  /* ---------- CITATION ---------- */
-  .quote { text-align: center; }
-  .quote p {
-    max-width: 22ch; margin: 0 auto; font-family: var(--display); font-style: italic;
-    font-weight: 400; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.35; color: #F3EFE4;
-  }
-  .quote cite { display: block; margin-top: 22px; font-style: italic; font-size: 15px; color: rgba(240,237,228,.7); }
+  /* ---------- AFFAIRES ---------- */
+  .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(36px, 6vw, 80px); }
+  .biz-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 13px 18px; margin: 0 0 28px; font-size: 14px; }
+  .biz-feats span { display: flex; gap: 9px; align-items: center; }
+  .biz-feats svg { width: 19px; height: 19px; color: var(--terre); flex: none; }
+  table.rooms-tbl { width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; margin: 0 0 26px; }
+  table.rooms-tbl th { text-align: right; font-weight: 600; color: var(--encre-mut); padding: 8px 0; border-bottom: 1px solid var(--ligne); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+  table.rooms-tbl th:first-child, table.rooms-tbl td:first-child { text-align: left; }
+  table.rooms-tbl td { text-align: right; padding: 9px 0; border-bottom: 1px solid var(--ligne); }
+  .day-rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .day-rate { border: 1px solid var(--ligne); border-radius: 6px; padding: 16px 18px; }
+  .day-rate.is-main { border-color: var(--or); }
+  .day-rate .lab { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-mut); }
+  .day-rate.is-main .lab { color: var(--terre-2); }
+  .day-rate b { display: block; font-family: var(--display); font-size: 27px; font-weight: 600; color: var(--vert); font-variant-numeric: tabular-nums; }
+  .day-rate span.per { font-size: 12.5px; font-weight: 400; color: var(--encre-mut); font-family: var(--body); }
+  .day-rate p { margin: 6px 0 0; font-size: 12.5px; color: var(--encre-mut); }
 
-  /* ---------- EXPERIENCE / SERVICES ---------- */
-  .grid-svc {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark);
+  .quote-box { background: var(--carte); border: 1px solid var(--ligne); border-radius: 6px; padding: clamp(24px, 3vw, 38px); align-self: start; }
+  .quote-box h3 { font-size: 27px; font-weight: 600; color: var(--vert); margin: 0 0 6px; }
+  .quote-box > p.sub { margin: 0 0 22px; font-size: 13.5px; color: var(--encre-mut); }
+  form.quote { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12.5px; color: var(--encre-mut); }
+  .field input, .field select, .field textarea {
+    font: inherit; font-size: 14.5px; color: var(--encre); border: 1px solid var(--ligne);
+    border-radius: 4px; padding: 11px 12px; background: #fff; min-height: 46px; box-sizing: border-box; width: 100%;
   }
-  .svc { background: var(--iroko); padding: 36px 28px; display: flex; flex-direction: column; gap: 14px; }
-  .svc svg { width: 26px; height: 26px; color: var(--laiton); }
-  .svc h3 { font-size: 20px; color: var(--on-dark); }
-  .svc p { font-size: 15px; color: var(--on-dark-mut); margin: 0; }
+  .field textarea { min-height: 84px; resize: vertical; }
+  .field.full { grid-column: 1/-1; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--terre); }
+  .field.err input, .field.err select, .field.err textarea { border-color: var(--terre); box-shadow: 0 0 0 1px var(--terre); }
+  .quote-thanks { padding: 30px 0; text-align: center; }
+  .quote-thanks h3 { font-family: var(--display); font-size: 30px; color: var(--vert); margin-bottom: 10px; }
+  .quote-thanks p { margin: 0 auto 20px; max-width: 340px; font-size: 14.5px; }
+
+  /* ---------- ACCES ---------- */
+  .acces-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(36px, 5vw, 70px); align-items: center; }
+  .distances { margin: 0 0 26px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+  .distances li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ligne); font-size: 14.5px; }
+  .distances li b { color: var(--terre); white-space: nowrap; font-weight: 600; }
+  .acces-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; font-size: 13.5px; line-height: 1.5; }
+  .acces-feats > div { display: flex; gap: 10px; }
+  .acces-feats svg { width: 21px; height: 21px; color: var(--vert); flex: none; }
+  .map-embed { aspect-ratio: 1/1; max-height: 520px; width: 100%; border: 6px solid var(--carte); outline: 1px solid var(--ligne); background: var(--carte); }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; filter: sepia(.2) saturate(.9); }
 
   /* ---------- AVIS ---------- */
-  .avis { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 34px; }
-  .avis figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-  .avis .stars { display: flex; gap: 3px; color: var(--laiton); }
-  .avis .stars svg { width: 16px; height: 16px; fill: currentColor; }
-  .avis blockquote { margin: 0; font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.55; color: var(--on-light); }
-  .avis figcaption { font-style: italic; font-size: 14px; color: var(--on-light-mut); }
+  .avis-head { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; }
+  .avis-scores { display: flex; gap: 40px; font-variant-numeric: tabular-nums; }
+  .avis-scores b { display: block; font-family: var(--display); font-size: 46px; line-height: 1; color: var(--vert); font-weight: 500; }
+  .avis-scores span { font-size: 12.5px; color: var(--encre-mut); }
+  .avis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); border-top: 1px solid var(--ligne); }
+  .avis-grid figure { margin: 0; padding: 30px clamp(0px, 2vw, 26px) 30px 0; border-bottom: 1px solid var(--ligne); }
+  .avis-grid .stars { color: var(--or); letter-spacing: .12em; margin-bottom: 13px; font-size: 14px; }
+  .avis-grid blockquote { margin: 0 0 18px; font-family: var(--display); font-size: 21px; line-height: 1.3; font-style: italic; color: var(--encre); }
+  .avis-grid figcaption { font-size: 13px; color: var(--encre-mut); }
 
-  /* ---------- CONTACT ---------- */
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 64px); }
-  .contact h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 26px; }
-  .map {
-    aspect-ratio: 16/10; border: 1px solid color-mix(in srgb, var(--laiton) 30%, transparent); margin-bottom: 28px;
-    display: flex; align-items: flex-end; padding: 12px;
+  /* ---------- OFFRES ---------- */
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 24px; }
+  .offer { display: flex; flex-direction: column; gap: 13px; padding: 28px 26px; border-radius: 6px; transition: transform .3s ease; }
+  .offer:hover { transform: translateY(-4px); }
+  .offer--claire { background: var(--carte); color: var(--encre); }
+  .offer--sombre { background: var(--vert); color: var(--clair); outline: 1px solid var(--or-clair); outline-offset: -8px; }
+  .offer .tag { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--terre); font-weight: 600; }
+  .offer--sombre .tag { color: var(--or-clair); }
+  .offer h3 { font-size: 32px; font-weight: 400; }
+  .offer--claire h3 { color: var(--vert); }
+  .offer--sombre h3 { color: var(--clair); }
+  .offer h3 em { color: var(--terre); }
+  .offer--sombre h3 em { color: var(--saumon); }
+  .offer ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+  .offer li { display: flex; gap: 8px; }
+  .offer li::before { content: "◆"; color: var(--or); font-size: 8px; margin-top: 6px; }
+  .offer--sombre li::before { color: var(--or-clair); }
+  .offer__price { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--ligne); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .offer--sombre .offer__price { border-color: var(--ligne-dark); }
+  .offer__price .lab { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-mut); }
+  .offer--sombre .offer__price .lab { color: rgba(245,237,225,.65); }
+  .offer__price b { font-family: var(--display); font-size: 25px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .offer__price span.per { font-size: 12.5px; font-weight: 400; color: var(--encre-mut); font-family: var(--body); }
+
+  /* ---------- GALERIE ---------- */
+  .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 10px; }
+  .galerie figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; }
+  .galerie figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .galerie figure:hover img { transform: scale(1.08); }
+  .galerie figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px;
+    font-size: 12.5px; color: #fff; background: linear-gradient(to top, rgba(14,36,27,.82), transparent);
+    opacity: 0; transition: opacity .25s;
   }
-  .coords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-  .coords li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: var(--on-dark-mut); }
-  .coords svg { width: 19px; height: 19px; flex: none; color: var(--laiton); margin-top: 4px; }
-  .coords a { color: inherit; }
-  .coords a:hover { color: var(--laiton); }
+  .galerie figure:hover figcaption, .galerie figure:focus-within figcaption { opacity: 1; }
+  .galerie figure.big { grid-row: span 2; grid-column: span 2; }
+  .galerie figure.tall { grid-row: span 2; }
+  .galerie figure.wide { grid-column: span 2; }
 
-  form.book { display: flex; flex-direction: column; gap: 18px; }
-  form.book h3 { font-size: 23px; color: var(--on-dark); margin: 0 0 4px; }
-  .field label { display: block; font-style: italic; font-size: 14px; color: var(--on-dark-mut); margin-bottom: 7px; }
-  .field input, .field textarea {
-    width: 100%; font: inherit; font-size: 15px; color: var(--on-dark);
-    background: transparent; border: 1px solid var(--line-dark); border-radius: 2px;
-    padding: 11px 13px;
+  /* ---------- FAQ ---------- */
+  .faq-list { border-top: 1px solid var(--ligne); }
+  .faq-item { border-bottom: 1px solid var(--ligne); }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: transparent; border: 0; padding: 20px 0; cursor: pointer; text-align: left;
+    color: var(--encre); font: inherit; min-height: 44px;
   }
-  .field textarea { min-height: 104px; resize: vertical; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--laiton); }
-  .field.err input, .field.err textarea { border-color: var(--terre); }
+  .faq-q:hover { color: var(--terre); }
+  .faq-q b { font-family: var(--display); font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; }
+  .faq-plus {
+    flex: none; width: 30px; height: 30px; border: 1px solid var(--or); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--or); font-size: 17px;
+    transition: transform .25s;
+  }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-a p { margin: 0; padding: 0 44px 22px 0; font-size: 15px; line-height: 1.6; color: var(--encre-mut); }
 
-  /* ---------- FOOTER ---------- */
-  footer.foot { background: var(--iroko); border-top: 1px solid var(--line-dark); padding: 46px 0 34px; }
-  .foot .shell { display: flex; flex-wrap: wrap; gap: 22px 34px; align-items: center; justify-content: space-between; }
-  .foot__brand { font-family: var(--display); font-size: 20px; color: var(--on-dark); }
-  .foot__nav { display: flex; flex-wrap: wrap; gap: 20px; }
-  .foot__nav a { font-size: 14px; color: var(--on-dark-mut); }
-  .foot__nav a:hover { color: var(--laiton); }
-  .foot__social { display: flex; gap: 14px; }
-  .foot__social a { color: var(--on-dark-mut); }
-  .foot__social a:hover { color: var(--laiton); }
-  .foot__copy { font-style: italic; font-size: 13px; color: var(--on-dark-mut); width: 100%; }
+  /* ---------- RESERVER / FOOTER ---------- */
+  .reserver-band { background: var(--vert); color: var(--clair); }
+  .reserver-head { max-width: 900px; margin: 0 0 14px; font-weight: 400; font-size: clamp(38px, 6vw, 80px); line-height: .98; color: var(--clair); }
+  .reserver-head em { color: var(--saumon); }
+  .reserver-sub { margin: 0 0 34px; font-size: 16px; color: rgba(245,237,225,.85); }
+  .contact-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; padding-top: 34px; border-top: 1px solid var(--ligne-dark); }
+  .contact-grid a, .contact-grid .item { display: flex; flex-direction: column; gap: 6px; color: var(--clair); }
+  .contact-grid a:hover { color: var(--or-clair); }
+  .contact-grid .lab { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--or-clair); }
+  .contact-grid .val { font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.25; }
 
-  /* ---------- WhatsApp flottant ---------- */
+  footer.foot { border-top: 1px solid var(--ligne-dark); }
+  .foot-inner { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding: 22px 0 96px; font-size: 12.5px; color: rgba(245,237,225,.6); }
+  .foot-inner a { color: rgba(245,237,225,.6); }
+  .foot-inner a:hover { color: var(--or-clair); }
+  .foot-nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  /* ---------- flottants ---------- */
   .wa-float {
     position: fixed; right: 22px; bottom: 22px; z-index: 90;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--iroko-2); border: 1px solid var(--laiton);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: var(--shadow); transition: transform .18s ease;
+    display: flex; align-items: center; gap: 9px;
+    background: var(--wa); color: #fff; padding: 12px 17px 12px 13px; border-radius: 40px;
+    box-shadow: var(--shadow); transition: transform .18s ease; font-size: 13.5px;
   }
-  .wa-float:hover { transform: translateY(-3px); }
-  .wa-float svg { width: 26px; height: 26px; fill: var(--laiton-hi); }
+  .wa-float:hover { transform: translateY(-3px); color: #fff; }
+  .wa-float svg { width: 21px; height: 21px; }
 
-  /* ---------- toast ---------- */
+  .mobile-bar {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--carte); border-top: 1px solid var(--ligne); box-shadow: 0 -8px 24px rgba(10,28,20,.12);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); align-items: center; gap: 10px;
+  }
+  .mobile-bar .info { flex: 1; line-height: 1.2; }
+  .mobile-bar .info .lab { font-size: 10.5px; color: var(--encre-mut); }
+  .mobile-bar .info .val { font-family: var(--display); font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mobile-bar .wa-mini { width: 46px; height: 46px; border-radius: 50%; background: var(--wa); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .mobile-bar .btn { padding: 0 18px; min-height: 46px; flex: none; }
+
   .toast {
     position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px);
-    background: var(--iroko-2); color: var(--on-dark); border: 1px solid var(--laiton);
-    padding: 13px 22px; font-style: italic; font-size: 15px; border-radius: 2px;
-    opacity: 0; pointer-events: none; transition: .3s; z-index: 120;
+    background: var(--vert); color: var(--clair); padding: 13px 22px; font-size: 14.5px; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: .3s; z-index: 120; box-shadow: var(--shadow);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 880px) {
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
+  @media (max-width: 900px) {
+    .nav-links, .nav-tel, .nav-cta { display: none; }
     .hamburger { display: block; }
-    .histoire { grid-template-columns: 1fr; }
-    .plates { flex-direction: row; }
-    .plate:nth-child(2) { margin-left: 0; }
-    .planches { grid-template-columns: repeat(2, 1fr); }
-    .planches figure:nth-child(1) { grid-column: span 2; }
-    .contact { grid-template-columns: 1fr; }
+    .wa-float { display: none; }
+    .mobile-bar { display: flex; }
+    body { padding-bottom: 68px; }
+  }
+  @media (max-width: 720px) {
+    .biz-grid, .acces-grid { grid-template-columns: 1fr; }
+    .exp:nth-child(even) { margin-top: 0; }
   }
   @media (max-width: 520px) {
-    body { font-size: 16px; }
-    .plates { flex-direction: column; }
-    .figures { gap: 22px 40px; }
+    body { font-size: 15.5px; }
+    .figures { gap: 20px 36px; }
+    .avis-scores { gap: 26px; }
   }
 </style>
 </head>
@@ -459,197 +548,372 @@
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="shell">
-      <a href="#hero" class="brand" id="hotelNameNav">[Nom de l'Hôtel]</a>
+      <a href="#top" class="brand">
+        <span class="brand__name" id="hotelNameNav">[Nom de l'Hôtel]</span>
+        <span class="brand__tag">Hôtel · Abidjan ★★★★</span>
+      </a>
       <nav class="nav-links">
-        <a href="#histoire">La maison</a>
         <a href="#chambres">Chambres</a>
-        <a href="#forfaits">Forfaits</a>
-        <a href="#experience">Expérience</a>
-        <a href="#contact">Contact</a>
+        <a href="#experience">L'expérience</a>
+        <a href="#affaires">Séminaires</a>
+        <a href="#offres">Offres</a>
+        <a href="#acces">Accès</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn--laiton nav-cta" href="#reservation">Réserver</a>
+      <a class="nav-tel" id="navTel" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="navTelLabel">[téléphone]</span>
+      </a>
+      <a class="btn btn--vert nav-cta" href="#reservation">Réserver</a>
       <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <nav class="drawer" id="drawer">
-    <a href="#histoire">La maison</a>
-    <a href="#chambres">Chambres &amp; suites</a>
-    <a href="#forfaits">Forfaits</a>
-    <a href="#experience">Expérience</a>
-    <a href="#contact">Contact</a>
-    <a class="btn btn--laiton" href="#reservation">Réserver un séjour</a>
+    <a href="#chambres">Chambres</a>
+    <a href="#experience">L'expérience</a>
+    <a href="#affaires">Séminaires</a>
+    <a href="#offres">Offres</a>
+    <a href="#acces">Accès</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--vert" href="#reservation">Réserver un séjour</a>
   </nav>
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="hero">
-    <div class="hero__bg"></div>
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <img src="https://images.unsplash.com/photo-1785129495553-fcd3c2314d19?w=600&q=70&auto=format&fit=crop"
+           srcset="https://images.unsplash.com/photo-1785129495553-fcd3c2314d19?w=900&q=75&auto=format&fit=crop 900w,
+                   https://images.unsplash.com/photo-1785129495553-fcd3c2314d19?w=1600&q=75&auto=format&fit=crop 1600w,
+                   https://images.unsplash.com/photo-1785129495553-fcd3c2314d19?w=2200&q=75&auto=format&fit=crop 2200w"
+           sizes="100vw" alt="Rooftop de l'hôtel au coucher du soleil, vue sur la ville" fetchpriority="high">
+    </div>
     <div class="hero__scrim"></div>
-    <div class="shell">
-      <div class="hero__inner">
-        <p class="hero__place">Abidjan, au bord de la lagune</p>
-        <h1 class="hero__name" id="hotelNameHero">[Nom de l'Hôtel]</h1>
-        <p class="hero__lede">L'élégance ivoirienne face à la baie de Cocody, entre raffinement international et savoir-faire local.</p>
-        <div class="hero__actions">
-          <a href="#reservation" class="btn btn--laiton">Réserver un séjour</a>
-          <a href="#histoire" class="link-quiet">Découvrir la maison</a>
+    <div class="shell hero__inner">
+      <p class="hero__kicker">Boutique-hôtel · Abidjan</p>
+      <h1 class="hero__name" id="hotelNameHero">Votre adresse à Abidjan, entre affaires et <em>douceur de vivre.</em></h1>
+      <p class="hero__lede">Rooftop sur la ville, piscine, spa et salles de réunion. À deux pas du quartier d'affaires.</p>
+
+      <div class="booking reveal" id="reserver-hero">
+        <label>Arrivée<input type="date" id="arriveHero"></label>
+        <label>Départ<input type="date" id="departHero"></label>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terre-2);font-weight:600">
+          Voyageurs
+          <div class="stepper">
+            <button type="button" id="guestsMinusHero" aria-label="Retirer un voyageur">−</button>
+            <span id="guestsLabelHero">2 voyageurs</span>
+            <button type="button" id="guestsPlusHero" aria-label="Ajouter un voyageur">+</button>
+          </div>
         </div>
-        <div class="figures reveal" id="figures"></div>
+        <button type="button" class="btn btn--vert" id="checkHero">Vérifier les disponibilités</button>
+        <div class="booking-result" id="resultHero" hidden>
+          <p id="resultLineHero"></p>
+          <div class="row">
+            <a class="btn btn--sm btn--wa" id="waBookHero" target="_blank" rel="noopener">Confirmer sur WhatsApp</a>
+            <a class="btn btn--sm btn--ghost" href="#chambres">Choisir ma chambre</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__badges">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Meilleur tarif garanti en direct</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Petit-déjeuner offert</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Départ tardif 14 h</span>
+        <span class="note" id="heroRatingNote">★ 4,7/5 Google · 4,5/5 Tripadvisor</span>
+      </div>
+
+      <div class="figures">
+        <div class="figure"><b>600+</b><span>avis Google &amp; Tripadvisor</span></div>
+        <div class="figure"><b>35 min</b><span>de l'aéroport</span></div>
+        <div class="figure"><b>24 h/24</b><span>réception &amp; sécurité</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== HISTOIRE ===================== -->
-  <section class="band" id="histoire">
-    <div class="shell histoire">
-      <div class="reveal">
-        <p class="chapitre">notre histoire</p>
-        <h2>Une demeure pensée pour l'hospitalité</h2>
-        <p class="dropcap">Ouvert en 1998 face à la baie de Cocody et entièrement repensé en 2023, l'hôtel marie l'architecture des grandes demeures coloniales à un langage contemporain africain. Ses volumes ouverts, ses vérandas et ses jardins suspendus dialoguent avec la lagune, en toute saison.</p>
-        <p>Chaque espace a été façonné avec des artisans ivoiriens : bois iroko, laiton martelé, tissages bogolan et poteries de Katiola composent un décor où le grand luxe international rencontre les savoir-faire locaux.</p>
-        <blockquote class="pull">
-          <p>«&nbsp;Chaque détail raconte une histoire ivoirienne.&nbsp;»</p>
-          <cite id="quoteTeam">— L'équipe de la maison</cite>
-        </blockquote>
-      </div>
-      <div class="plates reveal d1">
-        <figure class="plate"><figcaption>Hall d'accueil &amp; jardin intérieur</figcaption></figure>
-        <figure class="plate"><figcaption>Détail — laiton martelé</figcaption></figure>
-      </div>
-    </div>
-  </section>
+  <div class="stripe"></div>
 
-  <!-- ===================== PLANCHES / GALERIE ===================== -->
-  <section class="band" style="padding-top:0">
-    <div class="shell">
-      <div class="planches reveal" id="planches"></div>
+  <!-- ===================== CONFIANCE ===================== -->
+  <section class="band--claire" style="padding-block:34px">
+    <div class="shell trust reveal">
+      <div class="trust__rating">
+        <b id="trustRating">4,7</b>
+        <div><div class="stars">★★★★★</div><div style="font-size:13.5px">Plus de 600 avis Google et Tripadvisor</div></div>
+      </div>
+      <div class="trust__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><strong>Meilleur tarif garanti</strong><br>Moins cher ici qu'ailleurs, ou nous remboursons la différence.</div>
+      </div>
+      <div class="trust__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        <div><strong>Annulation flexible</strong><br>Gratuite jusqu'à 48 h avant l'arrivée.</div>
+      </div>
+      <div class="trust__pay">
+        <strong style="font-size:14.5px">Payez comme vous voulez</strong>
+        <div class="row">
+          <span class="pill">Visa · Mastercard</span>
+          <span class="pill">Orange Money</span>
+          <span class="pill">MTN MoMo</span>
+          <span class="pill">Wave</span>
+          <span class="pill">À l'hôtel</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===================== CHAMBRES ===================== -->
-  <section class="band band--light" id="chambres">
+  <section class="band" id="chambres">
     <div class="shell">
-      <div class="sec-head wide reveal">
-        <p class="chapitre">séjourner</p>
-        <h2>Chambres &amp; suites</h2>
-        <p>Trois univers tournés vers la lagune ou les jardins, pensés pour le repos comme pour le séjour d'affaires.</p>
+      <div class="sec-head split reveal">
+        <div>
+          <span class="chapitre">Chambres &amp; suites</span>
+          <h2>Dormez au calme, <em style="color:var(--terre)">au cœur de la ville.</em></h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+          <span style="color:var(--encre-mut)">Prix en</span>
+          <div class="cur-switch" id="curSwitch">
+            <button type="button" data-cur="FCFA" class="active">FCFA</button>
+            <button type="button" data-cur="EUR">EUR</button>
+            <button type="button" data-cur="USD">USD</button>
+          </div>
+        </div>
       </div>
       <div class="rooms" id="rooms"></div>
-    </div>
-  </section>
-
-  <!-- ===================== FORFAITS ===================== -->
-  <section class="band" id="forfaits">
-    <div class="shell">
-      <div class="sec-head reveal">
-        <p class="chapitre">forfaits</p>
-        <h2>Séjours pensés pour l'occasion</h2>
-      </div>
-      <div class="offers" id="offers"></div>
-    </div>
-  </section>
-
-  <!-- ===================== CITATION ===================== -->
-  <section class="band band--lagune">
-    <div class="shell quote reveal">
-      <p>«&nbsp;Ici, le luxe se vit au rythme de la lagune, entre raffinement international et âme ivoirienne.&nbsp;»</p>
-      <cite id="quoteSpirit">L'esprit de la maison</cite>
+      <p class="note-tarif">Tarifs directs, petit-déjeuner inclus. Conversion EUR/USD indicative ; paiement en FCFA.</p>
     </div>
   </section>
 
   <!-- ===================== EXPERIENCE ===================== -->
-  <section class="band" id="experience">
+  <section class="band band--fonce" id="experience">
     <div class="shell">
-      <div class="sec-head reveal">
-        <p class="chapitre">l'expérience</p>
-        <h2>Services &amp; instants</h2>
+      <div class="sec-head reveal" style="max-width:56ch">
+        <span class="chapitre">L'expérience</span>
+        <h2 style="color:var(--clair)">Ici, la journée finit <em style="color:var(--saumon)">sur le toit.</em></h2>
       </div>
-      <div class="grid-svc reveal" id="services"></div>
+      <div class="exp-grid" id="experiences"></div>
+      <div class="exp-cta reveal">
+        <a href="#reservation" class="btn" style="--bg:var(--orange);--fg:var(--vert)">Réserver mon séjour</a>
+        <a href="#" class="link-quiet" id="waTableLink" target="_blank" rel="noopener">Réserver une table ou un soin sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AFFAIRES ===================== -->
+  <section class="band" id="affaires">
+    <div class="shell biz-grid">
+      <div class="reveal">
+        <span class="chapitre">Affaires &amp; séminaires</span>
+        <h2 style="font-size:clamp(30px,4.4vw,52px);margin:0 0 20px">Vos réunions ne <em style="color:var(--terre)">coupent jamais.</em></h2>
+        <p style="max-width:520px;font-size:15.5px;color:var(--encre-mut)">Trois salles lumineuses, un groupe électrogène qui prend le relais en quelques secondes, la fibre et une équipe qui gère les pauses pendant que vous travaillez.</p>
+        <div class="biz-feats">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>Wi-Fi fibre + 4G de secours</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Groupe électrogène</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Écran, visio, sono</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>Facture entreprise</span>
+        </div>
+        <table class="rooms-tbl">
+          <thead><tr><th>Salle</th><th>Théâtre</th><th>En U</th><th>Conseil</th></tr></thead>
+          <tbody>
+            <tr><td>Akwaba</td><td>80</td><td>40</td><td>30</td></tr>
+            <tr><td>Lagune</td><td>40</td><td>24</td><td>20</td></tr>
+            <tr><td>Baobab</td><td>—</td><td>—</td><td>12</td></tr>
+          </tbody>
+        </table>
+        <div class="day-rates">
+          <div class="day-rate is-main">
+            <div class="lab">Journée d'étude</div>
+            <div><b id="rateStudy"></b><span class="per"> / pers.</span></div>
+            <p>Salle, 2 pauses, déjeuner, matériel, eau et Wi-Fi.</p>
+          </div>
+          <div class="day-rate">
+            <div class="lab">Demi-journée</div>
+            <div><b id="rateHalf"></b><span class="per"> / pers.</span></div>
+            <p>Salle, 1 pause, déjeuner ou cocktail.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box reveal d1">
+        <div id="quoteOpen">
+          <h3>Demander un devis</h3>
+          <p class="sub">Réponse sous 24 h ouvrées.</p>
+          <form class="quote" id="quoteForm" novalidate>
+            <div class="field"><label for="qCompany">Entreprise</label><input id="qCompany" name="company" required autocomplete="organization"></div>
+            <div class="field"><label for="qName">Nom et prénom</label><input id="qName" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="qEmail">E-mail</label><input id="qEmail" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="qTel">Téléphone / WhatsApp</label><input id="qTel" name="tel" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="qDate">Date souhaitée</label><input id="qDate" name="date" type="date"></div>
+            <div class="field"><label for="qPax">Participants</label><input id="qPax" name="pax" type="number" min="2" placeholder="25"></div>
+            <div class="field full">
+              <label for="qFormat">Format</label>
+              <select id="qFormat" name="format">
+                <option>Journée d'étude</option><option>Demi-journée</option><option>Séminaire résidentiel (avec nuitées)</option><option>Cocktail ou dîner d'entreprise</option>
+              </select>
+            </div>
+            <div class="field full"><label for="qMsg">Précisions</label><textarea id="qMsg" name="msg" rows="3" placeholder="Matériel, horaires, régimes alimentaires…"></textarea></div>
+            <button type="submit" class="btn btn--vert btn--block" style="grid-column:1/-1">Recevoir mon devis</button>
+          </form>
+        </div>
+        <div id="quoteThanks" class="quote-thanks" hidden>
+          <h3>Merci, c'est noté.</h3>
+          <p>Notre responsable événements vous envoie une proposition sous 24 h ouvrées.</p>
+          <a href="#" id="waEventLink" target="_blank" rel="noopener" class="btn btn--ghost" style="color:var(--vert);box-shadow:inset 0 0 0 1px var(--ligne)">Échanger sur WhatsApp en attendant</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ACCES ===================== -->
+  <section class="band band--claire" id="acces">
+    <div class="shell acces-grid">
+      <div class="reveal">
+        <span class="chapitre">Le quartier &amp; l'accès</span>
+        <h2 style="font-size:clamp(28px,4vw,48px);margin:0 0 26px">Au calme, <em style="color:var(--terre)">près de tout.</em></h2>
+        <ul class="distances">
+          <li><span>Aéroport Félix Houphouët-Boigny</span><b>35 min</b></li>
+          <li><span>Le Plateau, quartier d'affaires</span><b>15 min</b></li>
+          <li><span>Riviera et ambassades</span><b>10 min</b></li>
+          <li><span>Marcory Zone 4</span><b>25 min</b></li>
+        </ul>
+        <div class="acces-feats">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <div><strong>Navette 24 h/24</strong><br>Tarif préférentiel en réservation directe.</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+            <div><strong>Parking gardé</strong><br>Gratuit pour les clients.</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <div><strong>Sécurité 24 h/24</strong><br>Gardiennage et vidéosurveillance.</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-embed reveal d1">
+        <iframe id="mapFrame" title="Plan d'accès" loading="lazy"></iframe>
+      </div>
     </div>
   </section>
 
   <!-- ===================== AVIS ===================== -->
-  <section class="band band--light">
+  <section class="band" id="avis">
     <div class="shell">
-      <div class="sec-head reveal">
-        <p class="chapitre">avis</p>
-        <h2>Ce qu'en disent nos hôtes</h2>
+      <div class="avis-head reveal">
+        <div>
+          <span class="chapitre">Ils sont revenus</span>
+          <h2>On en parle <em style="color:var(--terre)">mieux que nous.</em></h2>
+        </div>
+        <div class="avis-scores">
+          <div><b>4,7</b><span>Google · 412 avis</span></div>
+          <div><b>4,5</b><span>Tripadvisor · 218 avis</span></div>
+        </div>
       </div>
-      <div class="avis reveal" id="avis"></div>
+      <div class="avis-grid" id="avisGrid"></div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section class="band" id="contact">
-    <div class="shell contact">
-      <div class="reveal">
-        <p class="chapitre">nous trouver</p>
-        <h2>Localisation &amp; contact</h2>
-        <div class="map"><span id="mapCaption">Carte — [adresse]</span></div>
-        <ul class="coords">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <span id="hotelAdresse">[adresse]</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 18l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 2 6a2 2 0 0 1 2-2Z"/></svg>
-            <a id="hotelTel" href="#">[téléphone]</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <a id="hotelEmail" href="#">[email]</a>
-          </li>
-        </ul>
+  <!-- ===================== OFFRES ===================== -->
+  <section class="band band--orange" id="offres">
+    <div class="shell">
+      <div class="sec-head split reveal">
+        <div>
+          <span class="chapitre">Réservé au site</span>
+          <h2 style="color:var(--clair)">Des séjours <em style="color:var(--vert)">pensés pour vous.</em></h2>
+        </div>
+        <p style="max-width:340px;margin:0;font-size:14.5px;color:#FFE3BF">Ces offres n'existent pas sur les plateformes de réservation.</p>
       </div>
-
-      <div id="reservation">
-        <form class="book" id="bookForm" novalidate>
-          <h3>Demande de réservation</h3>
-          <div class="field">
-            <label for="bkNom">Nom complet</label>
-            <input id="bkNom" name="nom" type="text" placeholder="Votre nom" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="bkTel">Téléphone</label>
-            <input id="bkTel" name="tel" type="tel" placeholder="+225 …" autocomplete="tel">
-          </div>
-          <div class="field">
-            <label for="bkEmail">Email <span style="opacity:.6">(facultatif)</span></label>
-            <input id="bkEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="bkMsg">Dates souhaitées &amp; message</label>
-            <textarea id="bkMsg" name="message" placeholder="Ex : du 12 au 15 novembre, Suite Junior, 2 personnes"></textarea>
-          </div>
-          <button type="submit" class="btn btn--laiton btn--block">Envoyer la demande</button>
-        </form>
-      </div>
+      <div class="offers-grid" id="offers"></div>
     </div>
   </section>
 
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="foot">
+  <!-- ===================== GALERIE ===================== -->
+  <section class="band" id="galerie" style="padding-bottom:0">
     <div class="shell">
-      <span class="foot__brand" id="hotelNameFoot">[Nom de l'Hôtel]</span>
-      <nav class="foot__nav">
-        <a href="#histoire">La maison</a>
-        <a href="#chambres">Chambres</a>
-        <a href="#forfaits">Forfaits</a>
-        <a href="#experience">Expérience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="foot__social">
-        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h6"/><path d="M14 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5Z"/></svg></a>
+      <div class="sec-head split reveal">
+        <h2 style="margin:0">Un avant-goût.</h2>
+        <a href="#reservation" class="btn btn--ghost" style="box-shadow:inset 0 0 0 1px var(--ligne)">Réserver</a>
       </div>
-      <span class="foot__copy">© <span id="year"></span> <span id="hotelNameCopy">[Nom de l'Hôtel]</span>. Tous droits réservés.</span>
+      <div class="galerie reveal" id="galerieGrid"></div>
     </div>
-  </footer>
+  </section>
 
-  <!-- WhatsApp flottant -->
-  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Réserver sur WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.13 1.02-2.42.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.24.6.82 2.07.89 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.18.29.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.45 1.52.29.15.46.13.63-.08.18-.2.75-.87.95-1.17.2-.29.4-.24.66-.14.27.1 1.72.81 2.02.96.29.15.49.22.56.35.07.13.07.75-.17 1.44z"/></svg>
+  <!-- ===================== FAQ ===================== -->
+  <section class="band" id="faq" style="max-width:980px;margin-inline:auto">
+    <div class="shell" style="width:min(820px,92vw)">
+      <span class="chapitre reveal">Questions fréquentes</span>
+      <h2 class="reveal" style="font-size:clamp(28px,4vw,48px);margin:0 0 34px">Avant de réserver.</h2>
+      <div class="faq-list reveal" id="faqList"></div>
+      <p style="margin:26px 0 0;font-size:14.5px">Une autre question ? <a href="#" id="waQuestionLink2" target="_blank" rel="noopener" style="color:var(--terre);text-decoration:underline">Écrivez-nous sur WhatsApp</a>, la réception répond jour et nuit.</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESERVER / FOOTER ===================== -->
+  <section class="reserver-band" id="reservation">
+    <div class="stripe"></div>
+    <div class="shell" style="padding:clamp(72px,10vw,128px) 0 56px">
+      <h2 class="reserver-head reveal">Akwaba. <em>Votre chambre vous attend.</em></h2>
+      <p class="reserver-sub reveal">Réservez en direct : meilleur tarif, petit-déjeuner offert, annulation flexible.</p>
+
+      <div class="booking reveal d1" style="color:var(--encre)">
+        <label>Arrivée<input type="date" id="arriveFoot"></label>
+        <label>Départ<input type="date" id="departFoot"></label>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--terre-2);font-weight:600">
+          Voyageurs
+          <div class="stepper">
+            <button type="button" id="guestsMinusFoot" aria-label="Retirer un voyageur">−</button>
+            <span id="guestsLabelFoot">2 voyageurs</span>
+            <button type="button" id="guestsPlusFoot" aria-label="Ajouter un voyageur">+</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn--vert" id="checkFoot">Vérifier les disponibilités</button>
+      </div>
+
+      <div class="contact-grid">
+        <a id="footTel" href="#">
+          <span class="lab">Téléphone · 24 h/24</span>
+          <span class="val" id="footTelVal">[téléphone]</span>
+        </a>
+        <a id="footWa" href="#" target="_blank" rel="noopener">
+          <span class="lab">WhatsApp</span>
+          <span class="val" id="footWaVal">[WhatsApp]</span>
+        </a>
+        <a id="footMail" href="#">
+          <span class="lab">E-mail</span>
+          <span class="val" id="footMailVal" style="font-size:19px">[email]</span>
+        </a>
+        <a id="footMap" href="#" target="_blank" rel="noopener">
+          <span class="lab">Adresse · Itinéraire</span>
+          <span class="val" id="footAdresseVal" style="font-size:18px">[adresse]</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="shell foot-inner">
+        <span>© <span id="year"></span> <span id="hotelNameFoot">[Nom de l'Hôtel]</span> · Boutique-hôtel 4 étoiles</span>
+        <div class="foot-nav">
+          <a href="#faq">Conditions de réservation</a>
+          <a href="#faq">Confidentialité</a>
+          <a href="#top">Haut de page</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- WhatsApp flottant (desktop) -->
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Réserver ou poser une question sur WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    Une question ? WhatsApp
   </a>
+
+  <!-- barre mobile -->
+  <div class="mobile-bar" id="mobileBar">
+    <div class="info"><div class="lab">Dès, petit-déj. inclus</div><div class="val" id="mobileFromPrice"></div></div>
+    <a class="wa-mini" id="waMini" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    </a>
+    <a class="btn btn--vert" href="#reserver-hero">Réserver</a>
+  </div>
 
   <div class="toast" id="toast" role="status"></div>
 
@@ -662,105 +926,144 @@ const HOTEL = {
   whatsapp: "225XXXXXXXXXX",              // format international sans + ni espaces (ex : 2250700000000)
   tel: "+225 XX XX XX XX XX",
   email: "reservations@votrehotel.ci",
-  adresse: "Boulevard de la Corniche, Cocody, Abidjan, Côte d'Ivoire"
+  adresse: "Cocody, Deux Plateaux, Abidjan, Côte d'Ivoire",
+  devise: "FCFA"                          // FCFA | EUR | USD — devise affichée par défaut
 };
 
 /* ============ DATA — modifier directement ============ */
 
-/* Bande de chiffres sous le hero (3 repères, pas plus) */
-const figures = [
-  { n: "1998", lab: "année d'ouverture" },
-  { n: "64",   lab: "chambres & suites" },
-  { n: "5",    lab: "étoiles" }
-];
-
-/* Galerie — 6 planches (légendes) ; --img renseigne la photo */
-const planches = [
-  "Terrasse & lagune",
-  "Restaurant Le Baobab",
-  "Spa Origines",
-  "Piscine à débordement",
-  "Suite présidentielle",
-  "Jardins suspendus"
-];
-
-/* Chambres & suites */
+/* Chambres & suites (prix de base en FCFA) */
 const chambres = [
-  {
-    nom: "Chambre Deluxe", flag: "",
-    surface: "32 m²", vue: "Jardin", lit: "King size",
-    desc: "Une chambre lumineuse aux matières naturelles, avec espace bureau et balcon privatif.",
-    prix: "85 000 FCFA"
-  },
-  {
-    nom: "Suite Junior", flag: "Populaire",
-    surface: "55 m²", vue: "Lagune", lit: "King size + salon",
-    desc: "Un salon indépendant, une terrasse privée et une vue dégagée sur la baie de Cocody.",
-    prix: "140 000 FCFA"
-  },
-  {
-    nom: "Suite Présidentielle", flag: "",
-    surface: "120 m²", vue: "Panoramique", lit: "King size + majordome",
-    desc: "Le sommet de l'hôtel : terrasse panoramique, salle à manger privée et service de majordome dédié.",
-    prix: "320 000 FCFA"
-  }
+  { key: "classique", nom: "Chambre Classique", fcfa: 65000,
+    specs: "24 m² · lit queen · 1–2 pers.", flag: "",
+    perks: ["Bureau et Wi-Fi fibre", "Douche à l'italienne", "Insonorisation soignée"],
+    img: "https://images.unsplash.com/photo-1731336478850-6bce7235e320" },
+  { key: "deluxe", nom: "Deluxe Vue Ville", fcfa: 85000,
+    specs: "30 m² · lit king · balcon", flag: "Le choix des habitués",
+    perks: ["Balcon avec vue", "Machine à café", "Coin travail ergonomique"],
+    img: "https://images.unsplash.com/photo-1775866914882-9f0d58aa3372" },
+  { key: "junior", nom: "Suite Junior", fcfa: 120000,
+    specs: "42 m² · salon séparé · 1–3 pers.", flag: "",
+    perks: ["Salon indépendant", "Baignoire et douche", "Accès spa inclus"],
+    img: "https://images.unsplash.com/photo-1776763018972-588e27bf6511" },
+  { key: "rooftop", nom: "Suite Rooftop", fcfa: 180000,
+    specs: "60 m² · terrasse privée", flag: "Vue dégagée",
+    perks: ["Terrasse privée", "Petit-déjeuner en chambre", "Navette aéroport offerte"],
+    img: "https://images.unsplash.com/photo-1693098243367-93320637839e" }
 ];
 
-/* Forfaits */
-const forfaits = [
-  {
-    nom: "Escapade Romantique", sub: "2 nuits en Suite Junior",
-    inc: ["Champagne à l'arrivée", "Soin duo au spa Origines", "Dîner privé en terrasse"],
-    prix: "Dès 310 000 FCFA"
-  },
-  {
-    nom: "Forfait Affaires", sub: "1 nuit en Chambre Deluxe",
-    inc: ["Petit-déjeuner inclus", "Demi-journée salle Akwaba", "Navette aéroport"],
-    prix: "Dès 120 000 FCFA"
-  },
-  {
-    nom: "Lune de Miel", sub: "3 nuits en Suite Présidentielle",
-    inc: ["Transferts aéroport privés", "Dîner aux chandelles", "Service de majordome"],
-    prix: "Dès 980 000 FCFA"
-  }
-];
-
-/* Services (icône = clé du set SVG ci-dessous) */
-const services = [
-  { icon: "plate",  nom: "Restaurant Le Baobab", desc: "Cuisine ivoirienne revisitée à partir de produits locaux, servie en salle ou en terrasse face à la lagune." },
-  { icon: "spa",    nom: "Spa Origines",         desc: "Rituels de bien-être inspirés des traditions ouest-africaines, soins au karité et à l'huile de baobab." },
-  { icon: "waves",  nom: "Piscine à débordement", desc: "Face à la lagune, bar piscine et transats privés, ouverte du lever au coucher du soleil." },
-  { icon: "board",  nom: "Salle Akwaba",         desc: "200 m² modulables, équipement audiovisuel complet, jusqu'à 150 personnes pour séminaires et réceptions." }
+/* Expérience — 4 temps forts */
+const experiences = [
+  { num: "01", nom: "Le rooftop", desc: "Cocktails au bissap et au gingembre, la ville qui s'allume en contrebas. Ouvert chaque soir de 17 h à 1 h.",
+    img: "https://images.unsplash.com/photo-1783261289469-469ba74a14a1" },
+  { num: "02", nom: "Le restaurant", desc: "Kedjenou, attiéké et alloco revisités, à côté des grands classiques internationaux. Des produits du marché.",
+    img: "https://images.unsplash.com/photo-1750943082231-0d84cfabc4dd" },
+  { num: "03", nom: "La piscine", desc: "Une eau tiède, des transats à l'ombre, un jus frais apporté sans le demander. De 7 h à 20 h.",
+    img: "https://images.unsplash.com/photo-1618681850501-6e1aae4f916f" },
+  { num: "04", nom: "Le spa", desc: "Massages au beurre de karité, hammam et soins du visage. Sur rendez-vous, même le jour même.",
+    img: "https://images.unsplash.com/photo-1745327883290-1e9c6447b938" }
 ];
 
 /* Avis clients */
 const avis = [
-  { txt: "Un service impeccable et une attention aux détails rare. La vue sur la lagune depuis la suite est inoubliable.", nom: "Aïcha K.", ville: "Abidjan" },
-  { txt: "Le restaurant Le Baobab mérite le déplacement à lui seul. Cuisine locale sublimée, cadre somptueux.", nom: "Jean-Marc D.", ville: "Paris" },
-  { txt: "Séjour organisé pour notre conférence : salle Akwaba parfaitement équipée, équipe très réactive.", nom: "Fatou S.", ville: "Dakar" }
+  { txt: "Coupure de courant dans tout le quartier, et ma visio n'a pas sauté. Je reviens à chaque mission.", nom: "Marc D.", ville: "Consultant, Dakar" },
+  { txt: "Le chauffeur m'attendait à 23 h avec mon nom. Toute la famille est venue dîner sur le rooftop.", nom: "Aïcha K.", ville: "Séjour diaspora, Paris" },
+  { txt: "Massage le matin, piscine l'après-midi, kedjenou le soir. Deux jours, et on se sentait ailleurs.", nom: "Sandrine & Yao", ville: "Week-end détente, Abidjan" }
 ];
 
-/* ============ ICÔNES SVG (inline, aucune dépendance) ============ */
-const ICONS = {
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>',
-  star:  '<svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7Z"/></svg>',
-  plate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18M19 3c-1.7 0-3 2.2-3 5s1.3 5 3 5v8"/></svg>',
-  spa:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2.5 3 4 6 4 9a4 4 0 0 1-8 0c0-3 1.5-6 4-9Z"/><path d="M4 14c3 .5 5 2 6.5 4M20 14c-3 .5-5 2-6.5 4"/></svg>',
-  waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2M2 14c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2"/></svg>',
-  board: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h18M4 4v10h16V4M12 14v4m-4 3 4-3 4 3"/></svg>'
+/* Offres exclusives au site (prix de base en FCFA) */
+const offers = [
+  { style: "claire", tag: "Voyageurs d'affaires", nom: "Escale <em>business</em>", fcfa: 95000, per: " / nuit",
+    inc: ["Navette aéroport offerte à l'arrivée", "Petit-déjeuner dès 5 h 30", "Départ tardif jusqu'à 16 h", "Pressing express inclus"] },
+  { style: "claire", tag: "En couple · 2 nuits", nom: "Week-end <em>détente</em>", fcfa: 230000, per: " / séjour",
+    inc: ["Massage de 60 min pour deux", "Dîner au rooftop, cocktails compris", "Petit-déjeuner en chambre", "Départ le dimanche à 16 h"] },
+  { style: "sombre", tag: "Diaspora · 7 nuits et plus", nom: "Séjour <em>au pays</em>", fcfa: 480000, per: " / 7 nuits",
+    inc: ["−15 % sur toute la durée", "Navette aller-retour offerte", "Une journée avec chauffeur", "Vos proches accueillis au rooftop"] }
+];
+
+/* Galerie — légende + photo + mise en page (big/tall/wide/"") */
+const galerie = [
+  { cap: "Rooftop au crépuscule", layout: "big", img: "https://images.unsplash.com/photo-1540354326805-3fc6a44f42bb" },
+  { cap: "Détail textile, chambre", layout: "", img: "https://images.unsplash.com/photo-1614226114676-8e02ac5f4763" },
+  { cap: "Vue lagune", layout: "tall", img: "https://images.unsplash.com/photo-1771533679927-c7d9a2018bdf" },
+  { cap: "Petit-déjeuner, fruits frais", layout: "", img: "https://images.unsplash.com/photo-1784043436326-7eee8423ddaf" },
+  { cap: "Piscine au matin", layout: "", img: "https://images.unsplash.com/photo-1623718649591-311775a30c43" },
+  { cap: "Salle de réunion", layout: "", img: "https://images.unsplash.com/photo-1745920770891-b46fc1799646" },
+  { cap: "Lobby et réception", layout: "wide", img: "https://images.unsplash.com/photo-1758448500688-3ababa93fd67" }
+];
+
+/* FAQ */
+const faqsData = [
+  ["À quelle heure puis-je arriver ?", "Les chambres sont prêtes dès 14 h et se libèrent à 12 h. La réception est ouverte 24 h/24 : arriver tard dans la nuit ne pose aucun problème. Arrivée anticipée possible selon disponibilité."],
+  ["Comment fonctionne la navette aéroport ?", "Envoyez-nous votre numéro de vol. Un chauffeur vous attend à la sortie avec votre nom, même en cas de retard, à tarif préférentiel en réservation directe."],
+  ["Le quartier et l'hôtel sont-ils sûrs ?", "Le quartier est résidentiel et calme. L'hôtel est gardé jour et nuit, sous vidéosurveillance, avec accès aux étages par carte et coffre-fort dans chaque chambre."],
+  ["Et en cas de coupure d'électricité ?", "Notre groupe électrogène prend le relais automatiquement en quelques secondes. Le Wi-Fi fibre dispose d'une connexion 4G de secours : vos visioconférences continuent."],
+  ["Puis-je annuler ma réservation ?", "Oui. Sur le tarif flexible, l'annulation est gratuite jusqu'à 48 h avant l'arrivée. Vous pouvez aussi modifier vos dates sans frais par WhatsApp ou téléphone."],
+  ["Pouvez-vous facturer mon entreprise ?", "Oui. Nous établissons une facture normalisée au nom de votre société, avec paiement par virement, carte ou mobile money. Les comptes entreprises bénéficient d'un tarif négocié."]
+];
+
+/* Tarifs séminaire (FCFA) */
+const seminaire = { study: 25000, half: 18000 };
+
+/* ============ ICONES ============ */
+const STAR = '<svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7Z"/></svg>';
+
+/* ============ ETAT ============ */
+const state = {
+  arrive: addDays(new Date(), 1),
+  depart: addDays(new Date(), 3),
+  guests: 2,
+  currency: HOTEL.devise || "FCFA",
+  selectedRoom: null,
+  faqOpen: -1
 };
 
-/* ============ CONFIG → DOM ============ */
-const waLink = msg => `https://wa.me/${HOTEL.whatsapp}?text=${encodeURIComponent(msg)}`;
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function toInput(d) { return d.toISOString().slice(0, 10); }
+function fromInput(s) { return new Date(s + "T00:00:00"); }
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+function fmt(fcfa) {
+  const c = state.currency;
+  if (c === "EUR") return Math.round(fcfa / 655.957).toLocaleString("fr-FR") + " €";
+  if (c === "USD") return Math.round(fcfa / 565).toLocaleString("fr-FR") + " $";
+  return fcfa.toLocaleString("fr-FR") + " FCFA";
+}
+function waLink(msg) {
+  const n = (HOTEL.whatsapp || "").replace(/\D/g, "");
+  return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+}
+function frDate(d) { return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
+function nights() { return Math.max(1, Math.round((state.depart - state.arrive) / 864e5) || 1); }
+function guestsLabel() { return state.guests + (state.guests > 1 ? " voyageurs" : " voyageur"); }
+
+const img = (id, w) => `${id}?w=${w}&q=75&auto=format&fit=crop`;
+
+/* ============ INIT ============ */
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* nom de l'hôtel partout */
-  ["hotelNameNav", "hotelNameHero", "hotelNameFoot", "hotelNameCopy"].forEach(id => {
+  applyConfig();
+  render();
+  bindDateInputs();
+  bindGuests();
+  bindCurrency();
+  bindCheck();
+  bindForm();
+  bindFaq();
+  initReveal();
+  initNav();
+
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  }
+});
+
+function applyConfig() {
+  ["hotelNameNav", "hotelNameHero", "hotelNameFoot"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = HOTEL.nom;
+    if (el && id !== "hotelNameHero") el.textContent = HOTEL.nom;
   });
   const title = document.querySelector("title");
   if (title) title.textContent = title.textContent.replace(/\[Nom de l'Hôtel\]/g, HOTEL.nom);
@@ -768,83 +1071,234 @@ document.addEventListener("DOMContentLoaded", () => {
     if (m.content.includes("[Nom de l'Hôtel]")) m.content = m.content.replace(/\[Nom de l'Hôtel\]/g, HOTEL.nom);
   });
 
-  /* coordonnées */
-  const adr = document.getElementById("hotelAdresse");
-  if (adr) adr.textContent = HOTEL.adresse;
-  const mapCap = document.getElementById("mapCaption");
-  if (mapCap) mapCap.textContent = "Carte — " + HOTEL.adresse;
-  const tel = document.getElementById("hotelTel");
-  if (tel) { tel.textContent = HOTEL.tel; tel.href = "tel:" + HOTEL.tel.replace(/[^+\d]/g, ""); }
-  const mail = document.getElementById("hotelEmail");
-  if (mail) { mail.textContent = HOTEL.email; mail.href = "mailto:" + HOTEL.email; }
+  document.getElementById("navTelLabel").textContent = HOTEL.tel;
+  document.getElementById("navTel").href = "tel:" + HOTEL.tel.replace(/[^+\d]/g, "");
 
-  document.getElementById("quoteTeam").textContent = "— L'équipe " + HOTEL.nom;
-  document.getElementById("quoteSpirit").textContent = "L'esprit " + HOTEL.nom;
+  document.getElementById("footTelVal").textContent = HOTEL.tel;
+  document.getElementById("footTel").href = "tel:" + HOTEL.tel.replace(/[^+\d]/g, "");
+  document.getElementById("footWaVal").textContent = HOTEL.whatsapp.replace(/^225/, "+225 ");
+  document.getElementById("footWa").href = waLink(`Bonjour, j'ai une question sur ${HOTEL.nom}.`);
+  document.getElementById("footMailVal").textContent = HOTEL.email;
+  document.getElementById("footMail").href = "mailto:" + HOTEL.email;
+  document.getElementById("footAdresseVal").textContent = HOTEL.adresse;
+  document.getElementById("footMap").href = "https://maps.google.com/?q=" + encodeURIComponent(HOTEL.adresse);
 
-  const wf = document.getElementById("waFloat");
-  if (wf) wf.href = waLink(`Bonjour, je souhaite des informations pour un séjour à l'hôtel ${HOTEL.nom}.`);
+  document.getElementById("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(HOTEL.adresse) + "&z=14&output=embed";
+
+  const waQ = waLink(`Bonjour, j'ai une question sur ${HOTEL.nom}.`);
+  document.getElementById("waFloat").href = waQ;
+  document.getElementById("waMini").href = waQ;
+  document.getElementById("waQuestionLink2").href = waQ;
+  document.getElementById("waTableLink").href = waLink("Bonjour, je souhaite réserver une table ou un soin au spa.");
+  document.getElementById("waEventLink").href = waLink("Bonjour, je viens de demander un devis pour un séminaire.");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  render();
-  initReveal();
-  initNav();
-  initForm();
-
-  /* le contenu injecté a changé la hauteur : recaler sur l'ancre si besoin */
-  if (location.hash) {
-    const t = document.querySelector(location.hash);
-    if (t) requestAnimationFrame(() => t.scrollIntoView());
-  }
-});
+  const today = toInput(new Date());
+  ["arriveHero", "arriveFoot"].forEach(id => document.getElementById(id).min = today);
+  syncDateInputs();
+}
 
 /* ============ RENDER ============ */
 function render() {
-  document.getElementById("figures").innerHTML = figures.map(f => `
-    <div class="figure"><b>${escapeHtml(f.n)}</b><span>${escapeHtml(f.lab)}</span></div>`).join("");
-
-  document.getElementById("planches").innerHTML = planches.map(cap => `
-    <figure><figcaption>${escapeHtml(cap)}</figcaption></figure>`).join("");
-
   document.getElementById("rooms").innerHTML = chambres.map((c, i) => `
-    <article class="room${c.flag ? " is-flag" : ""} reveal d${(i % 3) + 1}">
-      <div class="room__img">${c.flag ? `<span class="room__flag">${escapeHtml(c.flag)}</span>` : ""}</div>
+    <article class="room reveal d${(i % 4) + 1}">
+      <div class="room__img">
+        <img src="${img(c.img, 640)}" srcset="${img(c.img,480)} 480w, ${img(c.img,800)} 800w, ${img(c.img,1100)} 1100w" sizes="(max-width:700px) 92vw, 320px" loading="lazy" alt="${escapeHtml(c.nom)}">
+        ${c.flag ? `<span class="room__flag">${escapeHtml(c.flag)}</span>` : ""}
+      </div>
       <div class="room__b">
         <h3>${escapeHtml(c.nom)}</h3>
-        <dl class="spec">
-          <div><dt>Surface</dt><dd>${escapeHtml(c.surface)}</dd></div>
-          <div><dt>Vue</dt><dd>${escapeHtml(c.vue)}</dd></div>
-          <div><dt>Lit</dt><dd>${escapeHtml(c.lit)}</dd></div>
-        </dl>
-        <p>${escapeHtml(c.desc)}</p>
-        <div class="room__price"><b>${escapeHtml(c.prix)}</b><span>par nuit</span></div>
-        <a class="btn btn--laiton btn--block" data-wa="Bonjour, je souhaite réserver la ${c.nom} (${c.prix} / nuit).">Réserver</a>
+        <p class="specs">${escapeHtml(c.specs)}</p>
+        <ul class="room__perks">${c.perks.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+        <div class="room__price">
+          <div><div class="lab">À partir de</div><b data-fcfa="${c.fcfa}">${fmt(c.fcfa)}</b><span class="per"> / nuit</span></div>
+          <button type="button" class="btn btn--ghost btn--sm" style="box-shadow:inset 0 0 0 1px var(--terre);color:var(--terre)" data-room="${c.key}">Réserver</button>
+        </div>
       </div>
     </article>`).join("");
 
-  document.getElementById("offers").innerHTML = forfaits.map((f, i) => `
-    <article class="offer reveal d${(i % 3) + 1}">
-      <h3>${escapeHtml(f.nom)}</h3>
-      <p>${escapeHtml(f.sub)}</p>
-      <ul>${f.inc.map(x => `<li>${ICONS.check}<span>${escapeHtml(x)}</span></li>`).join("")}</ul>
-      <div class="offer__price">${escapeHtml(f.prix)}</div>
-      <a class="btn btn--laiton btn--block" data-wa="Bonjour, je suis intéressé(e) par le forfait « ${f.nom} » (${f.sub}).">Réserver</a>
+  document.getElementById("experiences").innerHTML = experiences.map((e, i) => `
+    <article class="exp reveal d${(i % 4) + 1}">
+      <div class="exp__img"><img src="${img(e.img,560)}" srcset="${img(e.img,420)} 420w, ${img(e.img,700)} 700w, ${img(e.img,960)} 960w" sizes="(max-width:700px) 92vw, 300px" loading="lazy" alt="${escapeHtml(e.nom)}"></div>
+      <div class="exp__head"><span class="exp__num">${e.num}</span><h3>${escapeHtml(e.nom)}</h3></div>
+      <p>${escapeHtml(e.desc)}</p>
     </article>`).join("");
 
-  document.getElementById("services").innerHTML = services.map(s => `
-    <div class="svc">${ICONS[s.icon] || ""}<h3>${escapeHtml(s.nom)}</h3><p>${escapeHtml(s.desc)}</p></div>`).join("");
-
-  document.getElementById("avis").innerHTML = avis.map(a => `
+  document.getElementById("avisGrid").innerHTML = avis.map(a => `
     <figure>
-      <div class="stars">${ICONS.star.repeat(5)}</div>
+      <div class="stars">★★★★★</div>
       <blockquote>«&nbsp;${escapeHtml(a.txt)}&nbsp;»</blockquote>
-      <figcaption>${escapeHtml(a.nom)} — ${escapeHtml(a.ville)}</figcaption>
+      <figcaption>${escapeHtml(a.nom)} · ${escapeHtml(a.ville)}</figcaption>
     </figure>`).join("");
 
-  /* liens WhatsApp délégués */
-  document.querySelectorAll("[data-wa]").forEach(el => {
-    if (el.tagName === "A") { el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; }
-    else el.addEventListener("click", () => window.open(waLink(el.dataset.wa), "_blank", "noopener"));
+  document.getElementById("offers").innerHTML = offers.map(o => `
+    <article class="offer offer--${o.style}">
+      <span class="tag">${escapeHtml(o.tag)}</span>
+      <h3>${o.nom}</h3>
+      <ul>${o.inc.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      <div class="offer__price">
+        <div><div class="lab">Dès</div><b data-fcfa="${o.fcfa}">${fmt(o.fcfa)}</b><span class="per">${o.per}</span></div>
+        <a class="btn btn--sm" href="${waLink(`Bonjour, je souhaite réserver l'offre « ${o.nom.replace(/<[^>]+>/g,"")} ».`)}" target="_blank" rel="noopener">Je réserve</a>
+      </div>
+    </article>`).join("");
+
+  document.getElementById("galerieGrid").innerHTML = galerie.map(g => `
+    <figure class="${g.layout}">
+      <img src="${img(g.img,520)}" srcset="${img(g.img,420)} 420w, ${img(g.img,700)} 700w, ${img(g.img,1000)} 1000w" sizes="(max-width:700px) 46vw, 24vw" loading="lazy" alt="${escapeHtml(g.cap)}">
+      <figcaption>${escapeHtml(g.cap)}</figcaption>
+    </figure>`).join("");
+
+  document.getElementById("faqList").innerHTML = faqsData.map(([q, a], i) => `
+    <div class="faq-item">
+      <button type="button" class="faq-q" data-faq="${i}" aria-expanded="false">
+        <b>${escapeHtml(q)}</b>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-a" id="faqA${i}"><p>${escapeHtml(a)}</p></div>
+    </div>`).join("");
+
+  document.getElementById("rateStudy").textContent = fmt(seminaire.study);
+  document.getElementById("rateHalf").textContent = fmt(seminaire.half);
+  document.getElementById("mobileFromPrice").textContent = fmt(Math.min(...chambres.map(c => c.fcfa)));
+
+  document.querySelectorAll('[data-room]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      const c = chambres.find(r => r.key === btn.dataset.room);
+      state.selectedRoom = c;
+      const el = document.getElementById("reserver-hero");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      runCheck("hero");
+    });
+  });
+}
+
+/* recalcule les prix affichés sans tout re-rendre (currency switch) */
+function refreshPrices() {
+  document.querySelectorAll("[data-fcfa]").forEach(el => {
+    el.textContent = fmt(Number(el.dataset.fcfa));
+  });
+  document.getElementById("rateStudy").textContent = fmt(seminaire.study);
+  document.getElementById("rateHalf").textContent = fmt(seminaire.half);
+  document.getElementById("mobileFromPrice").textContent = fmt(Math.min(...chambres.map(c => c.fcfa)));
+}
+
+/* ============ BOOKING WIDGET (hero + footer, synchronisés) ============ */
+function syncDateInputs() {
+  ["arriveHero", "arriveFoot"].forEach(id => document.getElementById(id).value = toInput(state.arrive));
+  ["departHero", "departFoot"].forEach(id => document.getElementById(id).value = toInput(state.depart));
+  ["departHero", "departFoot"].forEach(id => document.getElementById(id).min = toInput(addDays(state.arrive, 1)));
+  ["guestsLabelHero", "guestsLabelFoot"].forEach(id => document.getElementById(id).textContent = guestsLabel());
+}
+
+function bindDateInputs() {
+  ["arriveHero", "arriveFoot"].forEach(id => {
+    document.getElementById(id).addEventListener("change", e => {
+      state.arrive = fromInput(e.target.value);
+      if (state.depart <= state.arrive) state.depart = addDays(state.arrive, 2);
+      syncDateInputs();
+    });
+  });
+  ["departHero", "departFoot"].forEach(id => {
+    document.getElementById(id).addEventListener("change", e => {
+      state.depart = fromInput(e.target.value);
+      syncDateInputs();
+    });
+  });
+}
+
+function bindGuests() {
+  const pairs = [["guestsMinusHero", -1], ["guestsPlusHero", 1], ["guestsMinusFoot", -1], ["guestsPlusFoot", 1]];
+  pairs.forEach(([id, delta]) => {
+    document.getElementById(id).addEventListener("click", () => {
+      state.guests = Math.min(8, Math.max(1, state.guests + delta));
+      syncDateInputs();
+    });
+  });
+}
+
+function bindCurrency() {
+  document.getElementById("curSwitch").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-cur]");
+    if (!btn) return;
+    state.currency = btn.dataset.cur;
+    document.querySelectorAll("#curSwitch button").forEach(b => b.classList.toggle("active", b === btn));
+    refreshPrices();
+  });
+}
+
+function bindCheck() {
+  document.getElementById("checkHero").addEventListener("click", () => runCheck("hero"));
+  document.getElementById("checkFoot").addEventListener("click", () => { runCheck("hero"); document.getElementById("reserver-hero").scrollIntoView({ behavior: "smooth", block: "center" }); });
+}
+
+function runCheck(where) {
+  const base = state.selectedRoom || chambres[0];
+  const n = nights();
+  const box = document.getElementById("resultHero");
+  const line = document.getElementById("resultLineHero");
+  line.textContent = `${n} nuit${n > 1 ? "s" : ""} · ${guestsLabel()} · ${base.nom} disponible dès ${fmt(base.fcfa * n)} au total, petit-déjeuner offert.`;
+  box.hidden = false;
+  const bookMsg = `Bonjour, je souhaite réserver ${state.selectedRoom ? "une " + state.selectedRoom.nom : "une chambre"} du ${frDate(state.arrive)} au ${frDate(state.depart)} (${n} nuit${n > 1 ? "s" : ""}, ${guestsLabel()}).`;
+  document.getElementById("waBookHero").href = waLink(bookMsg);
+}
+
+/* ============ FORMULAIRE DEVIS → WhatsApp ============ */
+function bindForm() {
+  const form = document.getElementById("quoteForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = form.elements;
+    let ok = true;
+    [...form.querySelectorAll(".field")].forEach(g => g.classList.remove("err"));
+    ["company", "name", "email"].forEach(name => {
+      if (!f[name].value.trim()) { f[name].closest(".field").classList.add("err"); ok = false; }
+    });
+    if (f.email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) {
+      f.email.closest(".field").classList.add("err"); ok = false;
+    }
+    if (!ok) { showToast("Merci de compléter les champs requis"); return; }
+
+    const L = [
+      "Demande de devis — " + HOTEL.nom, "",
+      "Entreprise : " + f.company.value.trim(),
+      "Nom : " + f.name.value.trim(),
+      "Email : " + f.email.value.trim()
+    ];
+    if (f.tel.value.trim()) L.push("Tél : " + f.tel.value.trim());
+    if (f.date.value) L.push("Date souhaitée : " + f.date.value);
+    if (f.pax.value) L.push("Participants : " + f.pax.value);
+    L.push("Format : " + f.format.value);
+    if (f.msg.value.trim()) L.push("", "Précisions : " + f.msg.value.trim());
+
+    document.getElementById("waEventLink").href = waLink(L.join("\n"));
+    document.getElementById("quoteOpen").hidden = true;
+    document.getElementById("quoteThanks").hidden = false;
+  });
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3400);
+}
+
+/* ============ FAQ ACCORDION ============ */
+function bindFaq() {
+  document.getElementById("faqList").addEventListener("click", e => {
+    const btn = e.target.closest(".faq-q");
+    if (!btn) return;
+    const i = Number(btn.dataset.faq);
+    const wasOpen = state.faqOpen === i;
+    state.faqOpen = wasOpen ? -1 : i;
+    document.querySelectorAll(".faq-q").forEach((b, idx) => {
+      const open = idx === state.faqOpen;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.querySelector(".faq-plus").style.transform = open ? "rotate(45deg)" : "rotate(0deg)";
+      const panel = document.getElementById("faqA" + idx);
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
   });
 }
 
@@ -852,18 +1306,11 @@ function render() {
 function initReveal() {
   const els = [...document.querySelectorAll(".reveal")];
   const revealAll = () => els.forEach(el => el.classList.add("in"));
-
   if (!("IntersectionObserver" in window)) { revealAll(); return; }
-
   const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
-    });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(el => io.observe(el));
-
-  /* filet de sécurité : si rien ne s'est déclenché (scroll capté ailleurs,
-     onglet en arrière-plan…), on montre tout au bout de 2,5 s */
   setTimeout(revealAll, 2500);
 }
 
@@ -872,60 +1319,24 @@ function initNav() {
   const nav = document.getElementById("nav");
   const burger = document.getElementById("burger");
 
-  /* fond opaque du nav dès qu'on quitte le haut de page — via un repère
-     invisible pour ne pas dépendre des évènements scroll */
   const sentinel = document.createElement("div");
   sentinel.style.cssText = "position:absolute;top:40px;left:0;width:1px;height:1px;pointer-events:none";
   document.body.appendChild(sentinel);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => nav.classList.toggle("solid", !e.isIntersecting))
-      .observe(sentinel);
+    new IntersectionObserver(([e]) => nav.classList.toggle("solid", !e.isIntersecting)).observe(sentinel);
   } else {
     nav.classList.add("solid");
   }
   window.addEventListener("scroll", () => nav.classList.toggle("solid", window.scrollY > 40), { passive: true });
+
   burger.addEventListener("click", () => {
     const open = document.body.classList.toggle("menu-open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  document.querySelectorAll("#drawer a").forEach(a =>
-    a.addEventListener("click", () => {
-      document.body.classList.remove("menu-open");
-      burger.setAttribute("aria-expanded", "false");
-    }));
-}
-
-/* ============ FORMULAIRE → WhatsApp ============ */
-function initForm() {
-  const form = document.getElementById("bookForm");
-  const toast = document.getElementById("toast");
-  const say = msg => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3400); };
-
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = form.elements;
-    let ok = true;
-    [...form.querySelectorAll(".field")].forEach(g => g.classList.remove("err"));
-    ["nom", "tel", "message"].forEach(name => {
-      if (!f[name].value.trim()) { f[name].closest(".field").classList.add("err"); ok = false; }
-    });
-    if (f.email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) {
-      f.email.closest(".field").classList.add("err"); ok = false;
-    }
-    if (!ok) { say("Merci de compléter les champs requis"); return; }
-
-    const L = [
-      "Demande de réservation — " + HOTEL.nom, "",
-      "Nom : " + f.nom.value.trim(),
-      "Tél : " + f.tel.value.trim()
-    ];
-    if (f.email.value.trim()) L.push("Email : " + f.email.value.trim());
-    L.push("", "Message : " + f.message.value.trim());
-
-    window.open(waLink(L.join("\n")), "_blank", "noopener");
-    say("Votre demande s'ouvre dans WhatsApp");
-    form.reset();
-  });
+  document.querySelectorAll("#drawer a").forEach(a => a.addEventListener("click", () => {
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
 }
 </script>
 

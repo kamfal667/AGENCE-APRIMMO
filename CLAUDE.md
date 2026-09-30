@@ -209,12 +209,14 @@ Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta),
 
 ## Points de personnalisation — template-hotel.html
 
-> Template hôtellerie de luxe (sept. 2026), retravaillé au skill *frontend-design* depuis un export Claude Design. Direction « demeure ivoirienne » : fond **bois iroko** sombre, accent **laiton martelé** unique, deux bandes claires **chaux** pour le rythme, vert **lagune** et terre de **Katiola** utilisés une seule fois chacun. Typo : **Fraunces** (titres) + **Newsreader** (corps) via Google Fonts `<link>` — pas de serif « luxe » cliché, pas d'eyebrow tout-capitale (remplacé par un intertitre italic bas-de-casse + filet laiton), pas de méta pointées (fiches `label / valeur` à la place). Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s) + repère invisible pour le fond du nav. Fichier ~35 Ko.
+> Template hôtellerie « boutique-hôtel » (reconstruit fin sept. 2026 à partir d'un export Claude Design du prospect Hôtel Sania Abidjan — `.dc.html` + composant `DCLogic`). Direction « carnet tropical » : vert forêt (`--vert`), terracotta (`--terre`), crème chaude (`--creme`/`--carte`), laiton (`--or`/`--or-clair`), touches orange/saumon. Typo : **Fraunces** (titres) + **Inter** (corps/UI) via Google Fonts `<link>`. Contrairement aux autres templates, celui-ci embarque un **vrai widget de réservation fonctionnel** (dates natives, compteur de voyageurs, calcul de nuits, lien WhatsApp pré-rempli) — toute la logique React/`sc-if`/`sc-for` de l'export d'origine a été réécrite en JS vanilla (pas de framework, pas de build). 16 photos Unsplash hotlinkées (hero, 4 chambres, 4 temps forts « L'expérience », 7 photos de galerie) — toutes vérifiées HTTP 200 avant intégration. Icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité à 2,5 s), carte Google Maps embarquée générée dynamiquement à partir de `HOTEL.adresse` (pas de clé API).
 >
-> **Piège CSS connu (hérité du voyage) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
-> **Piège scroll :** ne pas remettre `overflow-x: hidden` sur `body` (seulement sur `html`) — sur `body` ça casse `window.scrollY` et le collant du nav sur certains navigateurs/extensions.
+> **Piège CSS connu (hérité du voyage/hôtel) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
+> **Piège `hidden` + `display`:** tout élément togglé avec l'attribut `hidden` en JS (ex. `.booking-result`) a besoin d'une règle `[hidden]{display:none}` explicite si la classe porte déjà une règle `display:flex/grid` — sinon la spécificité de la règle `display` bat l'attribut `hidden` et l'élément reste visible.
+> **Piège spécificité liens de tiroir mobile :** `.drawer a` (règle générique de couleur) bat `.btn{color:var(--fg)}` sur le bouton CTA du menu mobile (même poids de spécificité, mais `.drawer a` a un sélecteur composé) — d'où la règle dédiée `.drawer a.btn { color: var(--fg); }`. Vérifier ce point sur tout futur bouton inséré dans une liste de liens stylée globalement.
+> **Devise :** le sélecteur FCFA/EUR/USD ne re-render pas toute la page — `refreshPrices()` met à jour uniquement les nœuds `[data-fcfa]` (chambres, offres, tarifs séminaire, barre mobile) à partir de la valeur `data-fcfa` stockée en FCFA.
 
-**Bloc CONFIG JS centralisé (`const HOTEL`, ligne ~660) :**
+**Bloc CONFIG JS centralisé (`const HOTEL`, ligne ~924) :**
 
 ```js
 const HOTEL = {
@@ -222,35 +224,39 @@ const HOTEL = {
   whatsapp: "225XXXXXXXXXX",              // format international sans + ni espaces (ex: 2250700000000)
   tel: "+225 XX XX XX XX XX",
   email: "reservations@votrehotel.ci",
-  adresse: "Boulevard de la Corniche, Cocody, Abidjan, Côte d'Ivoire"
+  adresse: "Cocody, Deux Plateaux, Abidjan, Côte d'Ivoire",
+  devise: "FCFA"                          // FCFA | EUR | USD — devise affichée par défaut
 };
 ```
 
-Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, meta, citations « L'équipe … » / « L'esprit … »), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact + légende carte) et tous les liens `wa.me` automatiquement.
+Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact, légende carte **et** l'iframe Google Maps, générée automatiquement via `encodeURIComponent(HOTEL.adresse)`) et tous les liens `wa.me` automatiquement. Le hero (`<h1>`) est une accroche marketing générique, pas le nom de l'hôtel — il n'est jamais réécrit par le JS, à adapter à la main si besoin.
 
-**Couleurs (variables CSS dans `:root`, ligne ~29) :**
+**Couleurs (variables CSS dans `:root`, ligne ~30) :**
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `--iroko` | `#211C16` | Bois iroko — fond principal, cartes, footer |
-| `--chaux` | `#EFE9DC` | Mur à la chaux — bandes claires (chambres, avis) |
-| `--laiton` | `#A9803C` | Laiton martelé — accent unique : CTA, filets, chiffres |
-| `--laiton-hi` | `#D8B87C` | Laiton clair — chiffres et prix sur fond sombre |
-| `--lagune` | `#31564E` | Vert lagune — **une seule** bande (citation) + survol liens |
-| `--terre` | `#9C5433` | Poterie de Katiola — **un seul** repère (badge « Populaire ») |
+| `--vert` | `#17392C` | Vert forêt — hero, bande Expérience, footer |
+| `--terre` | `#C0532B` | Terracotta — CTA principal, accents |
+| `--creme` / `--carte` | `#F5EDE1` / `#FBF6EE` | Fond de page / cartes claires |
+| `--or` / `--or-clair` | `#B68235` / `#F0C27E` | Laiton — puces, chiffres, accents sur fond sombre |
+| `--orange` | `#E2762F` | Bande Offres (fond) |
+| `--saumon` | `#F4A261` | Italique d'emphase sur fond sombre |
 
-**Tableaux de données JS (modifier directement) :**
+**Tableaux de données JS (modifier directement, prix de base toujours en FCFA — la conversion EUR/USD est automatique) :**
 
 | Tableau | Ligne ~ | Contenu |
 |---|---|---|
-| `figures` | 671 | 3 repères sous le hero : `n`, `lab`. Défauts : 1998 · 64 · 5. Ne pas dépasser 3. |
-| `planches` | 678 | 6 légendes de la galerie (mosaïque en planches sépia). Photo réelle : `style="--img:url('…')"` sur la `<figure>`. |
-| `chambres` | 688 | 3 chambres : `nom`, `flag` (badge terre ou `""`), `surface`, `vue`, `lit`, `desc`, `prix`. Photo : `--img` sur `.room__img`. |
-| `forfaits` | 710 | 3 forfaits : `nom`, `sub`, `inc[]`, `prix`. |
-| `services` | 729 | 4 services : `icon` (clé du set `ICONS` : `plate`, `spa`, `waves`, `board`), `nom`, `desc`. |
-| `avis` | 737 | 3 avis : `txt`, `nom`, `ville` (5 étoiles fixes). |
+| `chambres` | 936 | 4 chambres : `key`, `nom`, `fcfa`, `specs`, `flag` (badge ou `""`), `perks[]`, `img` (URL Unsplash sans paramètres, ajoutés automatiquement par `img()`). |
+| `experiences` | 956 | 4 temps forts numérotés (rooftop/restaurant/piscine/spa) : `num`, `nom`, `desc`, `img`. |
+| `avis` | 968 | 3 avis clients : `txt`, `nom`, `ville`. |
+| `offers` | 975 | 3 offres exclusives au site : `style` (`claire`/`sombre`), `tag`, `nom` (HTML autorisé, `<em>`), `fcfa`, `per` (ex. `" / nuit"`, espace de tête obligatoire), `inc[]`. |
+| `galerie` | 985 | 7 photos : `cap`, `layout` (`""`/`big`/`tall`/`wide`, contrôle la mosaïque), `img`. |
+| `faqsData` | 996 | 6 paires `[question, réponse]`. |
+| `seminaire` | 1006 | `{ study, half }` — tarifs FCFA journée/demi-journée d'étude. |
 
-Photo de couverture du hero : décommenter `--hero-photo: url("…")` dans `:root` (elle se pose au-dessus du dégradé crépuscule).
+Salles de réunion (tableau Akwaba/Lagune/Baobab, capacités théâtre/U/conseil) et distances (aéroport, Plateau, Riviera, Marcory) sont codées directement dans le HTML de la section `#affaires`/`#acces` (pas de tableau JS séparé) — modifier le balisage si besoin.
+
+**Formulaire devis séminaire (`#quoteForm`) :** validation front (entreprise/nom/email requis), au submit bascule vers un message WhatsApp récapitulatif pré-rempli et affiche un état de remerciement — aucun backend, aucune donnée stockée.
 
 ## Points de personnalisation — template-evenementiel.html
 
