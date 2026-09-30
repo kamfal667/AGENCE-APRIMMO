@@ -20,6 +20,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- Animations de scroll : GSAP + ScrollTrigger (pin/scrub fiables) + Lenis (défilement fluide inertiel) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
 <style>
   /* ============================================================
      [Nom de l'Hôtel] — boutique-hôtel, Abidjan
@@ -57,10 +62,13 @@
 
   * { box-sizing: border-box; }
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--nav-h) + 14px);
     overflow-x: hidden;
   }
+  html.lenis { height: auto; }
+  html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+  html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  html.lenis.lenis-stopped { overflow: hidden; }
   html.js .reveal { opacity: 0; transform: translateY(22px); }
   html.js .reveal.in { opacity: 1; transform: none; }
   .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -104,6 +112,8 @@
   .band--claire { background: var(--carte); color: var(--encre); }
   .band--orange { background: var(--terre); color: var(--clair); }
   section { position: relative; }
+  /* fond opaque requis pour les sections qui glissent par-dessus une section épinglée (voir initStack) */
+  .band--cover { background: var(--creme); box-shadow: 0 -40px 60px -20px rgba(0,0,0,.25); }
 
   /* ---------- chapitre (eyebrow) ---------- */
   .chapitre {
@@ -761,7 +771,7 @@
   </section>
 
   <!-- ===================== AFFAIRES ===================== -->
-  <section class="band band--fx" id="affaires">
+  <section class="band band--fx band--cover" id="affaires">
     <div class="sect-fx" data-fx="iris" aria-hidden="true"></div>
     <div class="shell biz-grid">
       <div class="reveal">
@@ -894,7 +904,7 @@
   </section>
 
   <!-- ===================== GALERIE ===================== -->
-  <section class="band band--fx" id="galerie" style="padding-bottom:0">
+  <section class="band band--fx band--cover" id="galerie" style="padding-bottom:0">
     <div class="sect-fx" data-fx="zoom" aria-hidden="true"></div>
     <div class="shell">
       <div class="sec-head split reveal">
@@ -1110,6 +1120,7 @@ const img = (id, w) => `${id}?w=${w}&q=75&auto=format&fit=crop`;
 
 /* ============ INIT ============ */
 document.documentElement.classList.add("js");
+if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
@@ -1120,8 +1131,10 @@ document.addEventListener("DOMContentLoaded", () => {
   bindCheck();
   bindForm();
   bindFaq();
+  initSmoothScroll();
   initReveal();
   initSectionFx();
+  initStack();
   initNav();
 
   if (location.hash) {
@@ -1376,11 +1389,18 @@ function bindFaq() {
 function initReveal() {
   const els = [...document.querySelectorAll(".reveal, .fx-pop, .fx-grow, .fx-over, .fx-side")];
   const revealAll = () => els.forEach(el => el.classList.add("in"));
-  if (!("IntersectionObserver" in window)) { revealAll(); return; }
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  els.forEach(el => io.observe(el));
+  if (typeof ScrollTrigger === "undefined") {
+    if (!("IntersectionObserver" in window)) { revealAll(); return; }
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => io.observe(el));
+    setTimeout(revealAll, 2500);
+    return;
+  }
+  els.forEach(el => {
+    ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => el.classList.add("in") });
+  });
   setTimeout(revealAll, 2500);
 }
 
@@ -1391,12 +1411,52 @@ function initSectionFx() {
   const els = [...document.querySelectorAll(".sect-fx, .stripe--finale")];
   if (!els.length) return;
   const showAll = () => els.forEach(el => el.classList.add("in"));
-  if (!("IntersectionObserver" in window)) { showAll(); return; }
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
-  els.forEach(el => io.observe(el));
+  if (typeof ScrollTrigger === "undefined") {
+    if (!("IntersectionObserver" in window)) { showAll(); return; }
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
+    els.forEach(el => io.observe(el));
+    setTimeout(showAll, 2500);
+    return;
+  }
+  els.forEach(el => {
+    ScrollTrigger.create({ trigger: el, start: "top 115%", once: true, onEnter: () => el.classList.add("in") });
+  });
   setTimeout(showAll, 2500);
+}
+
+/* ============ DÉFILEMENT FLUIDE (Lenis) ============ */
+function initSmoothScroll() {
+  if (typeof Lenis === "undefined" || typeof gsap === "undefined") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lenis = new Lenis({ duration: 1.1, smoothWheel: true, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+/* ============ PILE COLLANTE (GSAP ScrollTrigger pin) ============
+   #experience et #offres restent épinglées pendant que la section suivante
+   (#affaires, #galerie — fond opaque via .band--cover) glisse par-dessus et
+   les recouvre. pinSpacing:false = pas d'espace réservé, la section suivante
+   chevauche directement au lieu de juste s'arrêter après. */
+function initStack() {
+  if (typeof ScrollTrigger === "undefined") return;
+  ScrollTrigger.matchMedia({
+    "(min-width: 720px)": function () {
+      [["#experience"], ["#offres"]].forEach(([sel]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom top", pin: true, pinSpacing: false });
+      });
+    }
+  });
+  /* les images en lazy-load changent la hauteur de page après coup : on recale les repères */
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+  document.querySelectorAll("img[loading=\"lazy\"]").forEach(img => {
+    if (!img.complete) img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+  });
 }
 
 /* ============ NAV ============ */
