@@ -161,6 +161,50 @@
     animation: stripeShift 26s linear infinite;
   }
   @keyframes stripeShift { to { background-position: 220px 0; } }
+  html.js .stripe--finale { transform: scaleX(0); transform-origin: left; }
+  html.js .stripe--finale.in { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.65,0,.35,1); }
+
+  /* ---------- transitions de section : une signature différente à chaque frontière ----------
+     Un bandeau plein de la couleur de la section précédente recouvre le haut de la section
+     suivante ; au scroll, il se rétracte/s'efface selon un mouvement propre (rideau, diagonale,
+     iris, biais, guillotine, zoom, tombée) pour révéler la section réelle en dessous. */
+  .sect-fx {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none;
+    height: clamp(90px, 14vw, 200px); opacity: 0;
+  }
+  html.js .sect-fx { opacity: 1; }
+  html.js .sect-fx.in { transition: transform 1.15s cubic-bezier(.65,0,.35,1), clip-path 1.15s cubic-bezier(.65,0,.35,1), opacity .5s ease .5s; }
+  /* respire davantage en haut pour laisser la place au panneau de transition */
+  .band--fx { padding-top: clamp(120px, 16vw, 220px); }
+
+  .sect-fx[data-fx="curtain"]        { background: var(--carte); transform-origin: top; transform: scaleY(1); }
+  .sect-fx[data-fx="curtain"].in     { transform: scaleY(0); }
+
+  .sect-fx[data-fx="diagonal-r"]     { background: var(--creme); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .sect-fx[data-fx="diagonal-r"].in  { clip-path: polygon(100% 0, 100% 0, 100% 35%, 55% 100%); opacity: 0; }
+
+  .sect-fx[data-fx="diagonal-l"]     { background: var(--creme); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .sect-fx[data-fx="diagonal-l"].in  { clip-path: polygon(0 0, 0 0, 45% 100%, 0 100%); opacity: 0; }
+
+  .sect-fx[data-fx="iris"]           { background: var(--vert); clip-path: circle(150% at 50% 0%); }
+  .sect-fx[data-fx="iris"].in        { clip-path: circle(0% at 50% 0%); }
+
+  .sect-fx[data-fx="skew"]           { background: var(--creme); transform-origin: left top; transform: skewX(0deg) scaleX(1); }
+  .sect-fx[data-fx="skew"].in        { transform: skewX(-16deg) scaleX(0); }
+
+  .sect-fx[data-fx="wipe-up"]        { background: var(--carte); clip-path: inset(0 0 0% 0); }
+  .sect-fx[data-fx="wipe-up"].in     { clip-path: inset(0 0 100% 0); }
+
+  .sect-fx[data-fx="zoom"]           { background: var(--terre); transform: scale(1); }
+  .sect-fx[data-fx="zoom"].in        { transform: scale(1.6); opacity: 0; }
+
+  .sect-fx[data-fx="slide-down"]     { background: var(--creme); transform: translateY(0%); }
+  .sect-fx[data-fx="slide-down"].in  { transform: translateY(100%); opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sect-fx { display: none !important; }
+    html.js .stripe--finale { transform: none !important; }
+  }
 
   /* ---------- NAV ---------- */
   header.nav {
@@ -661,7 +705,8 @@
   </section>
 
   <!-- ===================== CHAMBRES ===================== -->
-  <section class="band" id="chambres">
+  <section class="band band--fx" id="chambres">
+    <div class="sect-fx" data-fx="curtain" aria-hidden="true"></div>
     <div class="shell">
       <div class="sec-head split reveal">
         <div>
@@ -683,7 +728,8 @@
   </section>
 
   <!-- ===================== EXPERIENCE ===================== -->
-  <section class="band band--fonce" id="experience">
+  <section class="band band--fonce band--fx" id="experience">
+    <div class="sect-fx" data-fx="diagonal-r" aria-hidden="true"></div>
     <div class="shell">
       <div class="sec-head reveal" style="max-width:56ch">
         <span class="chapitre">L'expérience</span>
@@ -698,7 +744,8 @@
   </section>
 
   <!-- ===================== AFFAIRES ===================== -->
-  <section class="band" id="affaires">
+  <section class="band band--fx" id="affaires">
+    <div class="sect-fx" data-fx="iris" aria-hidden="true"></div>
     <div class="shell biz-grid">
       <div class="reveal">
         <span class="chapitre">Affaires &amp; séminaires</span>
@@ -763,7 +810,8 @@
   </section>
 
   <!-- ===================== ACCES ===================== -->
-  <section class="band band--claire" id="acces">
+  <section class="band band--claire band--fx" id="acces">
+    <div class="sect-fx" data-fx="skew" aria-hidden="true"></div>
     <div class="shell acces-grid">
       <div class="reveal">
         <span class="chapitre">Le quartier &amp; l'accès</span>
@@ -796,7 +844,8 @@
   </section>
 
   <!-- ===================== AVIS ===================== -->
-  <section class="band" id="avis">
+  <section class="band band--fx" id="avis">
+    <div class="sect-fx" data-fx="wipe-up" aria-hidden="true"></div>
     <div class="shell">
       <div class="avis-head reveal">
         <div>
@@ -813,7 +862,8 @@
   </section>
 
   <!-- ===================== OFFRES ===================== -->
-  <section class="band band--orange" id="offres">
+  <section class="band band--orange band--fx" id="offres">
+    <div class="sect-fx" data-fx="diagonal-l" aria-hidden="true"></div>
     <div class="shell">
       <div class="sec-head split reveal">
         <div>
@@ -827,7 +877,8 @@
   </section>
 
   <!-- ===================== GALERIE ===================== -->
-  <section class="band" id="galerie" style="padding-bottom:0">
+  <section class="band band--fx" id="galerie" style="padding-bottom:0">
+    <div class="sect-fx" data-fx="zoom" aria-hidden="true"></div>
     <div class="shell">
       <div class="sec-head split reveal">
         <h2 style="margin:0">Un avant-goût.</h2>
@@ -838,7 +889,8 @@
   </section>
 
   <!-- ===================== FAQ ===================== -->
-  <section class="band" id="faq" style="max-width:980px;margin-inline:auto">
+  <section class="band band--fx" id="faq" style="max-width:980px;margin-inline:auto">
+    <div class="sect-fx" data-fx="slide-down" aria-hidden="true"></div>
     <div class="shell" style="width:min(820px,92vw)">
       <span class="chapitre reveal">Questions fréquentes</span>
       <h2 class="reveal" style="font-size:clamp(28px,4vw,48px);margin:0 0 34px">Avant de réserver.</h2>
@@ -849,7 +901,7 @@
 
   <!-- ===================== RESERVER / FOOTER ===================== -->
   <section class="reserver-band" id="reservation">
-    <div class="stripe"></div>
+    <div class="stripe stripe--finale"></div>
     <div class="shell" style="padding:clamp(72px,10vw,128px) 0 56px">
       <h2 class="reserver-head reveal">Akwaba. <em>Votre chambre vous attend.</em></h2>
       <p class="reserver-sub reveal">Réservez en direct : meilleur tarif, petit-déjeuner offert, annulation flexible.</p>
@@ -1052,6 +1104,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindForm();
   bindFaq();
   initReveal();
+  initSectionFx();
   initNav();
 
   if (location.hash) {
@@ -1312,6 +1365,21 @@ function initReveal() {
   }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(el => io.observe(el));
   setTimeout(revealAll, 2500);
+}
+
+/* ============ TRANSITIONS DE SECTION ============
+   Un bandeau signature différent à chaque frontière de section (voir .sect-fx
+   dans le CSS) ; déclenché un peu avant que la frontière n'entre à l'écran. */
+function initSectionFx() {
+  const els = [...document.querySelectorAll(".sect-fx, .stripe--finale")];
+  if (!els.length) return;
+  const showAll = () => els.forEach(el => el.classList.add("in"));
+  if (!("IntersectionObserver" in window)) { showAll(); return; }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
+  els.forEach(el => io.observe(el));
+  setTimeout(showAll, 2500);
 }
 
 /* ============ NAV ============ */
