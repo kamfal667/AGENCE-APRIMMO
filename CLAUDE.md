@@ -376,6 +376,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `monsieur-ceremonies` | https://monsieur-ceremonies.vercel.app | événementiel — **Site Immersif** (sombre, accent lime) — source de `templates/template-evenementiel/`, pas encore pushé sur GitHub |
 | `ophirciel` | https://ophirciel.vercel.app | événementiel — **Site Immersif sur mesure** (clair, accent cyan, visuels corporate dédiés — pas la base par défaut), pas encore pushé sur GitHub |
 | `stephys-eden` | https://stephys-eden.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder, pas encore pushé sur GitHub |
+| `hotel-demo` | https://hotel-demo-two-tau.vercel.app | hôtel — démo du nouveau `template-hotel.html`, pas un prospect réel, coordonnées placeholder. **`hotel-demo.vercel.app` (sans suffixe) est pris par un tiers** — toujours utiliser l'URL `-two-tau` ci-dessus. |
 
 ## Vercel config
 
