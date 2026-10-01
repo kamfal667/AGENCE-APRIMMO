@@ -379,6 +379,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `hotel-demo` | https://hotel-demo-two-tau.vercel.app | hôtel — démo du nouveau `template-hotel.html`, pas un prospect réel, coordonnées placeholder. **`hotel-demo.vercel.app` (sans suffixe) est pris par un tiers** — toujours utiliser l'URL `-two-tau` ci-dessus. |
 | `atome-group-ci` | https://atome-group-ci.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `jeep-service` | https://jeep-service.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
+| `event-group-225` | https://event-group-225.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 
 ## Vercel config
 
