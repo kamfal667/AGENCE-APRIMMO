@@ -381,6 +381,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `jeep-service` | https://jeep-service.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `event-group-225` | https://event-group-225.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `manif-service` | https://manif-service.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
+| `kid-info` | https://kid-info.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 
 ## Vercel config
 
