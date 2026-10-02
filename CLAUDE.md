@@ -165,47 +165,50 @@ Un seul bloc à modifier — le JS propage les valeurs partout automatiquement.
 
 ## Points de personnalisation — template-voyage.html
 
-> Template modernisé (août 2026) : direction « carnet de route » — hero minuit, cartes destinations en **timbres de passeport** (code IATA), section **Omra & Hajj** dédiée, offres en **cartes d'embarquement**, ligne d'itinéraire signature. Polices via Google Fonts `<link>` (Bricolage Grotesque / Newsreader / Space Mono) — plus de fonts base64 inline, fichier ~65 Ko. **Piège CSS connu :** la règle « revealed » doit être `html.js .reveal.in` (et non `.reveal.in`) sinon `html.js .reveal { opacity:0 }` la bat en spécificité et tout le contenu scroll-révélé reste invisible.
+> Template reconstruit fin sept. 2026 à partir d'un export Claude Design (Sania Voyages). Direction « carnet d'escale » : lagune profonde, corail, soleil, prune — remplace l'ancien « carnet de route » (timbres IATA, Omra & Hajj). Toute la logique `sc-if`/`sc-for`/composant React de l'export a été réécrite en JS vanilla, zéro dépendance, pas de build. Polices via Google Fonts `<link>` (Bricolage Grotesque / Newsreader / Inter). Hero en **éventail de 3 photos** pivotées, destinations **filtrables** (Tout / Afrique / International), tableau comparatif « nous vs comparateurs en ligne », avis clients en **cartes polaroïd pivotées**, formulaire de devis avec sélecteur de type de voyage (segmented control) et état « envoyé » avec lien WhatsApp pré-rempli.
 >
-> **Header (sept. 2026) : refonte « classique ».** `header.nav` = logo rond (SVG avion inline) + nom empilé avec micro-baseline `Abidjan · Côte d'Ivoire` collés **à gauche** (`.brand__mark` + `.brand__txt`), liens `.nav-links` en Bricolage bas-de-casse poussés **à droite** (`margin-left:auto`), filet vertical puis CTA WhatsApp. Transparent sur le hero (dégradé `header.nav::before` pour la lisibilité) → `.solid` blanc au scroll. Rien touché au drawer mobile.
+> **Piège CSS connu (hérité des autres templates) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
+> **Pas de GSAP ici** — contrairement à `template-hotel.html`, ce template garde le système de révélation léger (IntersectionObserver + classe `.reveal`/`.in`, filet de sécurité `setTimeout` à 2,5 s). Ne pas ajouter GSAP/ScrollTrigger/Lenis sans demande explicite : ça n'a été validé que pour le template hôtel.
 >
-> **Images libres de droits (Unsplash, hotlink — pas de base64).** URLs `images.unsplash.com/photo-…` avec suffixe `?w=…&q=…&auto=format&fit=crop`. Emplacements : fond hero (`.hero__photo`, calque masqué + `.hero::after` dégradé encre) ; photo en tête de chaque timbre destination (`.stamp__img`, champ `img` du tableau `destinations`, le code IATA passe en incrustation bas-gauche) ; fond de la bande Omra & Hajj (`.band--palm`, double dégradé vert par-dessus la photo de Médine) ; bandeau photo en tête de chaque carte d'embarquement (`.pass__img`, champ `img` du tableau `offers`). Pour changer une photo d'une destination/offre : remplacer l'ID `photo-…` dans le tableau JS ; tester l'URL (HTTP 200) avant de committer.
+> **Images libres de droits (Unsplash, hotlink — pas de base64).** 20 photos au total, toutes vérifiées HTTP 200 avant intégration : URL brute `images.unsplash.com/photo-…` stockée dans chaque tableau de données (champ `img`), suffixes `?w=…&q=75&auto=format&fit=crop` ajoutés automatiquement par la fonction `img()`. Emplacements : hero (3 photos en éventail, `hero__plate` p1/p2/p3) ; 4 photos « Pour qui » (`audiences[].img`) ; 8 photos destinations (`DEST[].img`) ; 1 photo Entreprises (bloc `.biz-img`, codée en dur dans le HTML, pas dans un tableau JS) ; 4 photos avis clients (`reviews[].img`). Pour changer une photo : remplacer l'ID `photo-…` dans le tableau JS (ou dans le `<img src>` pour la photo Entreprises) ; toujours tester l'URL en HTTP 200 avant de committer.
 
-**Bloc CONFIG JS centralisé (`const AGENCE`, ligne ~785 du template) :**
+**Bloc CONFIG JS centralisé (`const AGENCE`, ligne ~616) :**
 
 ```js
 const AGENCE = {
   nom: "[Nom de l'Agence]",
-  whatsapp: "225XXXXXXXXXX",     // format international sans + ni espaces (ex: 2250700000000)
+  whatsapp: "225XXXXXXXXXX",     // format international sans + ni espaces (ex : 2250700000000)
   tel: "+225 XX XX XX XX XX",
   email: "contact@votreagence.ci",
-  adresse: "Abidjan, Côte d'Ivoire"
+  adresse: "Cocody, Abidjan · Lun–Sam, 9 h–18 h"
 };
 ```
 
-Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta), `tel`, `email`, `adresse` (bloc contact + footer) et tous les liens `wa.me` automatiquement.
+Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta, tableau comparatif), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact) et tous les liens `wa.me` automatiquement.
 
-**Couleurs (variables CSS dans `:root`, ligne ~24) :**
+**Couleurs (variables CSS dans `:root`, ligne ~29) :**
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `--ink` | `#14203A` | Bleu minuit — fond hero, bandes sombres, footer |
-| `--sand` | `#F4EDE1` | Parchemin chaud — fond de sections claires, cartes |
-| `--clay` | `#C56B3E` | Terre de Sienne — CTA principaux, ligne d'itinéraire, accents |
-| `--palm` | `#3B6B5A` | Vert oasis sourd — bande Omra & Hajj |
-| `--gold` | `#C6A15B` | Laiton — filets fins, sceaux, eyebrows sur fond sombre |
+| `--lagune` / `--lagune-fonce` | `#0E4B50` / `#08363A` | Vert lagune — fond hero, footer |
+| `--corail` / `--corail-fonce` | `#E0663F` / `#B4461F` | Corail — CTA principaux, bande Méthode |
+| `--soleil` | `#F2B33D` | Accent doré — chiffres, filets sur fond sombre |
+| `--prune` | `#5A1F45` | Bande Entreprises (une seule occurrence) |
+| `--sable` / `--blush` / `--menthe` / `--beurre` / `--orchidee` | tons clairs | Fonds de bandes claires (destinations, avis, devis) et puces de couleur |
 
-**Tableaux de données JS (modifier directement) :**
+**Tableaux de données JS (modifier directement, ligne ~616) :**
 
 | Tableau | Ligne ~ | Contenu |
 |---|---|---|
-| `destinations` | 819 | 8 escales : `code` (IATA), `name`, `country`, `dur`, `price` (FCFA), `promo` (label du sceau ou `""`), `img` (URL Unsplash de la photo du timbre). Alimente aussi le select du hero et celui du formulaire. |
-| `pilgrimage` | 830 | 3 forfaits Omra/Hajj : `gate`, `name`, `dur`, `inc[]`, `price` (texte libre), `wa` (message), `wide:true` pour la carte pleine largeur. |
-| `services` | 842 | 6 lignes du registre numéroté (`t`, `d`). |
-| `offers` | 851 | 3 cartes d'embarquement : `label`, `featured`, `route`, `name`, `inc[]`, `old`/`now` (FCFA), `seat`, `tarif`, `img` (URL Unsplash du bandeau). |
-| `stats` | 863 | `pre` (`+` ou ``), `n` (compteur animé), `suf`, `lab`. Défauts : +6 000 · +45 · +12 · 24h/7j. |
-| `testimonials` | 870 | `init`, `name`, `dest`, `txt`. |
-| `steps` | 877 | 4 étapes (`t`, `d`). |
+| `promises` | 640 | 4 promesses de réassurance sous le hero : `bg`/`fg` (couleurs), `icon` (clé du set `IC`), `title`, `text`. |
+| `audiences` | 647 | 4 profils « Pour qui » : `color`, `num`, `title`, `text`, `img`. |
+| `DEST` | 658 | 8 destinations : `r` (région `afrique`/`monde`, pilote le filtre), `name`, `country`, `length`, `price` (FCFA, texte), `text`, `img`. |
+| `steps` | 677 | 4 étapes de la méthode : `num`, `title`, `text`. |
+| `bizItems` | 684 | 6 lignes de la checklist Entreprises (texte simple). |
+| `compare` | 686 | 6 lignes du tableau comparatif : `label`, `us`, `them`. |
+| `reviews` | 695 | 4 avis clients : `color`, `rot` (degré de rotation de la carte), `quote`, `name`, `trip`, `img`. |
+| `faqsData` | 706 | 6 paires `[question, réponse]`. |
+| `tripTypes` | 715 | 4 options du sélecteur « Vous voyagez… » dans le formulaire de devis. |
 
 ## Points de personnalisation — template-hotel.html
 
@@ -382,6 +385,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `event-group-225` | https://event-group-225.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `manif-service` | https://manif-service.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `kid-info` | https://kid-info.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
+| `voyage-demo` | https://voyage-demo-black.vercel.app | voyage — démo du nouveau `template-voyage.html`, pas un prospect réel, coordonnées placeholder. **`voyage-demo.vercel.app` (sans suffixe) est pris par un tiers** — toujours utiliser l'URL `-black` ci-dessus. |
 
 ## Vercel config
 
