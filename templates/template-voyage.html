@@ -3,13 +3,13 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Nom de l'Agence] — Agence de voyage & pèlerinage à Abidjan | Vols, hôtels, visa, Omra & Hajj</title>
-<meta name="description" content="[Nom de l'Agence], agence de voyage et de pèlerinage à Abidjan. Billets d'avion, hôtels, visa, Omra, Hajj et séjours organisés vers Dubaï, Istanbul, Djeddah, Paris et plus. Devis gratuit sur WhatsApp.">
-<meta name="theme-color" content="#14203A">
+<title>[Nom de l'Agence] — Voyages sur mesure depuis Abidjan | Afrique &amp; international</title>
+<meta name="description" content="[Nom de l'Agence], agence de voyages sur mesure à Abidjan. Séjours en Afrique et à l'international pour couples, familles, groupes et entreprises. Devis gratuit sous 24 h.">
+<meta name="theme-color" content="#0E4B50">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="[Nom de l'Agence] — Le départ commence ici">
-<meta property="og:description" content="Agence de voyage & pèlerinage à Abidjan : vols, hôtels, visa, Omra, Hajj et séjours tout inclus. Devis gratuit.">
+<meta property="og:title" content="[Nom de l'Agence] — Partez loin. On s'occupe de tout.">
+<meta property="og:description" content="Agence de voyages sur mesure à Abidjan : Afrique et international, particuliers et entreprises. Devis gratuit, paiement en plusieurs fois.">
 <meta property="og:locale" content="fr_FR">
 <!-- TODO: remplacer par l'URL réelle après déploiement -->
 <meta property="og:url" content="https://votreagence.example">
@@ -18,542 +18,326 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+  /* ============================================================
+     [Nom de l'Agence] — voyages sur mesure, Abidjan
+     Palette « carnet d'escale » : lagune profonde, corail, soleil,
+     prune — reconstruit depuis un export Claude Design (Sania Voyages).
+     ============================================================ */
   :root {
-    --ink:      #14203A;
-    --ink-2:    #1E2F4E;
-    --sand:     #F4EDE1;
-    --sand-2:   #EBE0CE;
-    --paper:    #FFFFFF;
-    --clay:     #C56B3E;
-    --clay-d:   #A9552D;
-    --palm:     #3B6B5A;
-    --palm-d:   #2E5445;
-    --gold:     #C6A15B;
-    --wa:       #25D366;
+    --lagune:       #0E4B50;
+    --lagune-fonce: #08363A;
+    --corail:       #E0663F;
+    --corail-fonce: #B4461F;
+    --soleil:       #F2B33D;
+    --prune:        #5A1F45;
+    --sable:        #F8ECDD;
+    --blush:        #FBE3D8;
+    --menthe:       #DDEFEC;
+    --beurre:       #FCEFCF;
+    --orchidee:     #F3DDE9;
+    --wa:           #1FA855;
+    --wa-fonce:     #137F3F;
 
-    --text:     #1B2536;
-    --muted:    #5C6577;
-    --line:     #D9CFBE;
-    --line-ink: rgba(255,255,255,.16);
+    --bg:        #FFFCF7;
+    --carte:     #FFFFFF;
+    --encre:     #221F1C;
+    --encre-mut: #6B645D;
+    --ligne:     rgba(34,31,28,.13);
 
-    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-    --body:    "Newsreader", Georgia, "Times New Roman", serif;
-    --mono:    "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --display: "Bricolage Grotesque", -apple-system, sans-serif;
+    --serif:   "Newsreader", Georgia, serif;
+    --body:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-    --nav-h: 70px;
-    --shadow:    0 18px 44px -22px rgba(20,32,58,.34);
-    --shadow-lg: 0 34px 70px -28px rgba(20,32,58,.44);
+    --nav-h: 68px;
+    --radius: 10px;
+    --shadow: 0 24px 60px -24px rgba(8,54,58,.35);
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); overflow-x: hidden; }
-  html.js .reveal { opacity: 0; transform: translateY(22px); }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 14px);
+    overflow-x: hidden;
+  }
+  html.js .reveal { opacity: 0; transform: translateY(20px); }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .d1 { transition-delay: .07s; } .d2 { transition-delay: .14s; }
+  .d3 { transition-delay: .21s; } .d4 { transition-delay: .28s; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+    .hero__plate { animation: none !important; }
+  }
+
   body {
     margin: 0;
     font-family: var(--body);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.65;
-    color: var(--text);
-    background: var(--paper);
+    color: var(--encre);
+    background: var(--bg);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.08; margin: 0; letter-spacing: -.015em; }
+  h1, h2, h3 {
+    font-family: var(--display); font-weight: 400;
+    line-height: 1.04; letter-spacing: -.012em; margin: 0; text-wrap: balance;
+  }
   p { margin: 0 0 1em; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; display: block; }
-  ::selection { background: var(--clay); color: #fff; }
+  em { font-family: var(--serif); font-style: italic; }
+  ::selection { background: color-mix(in srgb, var(--corail) 30%, transparent); }
+  :focus-visible { outline: 2px solid var(--corail); outline-offset: 3px; }
+  table { border-collapse: collapse; width: 100%; }
 
-  .shell { width: min(1200px, 92vw); margin-inline: auto; }
-  .band  { padding-block: clamp(72px, 10vw, 128px); position: relative; }
+  .shell { width: min(1240px, 92vw); margin-inline: auto; }
+  .band  { padding-block: clamp(64px, 9vw, 120px); position: relative; }
   section { position: relative; }
 
-  /* ---------- reveal ---------- */
-  .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-  html.js .reveal.in { opacity: 1; transform: none; }
-  .d1 { transition-delay: .07s; } .d2 { transition-delay: .14s; }
-  .d3 { transition-delay: .21s; } .d4 { transition-delay: .28s; }
-  .d5 { transition-delay: .35s; } .d6 { transition-delay: .42s; }
-  @media (prefers-reduced-motion: reduce) {
-    html.js .reveal { opacity: 1; transform: none; }
-    html { scroll-behavior: auto; }
-    .route__marker { animation: none !important; }
-  }
+  .chapitre { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--corail-fonce); margin: 0 0 16px; font-weight: 600; }
+  .chapitre::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+  .on-dark .chapitre, .on-plum .chapitre { color: var(--soleil); }
+  .on-dark .chapitre::before, .on-plum .chapitre::before { background: var(--soleil); }
 
-  /* ---------- shared bits ---------- */
-  .eyebrow {
-    font-family: var(--mono); font-size: 12px; font-weight: 700;
-    letter-spacing: .22em; text-transform: uppercase; color: var(--clay);
-    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
-  }
-  .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
-  .band--ink .eyebrow, .band--palm .eyebrow { color: var(--gold); }
+  .sec-head h2 { font-size: clamp(34px, 4.4vw, 56px); }
+  .sec-head p { font-size: 16px; color: var(--encre-mut); margin: 16px 0 0; max-width: 52ch; }
+  .on-dark .sec-head p, .on-plum .sec-head p { color: rgba(255,252,247,.78); }
 
-  .sec-head { max-width: 60ch; margin: 0 0 52px; }
-  .sec-head h2 { font-size: clamp(28px, 4.4vw, 46px); }
-  .sec-head p { font-size: 18px; color: var(--muted); margin: 14px 0 0; }
-  .band--ink .sec-head p, .band--palm .sec-head p { color: rgba(255,255,255,.72); }
-
+  /* ---------- boutons ---------- */
   .btn {
-    --bg: var(--clay); --fg: #fff;
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    font-family: var(--mono); font-weight: 700; font-size: 13px;
-    letter-spacing: .12em; text-transform: uppercase;
-    padding: 15px 26px; border: 0; cursor: pointer; border-radius: 2px;
-    background: var(--bg); color: var(--fg);
+    font-family: var(--display); font-weight: 600; font-size: 15.5px;
+    padding: 14px 24px; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer;
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
-    line-height: 1.1; text-align: center;
+    min-height: 48px; line-height: 1.1;
   }
-  .btn svg { width: 17px; height: 17px; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -12px rgba(20,32,58,.5); }
-  .btn--clay:hover { background: var(--clay-d); }
-  .btn--ink   { --bg: var(--ink); }
-  .btn--palm  { --bg: var(--palm); }
-  .btn--palm:hover { background: var(--palm-d); }
-  .btn--wa    { --bg: var(--wa); --fg: #05331B; }
-  .btn--wa:hover { background: #1FBE5B; }
-  .btn--ghost { --bg: transparent; --fg: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
-  .btn--ghost:hover { --bg: rgba(255,255,255,.1); }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn--corail { background: var(--corail); border-color: var(--corail); color: #fff; }
+  .btn--corail:hover { background: var(--corail-fonce); border-color: var(--corail-fonce); color: #fff; }
+  .btn--wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+  .btn--wa:hover { background: var(--wa-fonce); border-color: var(--wa-fonce); color: #fff; }
+  .btn--soleil { background: var(--soleil); border-color: var(--soleil); color: var(--prune); }
+  .btn--soleil:hover { background: #FFC75A; border-color: #FFC75A; color: var(--prune); }
+  .btn--ghost { background: transparent; border-color: var(--ligne); color: var(--encre); }
+  .btn--ghost:hover { border-color: var(--encre); transform: none; box-shadow: none; }
   .btn--block { width: 100%; }
-  .btn--lg { padding: 18px 30px; font-size: 14px; }
+  .btn svg { width: 16px; height: 16px; }
 
-  /* ---------- route line (signature) ---------- */
-  .route { --dot: 11px; }
-  .route__wire {
-    display: flex; align-items: center; gap: 0;
-    width: 100%;
-  }
-  .route__node {
-    font-family: var(--display); font-weight: 800; font-size: 17px;
-    letter-spacing: .04em; white-space: nowrap; color: inherit;
-    display: flex; flex-direction: column; line-height: 1.05;
-  }
-  .route__node small { font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .6; margin-top: 4px; }
-  .route__path {
-    position: relative; flex: 1; height: 2px; margin: 0 16px;
-    background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
-    opacity: .5;
-  }
-  .route__path::before, .route__path::after {
-    content: ""; position: absolute; top: 50%; width: var(--dot); height: var(--dot);
-    border-radius: 50%; background: currentColor; transform: translateY(-50%);
-  }
-  .route__path::before { left: -3px; }
-  .route__path::after  { right: -3px; opacity: .0; }
-  .route__marker {
-    position: absolute; top: 50%; left: 0; font-size: 15px; line-height: 1;
-    transform: translate(-50%, -50%);
-    animation: fly 5.5s cubic-bezier(.6,0,.4,1) infinite;
-  }
-  @keyframes fly { 0% { left: 4%; } 55% { left: 96%; } 55.01% { opacity: 0; } 60% { opacity: 0; left: 4%; } 65%,100% { opacity: 1; left: 4%; } }
-
-  /* ---------- NAV (classique : logo à gauche, liens à droite) ---------- */
-  header.nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
-    display: flex; align-items: center;
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  header.nav::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(20,32,58,.6), rgba(20,32,58,0));
-    transition: opacity .3s ease;
-  }
-  header.nav.solid::before { opacity: 0; }
-  header.nav.solid {
-    background: rgba(255,255,255,.93);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--line), 0 14px 34px -26px rgba(20,32,58,.55);
-  }
-  .nav .shell { display: flex; align-items: center; }
-
-  .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; transition: color .3s; }
-  .brand__mark {
-    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%;
-    display: grid; place-items: center; color: currentColor;
-    border: 1.5px solid rgba(255,255,255,.45);
-    transition: color .3s, border-color .3s, background .3s;
-  }
-  .brand__mark svg { width: 18px; height: 18px; }
-  .nav.solid .brand__mark { border-color: var(--clay); color: var(--clay); background: rgba(197,107,62,.08); }
-  .brand__txt { display: flex; flex-direction: column; line-height: 1; }
-  .brand__txt b { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
-  .brand__txt i {
-    font-family: var(--mono); font-style: normal; font-size: 9.5px;
-    letter-spacing: .18em; text-transform: uppercase; opacity: .68; margin-top: 4px;
-  }
-  .nav.solid .brand { color: var(--ink); }
-
-  .nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  .nav-links a {
-    position: relative; font-family: var(--display); font-weight: 600; font-size: 14.5px;
-    color: rgba(255,255,255,.86); padding: 8px 15px; transition: color .2s;
-  }
-  .nav-links a::after {
-    content: ""; position: absolute; left: 15px; right: 15px; bottom: 3px; height: 2px;
-    background: var(--clay); transform: scaleX(0); transform-origin: left;
-    transition: transform .22s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.solid .nav-links a { color: var(--text); }
-  .nav-links a:hover { color: var(--clay); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-
-  .nav-cta { margin-left: 24px; position: relative; }
-  .nav-cta::before {
-    content: ""; position: absolute; left: -24px; top: 50%; transform: translateY(-50%);
-    width: 1px; height: 26px; background: rgba(255,255,255,.28);
-  }
-  .nav.solid .nav-cta::before { background: var(--line); }
-
-  .hamburger { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
-  .hamburger span { position: absolute; left: 9px; right: 9px; height: 2px; background: #fff; transition: .3s; }
-  .nav.solid .hamburger span { background: var(--ink); }
-  .hamburger span:nth-child(1) { top: 15px; }
-  .hamburger span:nth-child(2) { top: 21px; }
-  .hamburger span:nth-child(3) { top: 27px; }
-  body.menu-open .hamburger span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  /* ---------- NAV ---------- */
+  header.nav { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  header.nav::after { content: ""; display: block; height: 1px; background: var(--ligne); }
+  .nav .shell { display: flex; align-items: center; gap: 26px; padding-block: 14px; min-height: var(--nav-h); box-sizing: border-box; }
+  .brand { margin-right: auto; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand b { font-family: var(--display); font-weight: 600; font-size: 23px; letter-spacing: .005em; color: var(--lagune); }
+  .brand span { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--corail-fonce); }
+  .nav-links { display: flex; gap: 26px; align-items: center; white-space: nowrap; }
+  .nav-links a { font-size: 14.5px; color: var(--encre); transition: color .2s; }
+  .nav-links a:hover { color: var(--corail-fonce); }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+  .nav-cta .btn { padding: 10px 18px; font-size: 13.5px; min-height: 40px; }
+  .hamburger { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; flex: none; }
+  .hamburger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--lagune); transition: .3s; }
+  .hamburger span:nth-child(1) { top: 16px; } .hamburger span:nth-child(2) { top: 22px; } .hamburger span:nth-child(3) { top: 28px; }
+  body.menu-open .hamburger span:nth-child(1) { top: 22px; transform: rotate(45deg); }
   body.menu-open .hamburger span:nth-child(2) { opacity: 0; }
-  body.menu-open .hamburger span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+  body.menu-open .hamburger span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
 
-  .drawer {
-    position: fixed; inset: var(--nav-h) 0 0 0; z-index: 99;
-    background: var(--sand); display: flex; flex-direction: column; padding: 20px 7vw;
-    transform: translateY(-10px); opacity: 0; pointer-events: none; transition: .25s;
-  }
+  .drawer { position: fixed; inset: var(--nav-h) 0 0 0; z-index: 59; background: var(--bg); display: flex; flex-direction: column; padding: 18px 7vw; transform: translateY(-10px); opacity: 0; pointer-events: none; transition: .25s; overflow-y: auto; }
   body.menu-open .drawer { transform: none; opacity: 1; pointer-events: auto; }
-  .drawer a { font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); padding: 16px 2px; border-bottom: 1px solid var(--line); }
-  .drawer .btn { margin-top: 20px; }
+  .drawer a { font-family: var(--display); font-size: 19px; color: var(--encre); padding: 15px 2px; border-bottom: 1px solid var(--ligne); }
+  .drawer .btn { margin-top: 18px; }
 
   /* ---------- HERO ---------- */
-  .hero {
-    background: var(--ink); color: #fff; overflow: hidden;
-    min-height: 100svh; display: flex; align-items: center;
-    padding-top: calc(var(--nav-h) + 28px); padding-bottom: 56px;
-  }
-  .hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .hero__photo {
-    position: absolute; inset: 0;
-    background: url("https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1680&q=60&auto=format&fit=crop") center/cover no-repeat;
-    opacity: .26;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,0) 92%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,0) 92%);
-  }
-  .hero::after {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(108deg, rgba(20,32,58,.9) 0%, rgba(20,32,58,.62) 46%, rgba(20,32,58,.3) 100%);
-  }
-  .hero__arc {
-    position: absolute; width: 150vmax; height: 150vmax; right: -50vmax; top: -46vmax;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at center, transparent 61.5%, rgba(198,161,91,.22) 61.6%, rgba(198,161,91,.22) 61.9%, transparent 62%),
-      radial-gradient(circle at center, transparent 68.5%, rgba(198,161,91,.13) 68.6%, rgba(198,161,91,.13) 68.9%, transparent 69%),
-      radial-gradient(circle at center, transparent 74.5%, rgba(198,161,91,.08) 74.6%, rgba(198,161,91,.08) 74.9%, transparent 75%);
-  }
-  .hero__glow { position: absolute; width: 620px; height: 620px; border-radius: 50%; filter: blur(90px);
-    background: radial-gradient(circle, rgba(197,107,62,.5), transparent 70%); top: -180px; left: -160px; opacity: .55; }
-  .hero__grain { position: absolute; inset: 0; opacity: .35;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.4) 1px, transparent 0);
-    background-size: 42px 42px;
-    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 72%, transparent); }
-  .hero__ticket {
-    position: absolute; right: -2px; top: 24%; font-family: var(--mono); font-size: 11px;
-    letter-spacing: .3em; color: rgba(255,255,255,.16); writing-mode: vertical-rl; text-transform: uppercase;
-  }
+  .hero { background: var(--lagune); color: var(--sable); overflow: hidden; }
+  .hero__blob1 { position: absolute; right: -14vw; top: -18vw; width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; border-radius: 50%; background: var(--corail); opacity: .9; }
+  .hero__blob2 { position: absolute; right: 22vw; bottom: -9vw; width: 18vw; height: 18vw; max-width: 260px; max-height: 260px; border-radius: 50%; background: var(--soleil); }
+  .hero .shell { position: relative; z-index: 1; padding-block: clamp(56px, 8vw, 110px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(48px, 6vw, 88px); align-items: center; }
+  .hero__kicker { margin: 0 0 26px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soleil); display: flex; align-items: center; gap: 12px; }
+  .hero__kicker::before { content: ""; width: 32px; height: 2px; background: var(--soleil); }
+  .hero h1 { font-weight: 400; font-size: clamp(46px, 6.4vw, 92px); line-height: 1.01; letter-spacing: -.012em; }
+  .hero h1 em { color: var(--soleil); font-style: italic; }
+  .hero__lede { margin: 30px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.7; color: color-mix(in srgb, var(--sable) 84%, transparent); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .hero__note { margin: 20px 0 0; font-size: 13px; color: color-mix(in srgb, var(--sable) 64%, transparent); }
 
-  .hero .shell { position: relative; z-index: 2; }
-  .hero__inner { max-width: 760px; }
-  .hero .eyebrow { color: var(--gold); margin-bottom: 22px; }
-  .hero h1 { font-size: clamp(40px, 7vw, 78px); letter-spacing: -.03em; }
-  .hero h1 em { font-style: normal; color: var(--clay); }
-  .hero h1 .u { position: relative; white-space: nowrap; }
-  .hero h1 .u::after { content: ""; position: absolute; left: 0; right: 0; bottom: .07em; height: 3px; background: var(--gold); opacity: .8; }
-  .hero .lede { font-size: clamp(17px, 2.2vw, 21px); color: rgba(255,255,255,.82); max-width: 54ch; margin: 24px 0 40px; }
+  .hero__fan { position: relative; width: 100%; aspect-ratio: 1 / .92; }
+  .hero__plate { position: absolute; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); outline: 2px solid var(--soleil); }
+  .hero__plate img { width: 100%; height: 100%; object-fit: cover; }
+  html.js .hero__plate { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .hero__plate.p1 { left: 0; top: 16%; width: 46%; aspect-ratio: 3/4; transform: rotate(-7deg); }
+  .hero__plate.p2 { left: 27%; top: 0; width: 48%; aspect-ratio: 3/4; transform: rotate(2deg); z-index: 2; animation-delay: .1s; }
+  .hero__plate.p3 { right: 0; top: 24%; width: 42%; aspect-ratio: 3/4; transform: rotate(8deg); animation-delay: .2s; }
 
-  .hero__route {
-    background: rgba(255,255,255,.05); border: 1px solid var(--line-ink);
-    border-radius: 3px; padding: 22px 24px; color: #fff;
-    display: grid; grid-template-columns: 1fr auto; gap: 22px 20px; align-items: center;
-    max-width: 640px;
-  }
-  .hero__route .route { grid-column: 1 / -1; }
-  .hero__route .route__wire { color: rgba(255,255,255,.85); }
-  .hero__dest { position: relative; min-width: 150px; }
-  .hero__dest select {
-    appearance: none; -webkit-appearance: none; width: 100%;
-    font-family: var(--display); font-weight: 800; font-size: 17px; color: #fff;
-    background: transparent; border: 0; border-bottom: 2px solid var(--clay);
-    padding: 4px 22px 6px 0; cursor: pointer;
-  }
-  .hero__dest select:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-  .hero__dest select option { color: var(--ink); }
-  .hero__dest::after { content: "▾"; position: absolute; right: 2px; top: 4px; color: var(--clay); pointer-events: none; }
-  .hero__route .btn { grid-column: 1 / -1; }
+  /* ---------- REASSURANCE ---------- */
+  .promesses { border-bottom: 1px solid var(--ligne); }
+  .promesses .shell { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .promesse { padding: 32px 28px 32px 0; display: flex; gap: 16px; align-items: flex-start; border-right: 1px solid var(--ligne); margin-right: 28px; }
+  .promesse__ico { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .promesse__ico svg { width: 18px; height: 18px; }
+  .promesse h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.2; margin: 0; }
+  .promesse p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--encre-mut); }
 
-  .hero__trust { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px 30px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.72); }
-  .hero__trust span { display: inline-flex; align-items: center; gap: 9px; }
-  .hero__trust span::before { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
+  /* ---------- POUR QUI ---------- */
+  .audiences { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 28px; }
+  .audience__img { aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; }
+  .audience__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .audience:hover .audience__img img { transform: scale(1.05); }
+  .audience__num { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .audience__num span { width: 26px; height: 2px; }
+  .audience h3 { margin: 8px 0 0; font-size: 25px; font-weight: 600; font-family: var(--display); }
+  .audience p { margin: 10px 0 0; font-size: 14.5px; color: var(--encre-mut); }
 
-  /* ---------- DESTINATIONS — passport stamps ---------- */
-  .band--sand { background: var(--sand); }
-  .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .stamp {
-    position: relative; background: var(--paper); border: 1px solid var(--line);
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: transform .26s cubic-bezier(.2,.7,.2,1), box-shadow .26s;
-  }
-  .stamp:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .stamp__img {
-    position: relative; height: 156px; background-size: cover; background-position: center;
-    background-color: var(--ink);
-  }
-  .stamp__img::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(20,32,58,0) 34%, rgba(20,32,58,.58) 100%);
-  }
-  .stamp__body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-  .stamp__code {
-    position: absolute; left: 16px; bottom: 11px; z-index: 1; color: #fff;
-    font-family: var(--display); font-weight: 800; font-size: 33px; letter-spacing: .03em;
-    line-height: 1; text-shadow: 0 2px 14px rgba(20,32,58,.5);
-  }
-  .stamp__city { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: var(--display); font-weight: 700; font-size: 18px; }
-  .stamp__city span { font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .stamp__rule { height: 1px; background: var(--line); margin: 14px 0 12px; }
-  .stamp__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .stamp__price { margin-top: 4px; font-family: var(--body); font-size: 15px; color: var(--muted); }
-  .stamp__price b { font-family: var(--display); font-weight: 800; font-size: 21px; color: var(--text); }
-  .stamp__cta { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
-  .stamp__cta::after { content: "→"; transition: transform .2s; }
-  .stamp:hover .stamp__cta::after { transform: translateX(4px); }
-  .stamp__seal {
-    position: absolute; top: 12px; right: 12px; z-index: 1; width: 64px; height: 64px;
-    border: 2px solid #fff; border-radius: 50%; color: #fff;
-    display: grid; place-items: center; text-align: center; transform: rotate(-14deg);
-    font-family: var(--mono); font-weight: 700; font-size: 9px; letter-spacing: .12em;
-    text-transform: uppercase; background: rgba(169,85,45,.62); backdrop-filter: blur(2px);
-    text-shadow: 0 1px 6px rgba(20,32,58,.5);
-  }
-  .dest-note { margin: 40px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted); }
+  /* ---------- DESTINATIONS ---------- */
+  .band--sable { background: var(--sable); }
+  .seg { display: inline-flex; border: 1px solid var(--ligne); border-radius: 999px; padding: 3px; background: var(--carte); }
+  .seg-opt { position: relative; padding: 8px 17px; font-size: 13.5px; border-radius: 999px; cursor: pointer; color: var(--encre-mut); transition: background .2s, color .2s; }
+  .seg-opt.active { background: var(--lagune); color: #fff; }
+  .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 44px 28px; }
+  .dest { display: flex; flex-direction: column; }
+  .dest__img { aspect-ratio: 4/3; border-radius: 4px; overflow: hidden; position: relative; }
+  .dest__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .dest:hover .dest__img img { transform: scale(1.06); }
+  .dest__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-mut); font-variant-numeric: tabular-nums; }
+  .dest__meta .country { display: flex; align-items: center; gap: 6px; }
+  .dest__meta svg { width: 13px; height: 13px; }
+  .dest h3 { margin: 8px 0 0; font-size: 25px; font-weight: 600; font-family: var(--display); }
+  .dest > p { margin: 8px 0 0; font-size: 14px; color: var(--encre-mut); flex: 1; }
+  .dest__price { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ligne); }
+  .dest__price .val { font-size: 13px; color: var(--encre-mut); }
+  .dest__price .val b { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--encre); font-variant-numeric: tabular-nums; }
+  .dest__price a { font-size: 13.5px; display: flex; align-items: center; gap: 6px; color: var(--corail-fonce); }
+  .dest__price svg { width: 14px; height: 14px; }
 
-  /* ---------- PILGRIMAGE ---------- */
-  .band--palm {
-    color: #fff;
-    background:
-      linear-gradient(180deg, rgba(43,79,65,.88), rgba(43,79,65,.93)),
-      url("https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1680&q=55&auto=format&fit=crop") center/cover no-repeat var(--palm);
-  }
-  .band--palm::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background: radial-gradient(circle at 88% 12%, rgba(198,161,91,.22), transparent 45%);
-  }
-  .pilgrim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .pilgrim-lede { grid-column: 1 / -1; font-family: var(--body); font-style: italic; font-size: clamp(18px, 2.4vw, 24px);
-    max-width: 44ch; color: rgba(255,255,255,.9); margin: 0 0 12px; }
-  .pcard {
-    background: var(--sand); color: var(--text); border: 1px solid rgba(0,0,0,.06);
-    padding: 26px 26px 24px; display: flex; flex-direction: column;
-  }
-  .pcard.wide { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-  .pcard__gate { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--palm-d); }
-  .pcard h3 { font-size: 23px; margin: 8px 0 0; }
-  .pcard .dur { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-  .pcard ul { list-style: none; margin: 16px 0 20px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-  .pcard li { font-size: 15px; padding-left: 20px; position: relative; }
-  .pcard li::before { content: "✦"; position: absolute; left: 0; color: var(--palm); font-size: 11px; top: 4px; }
-  .pcard .price { margin-top: auto; font-family: var(--body); font-size: 14px; color: var(--muted); }
-  .pcard .price b { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--text); display: block; }
-  .pcard .btn { margin-top: 16px; }
-  .pcard.wide ul { flex-direction: row; flex-wrap: wrap; gap: 8px 22px; margin: 0; flex: 1 1 320px; }
-  .pcard.wide .price { margin: 0; }
-  .pcard.wide .btn { margin: 0; }
+  /* ---------- METHODE ---------- */
+  .band--corail { background: var(--corail-fonce); color: #fff; }
+  .methode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px 0; }
+  .etape { padding: 0 28px; border-left: 1px solid rgba(255,255,255,.3); }
+  .etape .num { margin: 0; font-family: var(--display); font-weight: 400; font-size: 60px; line-height: 1; color: var(--soleil); font-variant-numeric: tabular-nums; }
+  .etape h3 { margin: 18px 0 0; font-family: var(--display); font-weight: 600; font-size: 21px; }
+  .etape p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,.88); }
 
-  /* ---------- SERVICES — numbered ledger ---------- */
-  .ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
-  .lrow { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 26px 0; border-top: 1px solid var(--line); align-items: start; }
-  .lrow:nth-child(1), .lrow:nth-child(2) { border-top: 0; }
-  .lrow__n { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--clay); letter-spacing: .05em; padding-top: 5px; }
-  .lrow h3 { font-size: 20px; }
-  .lrow p { margin: 8px 0 0; font-size: 15.5px; color: var(--muted); }
+  /* ---------- ENTREPRISES ---------- */
+  .band--plum { background: var(--prune); color: var(--sable); }
+  .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px clamp(40px, 6vw, 96px); align-items: center; }
+  .biz-img { aspect-ratio: 5/4; border-radius: 4px; overflow: hidden; outline: 2px solid var(--soleil); }
+  .biz-img img { width: 100%; height: 100%; object-fit: cover; }
+  .biz-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
+  .biz-list li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid rgba(255,252,247,.16); font-size: 15px; line-height: 1.5; }
+  .biz-list svg { flex: none; margin-top: 3px; width: 16px; height: 16px; color: var(--soleil); }
 
-  /* ---------- OFFERS — boarding passes ---------- */
-  .band--paper { background: var(--paper); }
-  .off-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-  .pass {
-    position: relative; background: var(--sand); border: 1px solid var(--line);
-    display: flex; flex-direction: column; transition: transform .24s, box-shadow .24s;
-  }
-  .pass:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .pass.featured { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .pass.featured .pass__label { color: var(--gold); }
-  .pass.featured .pass__stub { border-color: var(--line-ink); }
-  .pass.featured .pass__price b { color: #fff; }
-  .pass.featured .pass__inc li { color: rgba(255,255,255,.86); }
-  .pass__img { height: 128px; background-size: cover; background-position: center; background-color: var(--ink); }
-  .pass__head { padding: 22px 26px 18px; }
-  .pass__label { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); }
-  .pass__head h3 { font-size: 22px; margin: 10px 0 4px; }
-  .pass__route { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
-  .pass.featured .pass__route { color: rgba(255,255,255,.6); }
-  .pass__perf { position: relative; height: 22px; border-top: 1px dashed var(--line); }
-  .pass.featured .pass__perf { border-color: var(--line-ink); }
-  .pass__perf::before, .pass__perf::after {
-    content: ""; position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper);
-  }
-  .pass.featured .pass__perf::before, .pass.featured .pass__perf::after { background: var(--paper); }
-  .band--paper .pass__perf::before, .band--paper .pass__perf::after { background: var(--paper); }
-  .pass__perf::before { left: -11px; }
-  .pass__perf::after  { right: -11px; }
-  .pass__body { padding: 6px 26px 26px; display: flex; flex-direction: column; flex: 1; }
-  .pass__inc { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .pass__inc li { position: relative; padding-left: 22px; font-size: 15px; color: var(--text); }
-  .pass__inc li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; background: var(--clay); transform: rotate(45deg); }
-  .pass__price { margin-top: auto; display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-  .pass__price .old { font-family: var(--mono); font-size: 13px; text-decoration: line-through; color: var(--muted); }
-  .pass__price b { font-family: var(--display); font-weight: 800; font-size: 25px; color: var(--clay); }
-  .pass__stub { border-top: 1px dashed var(--line); padding-top: 14px; font-family: var(--mono);
-    font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-    display: flex; justify-content: space-between; }
+  /* ---------- COMPARATIF ---------- */
+  .compare-wrap { max-width: 1040px; margin: 0 auto; }
+  .compare-wrap .sec-head { text-align: center; max-width: 46ch; margin-inline: auto; margin-bottom: 48px; }
+  .compare-wrap .chapitre { justify-content: center; }
+  table.compare { font-size: 14.5px; }
+  table.compare th { padding: 14px 12px; font-family: var(--display); font-weight: 600; }
+  table.compare th:first-child { width: 48%; text-align: left; }
+  table.compare th.us { background: var(--lagune); color: #fff; text-align: center; border-radius: var(--radius) var(--radius) 0 0; }
+  table.compare th.them { text-align: center; color: var(--encre-mut); font-weight: 500; }
+  table.compare td { padding: 17px 12px; border-bottom: 1px solid var(--ligne); }
+  table.compare td.us { text-align: center; background: var(--menthe); color: var(--lagune); font-weight: 500; }
+  table.compare td.us svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+  table.compare td.them { text-align: center; color: var(--encre-mut); }
 
-  /* ---------- STATS ---------- */
-  .band--ink { background: var(--ink); color: #fff; }
-  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 8px 26px; border-left: 1px solid var(--line-ink); }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat .num { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5vw, 56px); line-height: 1; color: #fff; letter-spacing: -.02em; }
-  .stat .num .pre { color: var(--gold); }
-  .stat .num .suf { color: var(--gold); font-size: .5em; }
-  .stat .lab { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  /* ---------- AVIS ---------- */
+  .band--blush { background: var(--blush); }
+  .avis-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
+  .avis-stars { display: flex; align-items: center; gap: 14px; }
+  .avis-stars .row { display: flex; gap: 3px; color: var(--soleil); }
+  .avis-stars svg { width: 17px; height: 17px; }
+  .avis-stars span { font-size: 13.5px; color: var(--encre-mut); }
+  .avis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px 28px; align-items: start; }
+  .avis-card { margin: 0; padding: 12px 12px 22px; background: var(--carte); border: 1px solid var(--ligne); border-top: 5px solid var(--corail); box-shadow: 0 10px 28px -16px rgba(34,31,28,.3); transition: transform .3s ease; }
+  .avis-card:hover { transform: rotate(0deg) translateY(-6px) !important; }
+  .avis-card__img { aspect-ratio: 1/1; border-radius: 2px; overflow: hidden; }
+  .avis-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .avis-card blockquote { margin: 18px 6px 0; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; }
+  .avis-card figcaption { margin: 16px 6px 0; font-size: 13px; line-height: 1.5; }
+  .avis-card figcaption strong { font-weight: 600; }
+  .avis-card figcaption span { color: var(--encre-mut); }
 
-  /* ---------- TESTIMONIALS ---------- */
-  .quote-wrap { max-width: 860px; }
-  .qtrack { overflow: hidden; }
-  .qslides { display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
-  .qslide { min-width: 100%; }
-  .qslide blockquote { margin: 0; }
-  .qslide .txt { font-family: var(--body); font-style: italic; font-weight: 400; font-size: clamp(21px, 3vw, 30px); line-height: 1.45; color: var(--text); }
-  .qslide .who { margin-top: 26px; display: flex; align-items: center; gap: 14px; }
-  .qslide .mono-badge { width: 46px; height: 46px; display: grid; place-items: center; background: var(--ink); color: #fff;
-    font-family: var(--mono); font-weight: 700; font-size: 14px; }
-  .qslide .who b { font-family: var(--display); font-weight: 700; font-size: 15px; display: block; }
-  .qslide .who span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .qnav { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
-  .qdots { display: flex; gap: 8px; }
-  .qdots button { width: 28px; height: 3px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: background .2s; }
-  .qdots button.on { background: var(--clay); }
-  .qarrow { width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; cursor: pointer;
-    display: grid; place-items: center; color: var(--ink); font-size: 16px; transition: .2s; }
-  .qarrow:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px clamp(40px, 6vw, 96px); }
+  .faq-intro p { font-size: 15px; color: var(--encre-mut); margin-top: 24px; }
+  .faq-intro a { color: var(--corail-fonce); text-decoration: underline; }
+  .faq-list { border-top: 1px solid var(--ligne); align-self: start; }
+  .faq-item { border-bottom: 1px solid var(--ligne); }
+  .faq-q { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.25; min-height: 44px; }
+  .faq-q:hover { color: var(--corail-fonce); }
+  .faq-q svg { flex: none; width: 20px; height: 20px; color: var(--corail); transition: transform .25s; }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-a p { margin: 0 0 24px; font-size: 15px; line-height: 1.7; color: var(--encre-mut); max-width: 60ch; }
 
-  /* ---------- STEPS ---------- */
-  .steps-line { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .steps-line::before { content: ""; position: absolute; top: 6px; left: 7%; right: 7%; height: 2px;
-    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px); }
-  .stp { position: relative; padding-top: 34px; }
-  .stp::before { content: ""; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%;
-    background: var(--clay); box-shadow: 0 0 0 5px var(--sand); }
-  .stp__n { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--clay); }
-  .stp h3 { font-size: 18px; margin: 8px 0 6px; }
-  .stp p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  /* ---------- DEVIS ---------- */
+  .band--menthe { background: var(--menthe); }
+  .devis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 56px clamp(40px, 6vw, 96px); align-items: start; }
+  .contacts { margin-top: 40px; border-top: 1px solid var(--ligne); }
+  .contact-row { display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--ligne); }
+  .contact-row__ico { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .contact-row__ico svg { width: 17px; height: 17px; }
+  .contact-row .lab { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-mut); }
+  .contact-row .val { display: block; margin-top: 3px; font-size: 15.5px; font-variant-numeric: tabular-nums; }
 
-  /* ---------- CONTACT ---------- */
-  .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
-  .form-card { background: var(--paper); border: 1px solid var(--line); padding: 32px 34px; }
-  .form-card h3 { font-size: 22px; }
-  .form-card .lead { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 8px 0 24px; }
-  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .fgroup { display: flex; flex-direction: column; gap: 7px; }
-  .fgroup.full { grid-column: 1 / -1; }
-  .fgroup label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
-  .fgroup label .req { color: var(--clay); }
-  .fgroup input, .fgroup select, .fgroup textarea {
-    font-family: var(--body); font-size: 16px; color: var(--text);
-    background: var(--sand); border: 1px solid var(--line); border-radius: 2px;
-    padding: 12px 14px; width: 100%; min-width: 0; transition: border-color .18s, background .18s;
-  }
-  .fgroup textarea { resize: vertical; min-height: 96px; }
-  .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus { outline: none; border-color: var(--clay); background: #fff; }
-  .fgroup.err input, .fgroup.err select, .fgroup.err textarea { border-color: #C0392B; background: #FDF3F2; }
-  .errmsg { display: none; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #C0392B; }
-  .fgroup.err .errmsg { display: block; }
-  .form-card .btn { margin-top: 8px; }
-  .form-note { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 14px 0 0; }
-  .contact-grid > *, .frow > *, .fgroup, .off-grid > *, .dest-grid > *, .ledger > * { min-width: 0; }
-
-  .stub { background: var(--ink); color: #fff; padding: 30px 30px; display: flex; flex-direction: column; gap: 22px; }
-  .stub h3 { font-size: 19px; }
-  .stub .row { display: flex; gap: 14px; align-items: flex-start; }
-  .stub .row .k { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); width: 74px; flex: 0 0 auto; padding-top: 3px; }
-  .stub .row .v { font-size: 15.5px; }
-  .stub .row .v small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: rgba(255,255,255,.55); text-transform: uppercase; margin-top: 3px; }
-  .stub .divider { height: 1px; background: var(--line-ink); }
-  .stub .hours .hrow { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; font-family: var(--mono); letter-spacing: .04em; }
-  .stub .hours .hrow span:last-child { color: var(--gold); }
-  .stub .hours .hrow.closed span:last-child { color: rgba(255,255,255,.4); }
-  .stub .btn { margin-top: 4px; }
+  .devis-box { background: var(--carte); border: 1px solid var(--ligne); border-top: 5px solid var(--corail); border-radius: var(--radius); padding: clamp(24px, 3.4vw, 42px); box-shadow: 0 4px 24px -10px rgba(34,31,28,.14); }
+  form.devis { display: grid; gap: 20px; }
+  .field { display: grid; gap: 8px; }
+  .field label { font-size: 13px; }
+  .field .input { font: inherit; font-size: 15px; color: var(--encre); border: 1px solid var(--ligne); border-radius: 6px; padding: 11px 13px; background: #fff; min-height: 46px; box-sizing: border-box; width: 100%; }
+  .field textarea.input { min-height: 90px; resize: vertical; }
+  .field.err .input { border-color: var(--corail-fonce); box-shadow: 0 0 0 1px var(--corail-fonce); }
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .seg-full { display: flex; flex-wrap: wrap; }
+  .seg-full .seg-opt { flex: 1; justify-content: center; text-align: center; }
+  .devis-note { margin: -6px 0 0; font-size: 12.5px; text-align: center; color: var(--encre-mut); }
+  .devis-thanks { text-align: center; padding: 48px 8px; }
+  .devis-thanks .check { display: inline-grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--lagune); border-radius: 50%; color: var(--lagune); }
+  .devis-thanks .check svg { width: 26px; height: 26px; }
+  .devis-thanks h3 { margin: 24px 0 0; font-weight: 400; font-size: 34px; }
+  .devis-thanks p { margin: 14px auto 0; max-width: 36ch; font-size: 15px; color: var(--encre-mut); }
+  .devis-thanks .row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 
   /* ---------- FOOTER ---------- */
-  footer { background: var(--ink); color: rgba(255,255,255,.66); padding-top: 68px; }
-  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 46px; }
-  footer .brand { color: #fff; margin-bottom: 16px; }
-  footer .fabout { font-size: 14.5px; max-width: 34ch; }
-  footer h4 { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 16px; }
-  footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  footer ul a { font-size: 14.5px; transition: color .2s; }
-  footer ul a:hover { color: var(--gold); }
-  .partners { display: flex; flex-wrap: wrap; gap: 7px; }
-  .partners span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: rgba(255,255,255,.8);
-    border: 1px solid var(--line-ink); padding: 6px 9px; }
-  .socials { display: flex; gap: 9px; margin-top: 16px; }
-  .socials a { width: 38px; height: 38px; border: 1px solid var(--line-ink); display: grid; place-items: center; color: #fff; transition: .2s; }
-  .socials a:hover { background: var(--clay); border-color: var(--clay); }
-  .socials svg { width: 17px; height: 17px; }
-  .foot-bottom { border-top: 1px solid var(--line-ink); padding: 22px 0; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+  footer.foot { background: var(--lagune-fonce); color: var(--sable); }
+  .foot-grid { padding: 72px 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+  .foot-brand { grid-column: span 2; min-width: 0; }
+  .foot-brand p.big { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
+  .foot-brand p.desc { margin: 14px 0 0; max-width: 40ch; font-size: 14.5px; line-height: 1.7; color: color-mix(in srgb, var(--sable) 72%, transparent); }
+  .foot-col { display: grid; gap: 10px; align-content: start; font-size: 14px; }
+  .foot-col .lab { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soleil); margin-bottom: 6px; }
+  .foot-col a { color: var(--sable); }
+  .foot-col a:hover { color: var(--soleil); }
+  .foot-col span.muted { color: color-mix(in srgb, var(--sable) 72%, transparent); }
+  .foot-bottom { margin-top: 48px; padding: 22px 0 28px; border-top: 1px solid color-mix(in srgb, var(--sable) 16%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: color-mix(in srgb, var(--sable) 62%, transparent); }
 
-  /* ---------- floating WA + toast ---------- */
-  .wa-float { position: fixed; bottom: 22px; right: 22px; z-index: 90; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--wa); display: grid; place-items: center; color: #05331B; box-shadow: 0 14px 30px -10px rgba(37,211,102,.6); transition: transform .2s; }
-  .wa-float:hover { transform: scale(1.07); }
-  .wa-float svg { width: 30px; height: 30px; }
-  .toast { position: fixed; bottom: 92px; right: 22px; z-index: 95; background: var(--ink); color: #fff;
-    padding: 13px 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
-    box-shadow: var(--shadow-lg); transform: translateY(16px); opacity: 0; pointer-events: none; transition: .3s; max-width: 300px; }
-  .toast.show { transform: none; opacity: 1; }
+  /* ---------- flottants ---------- */
+  .wa-float { position: fixed; right: 26px; bottom: 26px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--wa); color: #fff; box-shadow: var(--shadow); font-size: 14px; transition: transform .18s ease, background .18s ease; }
+  .wa-float:hover { background: var(--wa-fonce); transform: translateY(-2px); color: #fff; }
+  .wa-float__dot { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); display: grid; place-items: center; }
+  .wa-float__dot svg { width: 16px; height: 16px; }
 
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 1024px) {
-    .dest-grid { grid-template-columns: repeat(2, 1fr); }
-    .off-grid { grid-template-columns: 1fr; max-width: 440px; }
-    .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-    .steps-line { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
-    .steps-line::before { display: none; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .foot-grid { grid-template-columns: 1fr 1fr; }
-    .pilgrim-grid { grid-template-columns: 1fr; }
-    .pcard.wide { flex-direction: column; align-items: flex-start; }
-  }
-  @media (max-width: 720px) {
-    body { font-size: 16px; }
-    .reveal { opacity: 1 !important; transform: none !important; }
-    .nav-links, .nav .nav-cta { display: none; }
+  .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--ligne); }
+  .mobile-bar .btn { min-height: 48px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .nav-links { display: none; }
     .hamburger { display: block; }
-    .ledger { grid-template-columns: 1fr; }
-    .lrow:nth-child(2) { border-top: 1px solid var(--line); }
-    .dest-grid { grid-template-columns: 1fr; max-width: 380px; }
-    .frow { grid-template-columns: 1fr; }
-    .foot-grid { grid-template-columns: 1fr; }
-    .hero__route { grid-template-columns: 1fr; }
-    .stat-grid { grid-template-columns: 1fr; }
-    .stat { border-left: 0; padding-left: 0; }
   }
-  @media (max-width: 400px) {
-    .brand__txt i { display: none; }
-    .brand__mark { width: 34px; height: 34px; }
+  @media (max-width: 760px) {
+    .nav-cta .btn--ghost { display: none; }
+    .wa-float { display: none; }
+    .mobile-bar { display: grid; }
+    body { padding-bottom: 72px; }
+    .foot-brand { grid-column: span 1; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 15.5px; }
+    .promesse { border-right: 0; margin-right: 0; padding-right: 0; }
   }
 </style>
 </head>
@@ -562,299 +346,268 @@
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="shell">
-      <a href="#hero" class="brand" aria-label="Accueil">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>
-        </span>
-        <span class="brand__txt"><b id="agenceNameNav">Sahel Voyages</b><i>Abidjan · Côte d'Ivoire</i></span>
+      <a href="#top" class="brand">
+        <b id="agenceNameNav">[Nom de l'Agence]</b>
+        <span>Abidjan</span>
       </a>
       <nav class="nav-links">
+        <a href="#pour-qui">Pour qui</a>
         <a href="#destinations">Destinations</a>
-        <a href="#pelerinage">Omra &amp; Hajj</a>
-        <a href="#services">Services</a>
-        <a href="#offres">Offres</a>
-        <a href="#contact">Contact</a>
+        <a href="#entreprises">Entreprises</a>
+        <a href="#avis">Avis</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn--wa nav-cta" data-wa="Bonjour, je souhaite un devis pour un voyage. Pouvez-vous m'aider ?">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.4c0 6.55-5.34 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.44 0 9.87-4.43 9.88-9.88a9.78 9.78 0 00-2.88-6.98A9.76 9.76 0 0012.07 2c-5.45 0-9.88 4.43-9.88 9.88a9.85 9.85 0 001.51 5.26l-.99 3.61 3.95-1.04z"></path></svg>
-        Devis WhatsApp
-      </a>
-      <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-cta">
+        <a class="btn btn--ghost" id="navWa" href="#" target="_blank" rel="noopener" style="border-color:var(--wa);color:var(--wa-fonce)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn--corail" href="#devis">Demander un devis</a>
+      </div>
+      <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <nav class="drawer" id="drawer">
+    <a href="#pour-qui">Pour qui</a>
     <a href="#destinations">Destinations</a>
-    <a href="#pelerinage">Omra &amp; Hajj</a>
-    <a href="#services">Services</a>
-    <a href="#offres">Offres spéciales</a>
-    <a href="#contact">Contact</a>
-    <a class="btn btn--wa" data-wa="Bonjour, je souhaite un devis pour un voyage. Pouvez-vous m'aider ?">Devis sur WhatsApp</a>
+    <a href="#entreprises">Entreprises</a>
+    <a href="#avis">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--corail" href="#devis">Demander un devis</a>
   </nav>
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="hero">
-    <div class="hero__bg">
-      <div class="hero__photo"></div>
-      <div class="hero__arc"></div>
-      <div class="hero__glow"></div>
-      <div class="hero__grain"></div>
-      <div class="hero__ticket">Boarding · Abidjan · ABJ</div>
-    </div>
+  <section class="hero" id="top">
+    <div class="hero__blob1"></div>
+    <div class="hero__blob2"></div>
     <div class="shell">
-      <div class="hero__inner">
-        <p class="eyebrow">Agence de voyage &amp; pèlerinage — Abidjan</p>
-        <h1>Le départ<br>commence <em>ici</em>.</h1>
-        <p class="lede">Billets, hôtels, visas, Omra, Hajj et séjours sur mesure. Vous nous dites où&nbsp;— on s'occupe du reste, de la demande de devis jusqu'à l'embarquement.</p>
-
-        <form class="hero__route" id="searchForm">
-          <div class="route">
-            <div class="route__wire">
-              <span class="route__node">ABJ<small>Abidjan</small></span>
-              <span class="route__path"><span class="route__marker">✈</span></span>
-              <span class="hero__dest">
-                <label for="hDest" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Destination</label>
-                <select id="hDest">
-                  <option value="">Destination…</option>
-                </select>
-              </span>
-            </div>
-          </div>
-          <button type="submit" class="btn btn--clay btn--block">Demander mon devis</button>
-        </form>
-
-        <div class="hero__trust">
-          <span>+6 000 voyageurs &amp; pèlerins</span>
-          <span>+45 destinations</span>
-          <span>Assistance 24h/24</span>
+      <div>
+        <p class="hero__kicker">Agence de voyages sur mesure</p>
+        <h1>Partez loin.<br>On s'occupe <em>de tout.</em></h1>
+        <p class="hero__lede">Séjours et voyages sur mesure pour particuliers, couples, familles et entreprises, en Afrique et partout dans le monde. Un conseiller dédié à Abidjan vous suit de la première idée jusqu'au retour.</p>
+        <div class="hero__actions">
+          <a class="btn btn--corail" href="#devis">
+            Demander mon devis gratuit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--wa" id="heroWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Écrire sur WhatsApp
+          </a>
         </div>
+        <p class="hero__note">Réponse sous 24 h · Devis gratuit et sans engagement</p>
       </div>
+      <div class="hero__fan">
+        <div class="hero__plate p1"><img src="https://images.unsplash.com/photo-1753872780884-12521c336c50?w=700&amp;q=75&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1753872780884-12521c336c50?w=500&amp;q=75&amp;auto=format&amp;fit=crop 500w, https://images.unsplash.com/photo-1753872780884-12521c336c50?w=900&amp;q=75&amp;auto=format&amp;fit=crop 900w" sizes="(max-width:700px) 46vw, 300px" loading="eager" alt="Plage et palmiers"></div>
+        <div class="hero__plate p2"><img src="https://images.unsplash.com/photo-1566234800933-1d946a937fd9?w=700&amp;q=75&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1566234800933-1d946a937fd9?w=500&amp;q=75&amp;auto=format&amp;fit=crop 500w, https://images.unsplash.com/photo-1566234800933-1d946a937fd9?w=900&amp;q=75&amp;auto=format&amp;fit=crop 900w" sizes="(max-width:700px) 48vw, 320px" loading="eager" alt="Voyageuses heureuses, bagages à la main"></div>
+        <div class="hero__plate p3"><img src="https://images.unsplash.com/photo-1607414851776-f2fcc379fb48?w=700&amp;q=75&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1607414851776-f2fcc379fb48?w=500&amp;q=75&amp;auto=format&amp;fit=crop 500w, https://images.unsplash.com/photo-1607414851776-f2fcc379fb48?w=900&amp;q=75&amp;auto=format&amp;fit=crop 900w" sizes="(max-width:700px) 42vw, 280px" loading="eager" alt="Skyline d'une grande ville au coucher du soleil"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REASSURANCE ===================== -->
+  <section class="promesses">
+    <div class="shell" id="promesses"></div>
+  </section>
+
+  <!-- ===================== POUR QUI ===================== -->
+  <section class="band" id="pour-qui">
+    <div class="shell">
+      <div class="sec-head reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 64px;align-items:end;margin-bottom:56px">
+        <div>
+          <p class="chapitre">Pour qui</p>
+          <h2>Un voyage à votre image, quel que soit le départ.</h2>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.75;color:var(--encre-mut);max-width:52ch">Nous ne vendons pas de catalogue. Chaque itinéraire est construit à partir de vos envies, de votre budget et de votre rythme, puis ajusté avec vous jusqu'à ce qu'il vous ressemble.</p>
+      </div>
+      <div class="audiences" id="audiences"></div>
     </div>
   </section>
 
   <!-- ===================== DESTINATIONS ===================== -->
-  <section class="band band--sand" id="destinations">
+  <section class="band band--sable" id="destinations">
     <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Destinations populaires</p>
-        <h2>Chaque timbre, un voyage prêt à partir</h2>
-        <p>Des escales choisies, avec un tarif tout compris de référence. Le vôtre est ajusté à vos dates et à votre budget.</p>
+      <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:48px">
+        <div class="sec-head">
+          <p class="chapitre">Destinations</p>
+          <h2>Nos coups de cœur du moment</h2>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Filtrer les destinations" id="destFilters"></div>
       </div>
       <div class="dest-grid" id="destGrid"></div>
-      <p class="dest-note reveal">Une destination hors liste ? Dites-nous où — on la construit.</p>
+      <p style="margin:40px 0 0;font-size:13px;color:var(--encre-mut)">Prix indicatifs par personne, vols au départ d'Abidjan inclus. Votre destination n'y est pas ? <a href="#devis" style="color:var(--corail-fonce);text-decoration:underline">Dites-nous où vous rêvez d'aller.</a></p>
     </div>
   </section>
 
-  <!-- ===================== PÈLERINAGE ===================== -->
-  <section class="band band--palm" id="pelerinage">
+  <!-- ===================== METHODE ===================== -->
+  <section class="band band--corail on-dark">
     <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Omra &amp; Hajj</p>
-        <h2>Le voyage sacré, organisé avec le soin qu'il mérite</h2>
+      <p class="chapitre reveal">Comment ça marche</p>
+      <h2 class="reveal" style="margin:0 0 56px;max-width:18ch;color:#fff">De l'idée au retour, un seul interlocuteur.</h2>
+      <div class="methode-grid" id="etapes"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ENTREPRISES ===================== -->
+  <section class="band band--plum on-plum" id="entreprises">
+    <div class="shell biz-grid">
+      <div class="biz-img reveal">
+        <img src="https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?w=760&amp;q=75&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?w=560&amp;q=75&amp;auto=format&amp;fit=crop 560w, https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?w=1000&amp;q=75&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width:760px) 92vw, 46vw" loading="lazy" alt="Séminaire d'entreprise">
       </div>
-      <div class="pilgrim-grid">
-        <p class="pilgrim-lede reveal">Un accompagnement de bout en bout : visa, hébergement au plus près du Haram, transferts, encadrement et présence à chaque étape.</p>
-        <div id="pilgrimGrid" style="display:contents"></div>
+      <div class="reveal d1">
+        <p class="chapitre">[Nom de l'Agence] Entreprises</p>
+        <h2 style="color:#fff">Voyages d'affaires, incentives et groupes.</h2>
+        <p style="margin:24px 0 0;font-size:16px;line-height:1.75;color:color-mix(in srgb, var(--sable) 80%, transparent);max-width:50ch">Vos collaborateurs voyagent sereinement, vos événements se déroulent sans accroc. Un chargé de compte gère vos déplacements et reste joignable en cas d'imprévu.</p>
+        <ul class="biz-list" id="bizList"></ul>
+        <div style="margin-top:32px">
+          <a class="btn btn--soleil" href="#devis" id="bizCta">Parler à un conseiller entreprise</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== SERVICES ===================== -->
-  <section class="band band--paper" id="services">
-    <div class="shell">
+  <!-- ===================== COMPARATIF ===================== -->
+  <section class="band">
+    <div class="shell compare-wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">Nos services</p>
-        <h2>Un seul interlocuteur, de A à Z</h2>
-        <p>Les six composantes de votre itinéraire, gérées par la même équipe.</p>
+        <p class="chapitre">Pourquoi nous</p>
+        <h2 style="font-size:clamp(32px,4.2vw,52px)">Ce qu'un comparateur en ligne ne fera jamais pour vous.</h2>
       </div>
-      <div class="ledger" id="servLedger"></div>
-    </div>
-  </section>
-
-  <!-- ===================== OFFRES ===================== -->
-  <section class="band band--sand" id="offres">
-    <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Offres spéciales</p>
-        <h2>Trois cartes d'embarquement à saisir</h2>
-        <p>Des séjours tout inclus, en nombre limité.</p>
+      <div class="reveal d1" style="overflow-x:auto">
+        <table class="compare">
+          <thead><tr><th></th><th class="us" id="agenceNameCompare">[Nom de l'Agence]</th><th class="them">Comparateurs en ligne</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
       </div>
-      <div class="off-grid" id="offGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================== CHIFFRES ===================== -->
-  <section class="band band--ink" id="chiffres">
-    <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">En chiffres</p>
-        <h2>La confiance se mesure</h2>
-      </div>
-      <div class="stat-grid" id="statGrid"></div>
     </div>
   </section>
 
   <!-- ===================== AVIS ===================== -->
-  <section class="band band--paper" id="avis">
+  <section class="band band--blush" id="avis">
     <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Témoignages</p>
-        <h2>Ils sont partis avec nous</h2>
-      </div>
-      <div class="quote-wrap reveal">
-        <div class="qtrack"><div class="qslides" id="qSlides"></div></div>
-        <div class="qnav">
-          <button class="qarrow" id="qPrev" aria-label="Précédent">‹</button>
-          <div class="qdots" id="qDots"></div>
-          <button class="qarrow" id="qNext" aria-label="Suivant">›</button>
+      <div class="avis-head reveal">
+        <div class="sec-head">
+          <p class="chapitre">Avis clients</p>
+          <h2 style="max-width:16ch">Ils sont partis. Ils nous racontent.</h2>
+        </div>
+        <div class="avis-stars">
+          <span class="row">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span>Avis vérifiés Google</span>
         </div>
       </div>
+      <div class="avis-grid" id="avisGrid"></div>
     </div>
   </section>
 
-  <!-- ===================== ÉTAPES ===================== -->
-  <section class="band band--sand" id="etapes">
-    <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2>Votre voyage en 4 étapes</h2>
+  <!-- ===================== FAQ ===================== -->
+  <section class="band" id="faq">
+    <div class="shell faq-grid">
+      <div class="faq-intro reveal">
+        <p class="chapitre">Questions fréquentes</p>
+        <h2>Avant de partir, vous vous demandez…</h2>
+        <p>Une autre question ? <a href="#" id="faqWa" target="_blank" rel="noopener">Posez-la-nous sur WhatsApp</a>, un conseiller vous répond.</p>
       </div>
-      <div class="steps-line" id="stepGrid"></div>
+      <div class="faq-list reveal d1" id="faqList"></div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
-  <section class="band band--paper" id="contact">
-    <div class="shell">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Contact &amp; réservation</p>
-        <h2>Demandez votre devis gratuit</h2>
-        <p>Le formulaire prépare votre demande — elle part directement sur notre WhatsApp.</p>
+  <!-- ===================== DEVIS ===================== -->
+  <section class="band band--menthe" id="devis">
+    <div class="shell devis-grid">
+      <div class="reveal">
+        <p class="chapitre">Devis gratuit</p>
+        <h2 style="font-size:clamp(40px,4.8vw,64px)">Parlons de votre prochain voyage.</h2>
+        <p style="margin:24px 0 0;font-size:16px;line-height:1.75;color:var(--encre-mut);max-width:44ch">Quelques lignes suffisent. Un conseiller vous rappelle sous 24 h avec de premières idées et un devis détaillé, sans engagement.</p>
+        <div class="contacts" id="contacts"></div>
       </div>
-      <div class="contact-grid">
-        <div class="form-card reveal">
-          <h3>Votre demande</h3>
-          <p class="lead">Réponse sous 24h · sans engagement</p>
-          <form id="contactForm" novalidate="">
-            <div class="fgroup full" style="margin-bottom:16px;">
-              <label>Nom complet <span class="req">*</span></label>
-              <input type="text" name="nom" placeholder="Ex : Aïcha Koné">
-              <span class="errmsg">Merci d'indiquer votre nom.</span>
+
+      <div class="devis-box reveal d1">
+        <div id="devisOpen">
+          <form class="devis" id="devisForm" novalidate>
+            <div class="field">
+              <label>Vous voyagez…</label>
+              <div class="seg seg-full" id="tripTypes"></div>
             </div>
-            <div class="frow">
-              <div class="fgroup">
-                <label>Téléphone <span class="req">*</span></label>
-                <input type="tel" name="tel" placeholder="+225 …">
-                <span class="errmsg">Numéro requis.</span>
-              </div>
-              <div class="fgroup">
-                <label>Email</label>
-                <input type="email" name="email" placeholder="vous@email.com">
-                <span class="errmsg">Email invalide.</span>
-              </div>
-            </div>
-            <div class="frow">
-              <div class="fgroup">
-                <label>Destination <span class="req">*</span></label>
-                <select name="dest"><option value="">Choisir…</option></select>
-                <span class="errmsg">Choisissez une destination.</span>
-              </div>
-              <div class="fgroup">
-                <label>Voyageurs</label>
-                <select name="pax">
-                  <option>1 voyageur</option><option>2 voyageurs</option><option>3 voyageurs</option>
-                  <option>4 voyageurs</option><option>5+ voyageurs</option>
+            <div class="field-grid">
+              <div class="field"><label for="f-dest">Destination souhaitée</label><input id="f-dest" name="dest" class="input" placeholder="Zanzibar, Dubaï, à définir…"></div>
+              <div class="field"><label for="f-date">Période de départ</label><input id="f-date" name="periode" class="input" placeholder="Ex. décembre 2026"></div>
+              <div class="field"><label for="f-pax">Nombre de voyageurs</label><input id="f-pax" name="pax" class="input" type="number" min="1" placeholder="2"></div>
+              <div class="field">
+                <label for="f-budget">Budget par personne</label>
+                <select id="f-budget" name="budget" class="input">
+                  <option>Moins de 1 000 000 FCFA</option>
+                  <option>1 000 000 – 2 000 000 FCFA</option>
+                  <option>2 000 000 – 4 000 000 FCFA</option>
+                  <option>Plus de 4 000 000 FCFA</option>
                 </select>
               </div>
+              <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="nom" class="input" required autocomplete="name" placeholder="Votre nom"></div>
+              <div class="field"><label for="f-tel">Téléphone / WhatsApp</label><input id="f-tel" name="tel" class="input" type="tel" required autocomplete="tel" placeholder="+225 07 00 00 00 00"></div>
             </div>
-            <div class="frow">
-              <div class="fgroup">
-                <label>Date de départ</label>
-                <input type="date" name="date">
-              </div>
-              <div class="fgroup">
-                <label>Budget indicatif</label>
-                <input type="text" name="budget" placeholder="Ex : 800 000 FCFA">
-              </div>
-            </div>
-            <div class="fgroup full" style="margin-bottom:16px;">
-              <label>Message</label>
-              <textarea name="message" placeholder="Parlez-nous de votre projet de voyage…"></textarea>
-            </div>
-            <button type="submit" class="btn btn--wa btn--block btn--lg">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.4c0 6.55-5.34 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.44 0 9.87-4.43 9.88-9.88a9.78 9.78 0 00-2.88-6.98A9.76 9.76 0 0012.07 2c-5.45 0-9.88 4.43-9.88 9.88a9.85 9.85 0 001.51 5.26l-.99 3.61 3.95-1.04z"></path></svg>
-              Envoyer sur WhatsApp
-            </button>
-            <p class="form-note">WhatsApp s'ouvre avec votre demande pré-remplie</p>
+            <div class="field"><label for="f-msg">Vos envies (facultatif)</label><textarea id="f-msg" name="msg" class="input" placeholder="Anniversaire de mariage, voyage avec des enfants, séminaire de 40 personnes…"></textarea></div>
+            <button type="submit" class="btn btn--corail btn--block">Recevoir mon devis gratuit</button>
+            <p class="devis-note">Paiement possible en plusieurs fois · Aucun engagement</p>
           </form>
         </div>
-
-        <div class="stub reveal d1">
-          <h3>Parlons de votre voyage</h3>
-          <div class="row"><span class="k">Tél</span><span class="v"><span id="agenceTel">+225 XX XX XX XX XX</span><small>Lun–Sam</small></span></div>
-          <div class="row"><span class="k">Email</span><span class="v" id="agenceEmail">contact@votreagence.ci</span></div>
-          <div class="row"><span class="k">Agence</span><span class="v" id="agenceAdresseStub">Abidjan, Côte d'Ivoire</span></div>
-          <div class="divider"></div>
-          <div class="hours">
-            <div class="hrow"><span>Lundi – Vendredi</span><span>8h – 18h</span></div>
-            <div class="hrow"><span>Samedi</span><span>9h – 14h</span></div>
-            <div class="hrow closed"><span>Dimanche</span><span>Fermé</span></div>
+        <div id="devisThanks" class="devis-thanks" hidden>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h3>Merci, c'est noté.</h3>
+          <p id="thanksText">Un conseiller vous contacte sous 24 h. Envie d'aller plus vite ?</p>
+          <div class="row">
+            <a class="btn btn--wa" id="thanksWa" href="#" target="_blank" rel="noopener">Continuer sur WhatsApp</a>
+            <button type="button" class="btn btn--ghost" id="devisReset">Nouvelle demande</button>
           </div>
-          <a class="btn btn--wa btn--block" data-wa="Bonjour, j'aimerais des informations pour un voyage.">Écrire sur WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer>
-    <div class="shell">
-      <div class="foot-grid">
-        <div>
-          <div class="brand"><b id="agenceNameFoot">Sahel Voyages</b></div>
-          <p class="fabout" id="agenceFabout">Agence de voyage et de pèlerinage à Abidjan. Vols, hôtels, visa, Omra, Hajj et séjours organisés vers le monde entier.</p>
-          <div class="socials">
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"></path></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8.2a5.7 5.7 0 003.5 1.2V6.7a3.4 3.4 0 01-1.9-.6 3.4 3.4 0 01-1.5-2.6h-2.8v11.2a2.1 2.1 0 11-2.1-2.1c.2 0 .4 0 .6.1V9.9a5 5 0 00-.6 0 4.9 4.9 0 104.9 4.9V8.2z"></path></svg></a>
-            <a href="#" aria-label="WhatsApp" data-wa="Bonjour !"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.4c0 6.55-5.34 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.44 0 9.87-4.43 9.88-9.88a9.78 9.78 0 00-2.88-6.98A9.76 9.76 0 0012.07 2c-5.45 0-9.88 4.43-9.88 9.88a9.85 9.85 0 001.51 5.26l-.99 3.61 3.95-1.04z"></path></svg></a>
-          </div>
-        </div>
-        <div>
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#destinations">Destinations</a></li>
-            <li><a href="#pelerinage">Omra &amp; Hajj</a></li>
-            <li><a href="#services">Nos services</a></li>
-            <li><a href="#offres">Offres spéciales</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Services</h4>
-          <ul>
-            <li><a href="#services">Billets d'avion</a></li>
-            <li><a href="#services">Hôtels &amp; résidences</a></li>
-            <li><a href="#services">Visa &amp; formalités</a></li>
-            <li><a href="#pelerinage">Omra &amp; Hajj</a></li>
-            <li><a href="#services">Assurance voyage</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Compagnies partenaires</h4>
-          <div class="partners">
-            <span>Air Côte d'Ivoire</span><span>Ethiopian Airlines</span><span>Turkish Airlines</span><span>Emirates</span><span>Saudia</span>
-          </div>
-        </div>
+  <footer class="foot">
+    <div class="shell foot-grid">
+      <div class="foot-brand">
+        <p class="big" id="agenceNameFoot">[Nom de l'Agence]</p>
+        <p class="desc">Agence de voyages sur mesure à Abidjan. Particuliers, familles et entreprises, en Afrique et à l'international.</p>
+      </div>
+      <div class="foot-col">
+        <span class="lab">Explorer</span>
+        <a href="#pour-qui">Pour qui</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#entreprises">Entreprises</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <span class="lab">Contact</span>
+        <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="footTel" href="#">[téléphone]</a>
+        <a id="footMail" href="#">[email]</a>
+        <span class="muted" id="footAdresse">[adresse]</span>
       </div>
     </div>
-    <div class="foot-bottom">© <span id="year"></span> <span id="agenceNameCopy">Sahel Voyages</span> — Tous droits réservés · <span id="agenceAdresse">Abidjan, Côte d'Ivoire</span></div>
+    <div class="shell foot-bottom">
+      <span>© <span id="year"></span> <span id="agenceNameCopy">[Nom de l'Agence]</span>. Tous droits réservés.</span>
+      <span>Mentions légales · Conditions de vente</span>
+    </div>
   </footer>
 
-  <a class="wa-float" id="waFloat" aria-label="Contacter sur WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.4c0 6.55-5.34 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68.99 3.28 1.59 5.4 1.59 5.44 0 9.87-4.43 9.88-9.88a9.78 9.78 0 00-2.88-6.98A9.76 9.76 0 0012.07 2c-5.45 0-9.88 4.43-9.88 9.88a9.85 9.85 0 001.51 5.26l-.99 3.61 3.95-1.04z"></path></svg>
+  <!-- WhatsApp flottant (desktop) -->
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <span class="wa-float__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+    Un conseiller vous répond
   </a>
-  <div class="toast" id="toast"></div>
+
+  <!-- barre mobile -->
+  <div class="mobile-bar">
+    <a class="btn btn--wa" id="mobileWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn--corail" href="#devis">Devis gratuit</a>
+  </div>
 
 <script>
 /* ============================================================
@@ -862,326 +615,357 @@
    ============================================================ */
 const AGENCE = {
   nom: "[Nom de l'Agence]",
-  whatsapp: "225XXXXXXXXXX",          // format international sans + ni espaces (ex: 2250700000000)
+  whatsapp: "225XXXXXXXXXX",     // format international sans + ni espaces (ex : 2250700000000)
   tel: "+225 XX XX XX XX XX",
   email: "contact@votreagence.ci",
-  adresse: "Abidjan, Côte d'Ivoire"
+  adresse: "Cocody, Abidjan · Lun–Sam, 9 h–18 h"
 };
 
-/* ---- injection identité dans le DOM ---- */
-document.addEventListener("DOMContentLoaded", function () {
-  ["agenceNameNav", "agenceNameFoot", "agenceNameCopy"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = AGENCE.nom;
-  });
-  var title = document.querySelector("title");
-  if (title) title.textContent = title.textContent.replace("[Nom de l'Agence]", AGENCE.nom);
-  document.querySelectorAll("meta[content]").forEach(function (m) {
-    if (m.content.indexOf("[Nom de l'Agence]") !== -1)
-      m.content = m.content.replace(/\[Nom de l'Agence\]/g, AGENCE.nom);
-  });
-  var map = { agenceTel: AGENCE.tel, agenceEmail: AGENCE.email, agenceAdresse: AGENCE.adresse, agenceAdresseStub: AGENCE.adresse };
-  Object.keys(map).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = map[id];
-  });
-});
+/* ============ ICONES ============ */
+const IC = {
+  user:   '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  card:   '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+  star:   '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  check:  '<path d="M20 6 9 17l-5-5"/>',
+  chat:   '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  phone:  '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail:   '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  pin:    '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'
+};
+const svg = (path, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 
-const fmt = n => n.toLocaleString("fr-FR");
-const waLink = msg => `https://wa.me/${AGENCE.whatsapp}?text=${encodeURIComponent(msg)}`;
+/* ============ DATA — modifier directement ============ */
 
-document.documentElement.classList.add("js");
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* ============ DATA ============ */
-const destinations = [
-  { code: "DXB", name: "Dubaï",     country: "Émirats A. U.",   dur: "5 j / 4 nuits",  price: 690000,  promo: "Promo", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c" },
-  { code: "IST", name: "Istanbul",  country: "Turquie",         dur: "6 j / 5 nuits",  price: 575000,  promo: "",      img: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b" },
-  { code: "JED", name: "Djeddah",   country: "Arabie Saoudite", dur: "Porte de La Mecque", price: 1150000, promo: "",   img: "https://images.unsplash.com/photo-1578895101408-1a36b834405b" },
-  { code: "CDG", name: "Paris",     country: "France",          dur: "5 j / 4 nuits",  price: 820000,  promo: "",      img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34" },
-  { code: "BKK", name: "Bangkok",   country: "Thaïlande",       dur: "7 j / 6 nuits",  price: 980000,  promo: "Promo", img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed" },
-  { code: "RAK", name: "Marrakech", country: "Maroc",           dur: "4 j / 3 nuits",  price: 410000,  promo: "Promo", img: "https://images.unsplash.com/photo-1597212618440-806262de4f6b" },
-  { code: "CAI", name: "Le Caire",  country: "Égypte",          dur: "6 j / 5 nuits",  price: 560000,  promo: "",      img: "https://images.unsplash.com/photo-1539768942893-daf53e448371" },
-  { code: "MLE", name: "Maldives",  country: "Malé",            dur: "7 j / 6 nuits",  price: 1450000, promo: "",      img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8" }
+const promises = [
+  { bg: "var(--blush)", fg: "var(--corail-fonce)", icon: IC.user,   title: "Un conseiller dédié",              text: "Une seule personne connaît votre dossier, du devis au retour." },
+  { bg: "var(--menthe)", fg: "var(--lagune)",       icon: IC.shield, title: "Assistance pendant le voyage",     text: "Joignable sur WhatsApp à chaque étape du séjour." },
+  { bg: "var(--beurre)", fg: "#8A5A0B",              icon: IC.card,   title: "Paiement en plusieurs fois",       text: "Acompte, puis échéances adaptées à votre budget." },
+  { bg: "var(--orchidee)", fg: "var(--prune)",       icon: IC.star,   title: "Clients satisfaits",                text: "Des voyageurs qui reviennent et nous recommandent." }
 ];
 
-const pilgrimage = [
-  { gate: "ABJ → JED", name: "Omra Confort", dur: "12 jours",
-    inc: ["Vol aller-retour inclus", "Hôtel proche du Haram", "Visa Omra inclus", "Transferts + accompagnateur"],
-    price: "dès 1 150 000 FCFA", wa: "Bonjour, je souhaite des informations sur le forfait Omra Confort (12 jours)." },
-  { gate: "ABJ → JED", name: "Omra Ramadan", dur: "15 jours · période forte",
-    inc: ["Réservation anticipée conseillée", "Hébergement Makkah + Madinah", "Encadrement religieux", "Assistance sur place 24h/24"],
-    price: "dès 1 450 000 FCFA", wa: "Bonjour, je souhaite des informations sur l'Omra Ramadan (15 jours)." },
-  { gate: "ABJ → JED", name: "Hajj — forfait complet", dur: "Selon calendrier & quota", wide: true,
-    inc: ["Gestion du quota & des visas", "Logistique Mina · Arafat · Muzdalifah", "Encadrement complet", "Hébergement et restauration"],
-    price: "Sur devis", wa: "Bonjour, je souhaite être informé(e) pour le Hajj (forfait complet)." }
+const audiences = [
+  { color: "var(--corail-fonce)", num: "01", title: "Couples & lunes de miel", text: "Escapades romantiques, anniversaires de mariage, surprises organisées dans le moindre détail.",
+    img: "https://images.unsplash.com/photo-1497414826197-4166f61a8e14" },
+  { color: "var(--lagune)", num: "02", title: "Familles", text: "Hôtels adaptés aux enfants, rythme tranquille, activités pour tous les âges.",
+    img: "https://images.unsplash.com/photo-1770306924890-cee53fab5871" },
+  { color: "#A86E0E", num: "03", title: "Particuliers & amis", text: "En solo ou entre amis, des séjours qui sortent des sentiers battus.",
+    img: "https://images.unsplash.com/photo-1659882751445-a846ab85d6c6" },
+  { color: "var(--prune)", num: "04", title: "Entreprises", text: "Voyages d'affaires, séminaires, incentives et déplacements de groupes.",
+    img: "https://images.unsplash.com/photo-1768491327827-5f332c880bde" }
 ];
 
-const services = [
-  { t: "Billets d'avion",       d: "Toutes compagnies, tarifs négociés et itinéraires optimisés." },
-  { t: "Hôtels & résidences",   d: "Du 3★ confortable au 5★ de luxe, partout dans le monde." },
-  { t: "Visa & formalités",     d: "Constitution du dossier, rendez-vous et suivi jusqu'à l'obtention." },
-  { t: "Omra & Hajj",           d: "Forfaits pèlerinage encadrés, hébergement au plus près du Haram." },
-  { t: "Séjours & circuits",    d: "Packages tout inclus : vol, hôtel, transferts et excursions." },
-  { t: "Assurance & assistance", d: "Couverture voyage et une équipe joignable 24h/24 pendant le séjour." }
-];
-
-const offers = [
-  { label: "Le plus demandé", featured: true, route: "ABJ ✈ JED", name: "Omra Confort",
-    inc: ["Vol aller-retour inclus", "Hôtel proche du Haram", "Visa Omra inclus", "Transferts + accompagnateur"],
-    old: 1350000, now: 1150000, seat: "12 jours", tarif: "Tout inclus",
-    img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53" },
-  { label: "Meilleure offre", featured: false, route: "ABJ ✈ DXB", name: "Escapade Dubaï VIP",
-    inc: ["Vol aller-retour inclus", "Hôtel 5★ + petit-déjeuner", "Visa & assistance", "Excursion désert + dîner"],
-    old: 890000, now: 690000, seat: "5 j / 4 nuits", tarif: "Tout inclus",
+const DEST = [
+  { r: "afrique", name: "Assinie &amp; Grand-Bassam", country: "Côte d'Ivoire", length: "3 nuits", price: "250 000", text: "Lagune, plages et patrimoine colonial, à deux heures d'Abidjan. Idéal pour un week-end à deux.",
+    img: "https://images.unsplash.com/photo-1537640685236-a9df2496e232" },
+  { r: "afrique", name: "Zanzibar", country: "Tanzanie", length: "7 nuits", price: "1 450 000", text: "Stone Town, plages de sable blanc et excursion en boutre au coucher du soleil.",
+    img: "https://images.unsplash.com/photo-1627899316397-3556313abd3d" },
+  { r: "afrique", name: "Marrakech &amp; désert d'Agafay", country: "Maroc", length: "5 nuits", price: "980 000", text: "Riad dans la médina, hammam, puis une nuit sous les étoiles en camp privé.",
+    img: "https://images.unsplash.com/photo-1546936703-c36c420d4e5c" },
+  { r: "afrique", name: "Le Cap &amp; route des vins", country: "Afrique du Sud", length: "8 nuits", price: "2 100 000", text: "Table Mountain, Cap de Bonne-Espérance et domaines viticoles de Stellenbosch.",
+    img: "https://images.unsplash.com/photo-1781935047996-c34074ee9e81" },
+  { r: "monde", name: "Dubaï", country: "Émirats arabes unis", length: "6 nuits", price: "1 250 000", text: "Shopping, désert et hôtels d'exception. Une valeur sûre en famille comme en couple.",
     img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c" },
-  { label: "Nouveau", featured: false, route: "ABJ ✈ MLE", name: "Lune de miel Maldives",
-    inc: ["Vol aller-retour inclus", "Villa sur pilotis", "Visa à l'arrivée", "Dîner privé + spa"],
-    old: 1690000, now: 1450000, seat: "7 j / 6 nuits", tarif: "Tout inclus",
-    img: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd" }
-];
-
-const stats = [
-  { pre: "+", n: 6000, suf: "", lab: "Voyageurs & pèlerins accompagnés" },
-  { pre: "+", n: 45,   suf: "", lab: "Destinations couvertes" },
-  { pre: "+", n: 12,   suf: "", lab: "Ans d'expérience" },
-  { pre: "",  n: 24,   suf: "h/7j", lab: "Assistance pendant le séjour" }
-];
-
-const testimonials = [
-  { init: "AK", name: "Aïcha Koné",     dest: "Voyage à Dubaï",        txt: "Tout était parfait, du visa à l'hôtel. L'équipe a répondu à chacune de mes questions sur WhatsApp. Je recommande les yeux fermés." },
-  { init: "SD", name: "Serge Diomandé", dest: "Omra à La Mecque",      txt: "Un accompagnement humain et rassurant pour mon Omra. Aucune mauvaise surprise, tout était organisé avec soin." },
-  { init: "FY", name: "Fatou Yao",      dest: "Lune de miel Maldives", txt: "Le voyage de nos rêves. La villa sur pilotis, le dîner privé… inoubliable. Merci à toute l'agence." },
-  { init: "KB", name: "Karim Bamba",    dest: "Affaires à Istanbul",   txt: "Réactifs et professionnels. Billet et hôtel prêts en moins de deux heures pour un déplacement urgent." }
+  { r: "monde", name: "Île Maurice", country: "Océan Indien", length: "7 nuits", price: "1 890 000", text: "Lagons turquoise, resort les pieds dans l'eau. La lune de miel par excellence.",
+    img: "https://images.unsplash.com/photo-1690413994339-2b147e5129c8" },
+  { r: "monde", name: "Istanbul &amp; Cappadoce", country: "Turquie", length: "7 nuits", price: "1 150 000", text: "Bazars, Bosphore, puis un vol en montgolfière au-dessus des cheminées de fées.",
+    img: "https://images.unsplash.com/photo-1631152282084-b8f1b380ccab" },
+  { r: "monde", name: "Paris", country: "France", length: "6 nuits", price: "1 350 000", text: "Hôtel de charme, croisière sur la Seine et journée à Disneyland pour les enfants.",
+    img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34" }
 ];
 
 const steps = [
-  { t: "Vous nous contactez", d: "Votre destination et vos envies, par téléphone ou WhatsApp." },
-  { t: "Devis sur mesure",    d: "Une proposition adaptée à vos dates et à votre budget." },
-  { t: "Vous validez",        d: "On réserve billets, hôtel et visa. Vous suivez chaque étape." },
-  { t: "Embarquement",        d: "Vous faites vos valises. On reste joignables 24h/24." }
+  { num: "01", title: "On échange", text: "Sur WhatsApp, par téléphone ou en agence à Abidjan. Vous nous parlez de vos envies, de vos dates et de votre budget." },
+  { num: "02", title: "Votre proposition sur mesure", text: "Sous 48 h, vous recevez un itinéraire détaillé avec vols, hébergements et activités. On l'ajuste avec vous." },
+  { num: "03", title: "Vous réservez, en plusieurs fois", text: "Un acompte suffit pour confirmer. Le solde est étalé avant le départ selon un calendrier convenu ensemble." },
+  { num: "04", title: "On vous accompagne", text: "Documents de voyage, visas, puis assistance pendant tout le séjour. Vous profitez, nous gérons le reste." }
 ];
 
+const bizItems = ["Billets et hôtels à tarifs négociés", "Séminaires et conventions", "Voyages incentives", "Groupes et délégations", "Assistance 7 j/7 en déplacement", "Facturation entreprise"];
+
+const compare = [
+  { label: "Un conseiller qui connaît votre dossier", us: "Oui", them: "Service client anonyme" },
+  { label: "Itinéraire construit sur mesure", us: "Oui", them: "Offres standard" },
+  { label: "Assistance pendant le voyage", us: "Sur WhatsApp", them: "Rarement" },
+  { label: "Paiement en plusieurs fois", us: "Oui", them: "Selon le site" },
+  { label: "Gestion des imprévus (vol annulé, retard)", us: "On s'en charge", them: "À vous de gérer" },
+  { label: "Aide pour les visas et formalités", us: "Oui", them: "Non" }
+];
+
+const reviews = [
+  { color: "var(--corail)", rot: -2.5, quote: "Notre lune de miel à Zanzibar était parfaite. Chaque transfert, chaque surprise était prévue.", name: "Aïcha &amp; Serge K.", trip: "Zanzibar, 8 jours",
+    img: "https://images.unsplash.com/photo-1616594529046-d7b47847a021" },
+  { color: "var(--lagune)", rot: 1.8, quote: "Partir à cinq avec trois enfants me faisait peur. Tout était fluide, du visa jusqu'à l'hôtel.", name: "Famille Traoré", trip: "Dubaï, 7 jours",
+    img: "https://images.unsplash.com/photo-1787051641577-18ea427cc442" },
+  { color: "var(--soleil)", rot: -1.2, quote: "Notre vol a été annulé à Istanbul. Notre conseillère nous a trouvé une solution en une heure.", name: "Mariam D.", trip: "Istanbul &amp; Cappadoce",
+    img: "https://images.unsplash.com/photo-1614436201459-156d322d38c6" },
+  { color: "var(--prune)", rot: 2.4, quote: "Séminaire de 40 personnes organisé en trois semaines. Nos équipes en parlent encore.", name: "Direction RH, groupe bancaire", trip: "Incentive, Marrakech",
+    img: "https://images.unsplash.com/photo-1733024256869-f214d7636577" }
+];
+
+const faqsData = [
+  ["Le devis est-il vraiment gratuit ?", "Oui. Nous échangeons avec vous, construisons une proposition détaillée et l'ajustons autant que nécessaire. Vous ne payez qu'au moment de réserver."],
+  ["Comment fonctionne le paiement en plusieurs fois ?", "Un acompte confirme votre voyage, le solde est réglé en plusieurs échéances avant le départ. Nous fixons ensemble un calendrier adapté à votre budget. Paiement par virement, espèces en agence ou Mobile Money."],
+  ["Vous occupez-vous des visas ?", "Nous vous indiquons les formalités pour chaque destination, préparons la liste des pièces et vous accompagnons dans le dépôt de la demande."],
+  ["Et si j'ai un problème pendant le voyage ?", "Votre conseiller reste joignable sur WhatsApp pendant tout le séjour. Vol annulé, retard, changement d'hôtel : nous gérons directement avec les prestataires."],
+  ["Organisez-vous des voyages de groupe ou d'entreprise ?", "Oui : voyages d'affaires, séminaires, incentives, délégations et groupes d'amis ou de famille. Un chargé de compte dédié suit votre dossier et la facturation se fait au nom de votre entreprise."],
+  ["Vos prix sont-ils plus chers qu'en ligne ?", "À prestations égales, nous sommes souvent au même niveau, grâce à nos tarifs négociés avec les compagnies et hôtels partenaires. La différence : quelqu'un s'occupe de vous avant, pendant et après."]
+];
+
+const tripTypes = ["Couple", "Famille", "Solo ou amis", "Entreprise"];
+
+/* ============ ETAT ============ */
+const state = { filter: "tout", openFaq: 0, sent: false, tripType: "Couple", dest: "" };
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const img = (id, w) => `${id}?w=${w}&q=75&auto=format&fit=crop`;
+function waLink(msg) {
+  const n = (AGENCE.whatsapp || "").replace(/\D/g, "");
+  return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+}
+
+/* ============ INIT ============ */
+document.documentElement.classList.add("js");
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyConfig();
+  render();
+  bindFilters();
+  bindTripTypes();
+  bindFaq();
+  bindForm();
+  initReveal();
+  initNav();
+
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  }
+});
+
+function applyConfig() {
+  ["agenceNameNav", "agenceNameFoot", "agenceNameCopy", "agenceNameCompare"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = AGENCE.nom;
+  });
+  const title = document.querySelector("title");
+  if (title) title.textContent = title.textContent.replace(/\[Nom de l'Agence\]/g, AGENCE.nom);
+  document.querySelectorAll("meta[content]").forEach(m => {
+    if (m.content.includes("[Nom de l'Agence]")) m.content = m.content.replace(/\[Nom de l'Agence\]/g, AGENCE.nom);
+  });
+
+  const wa = waLink(`Bonjour, j'ai une question sur un voyage avec ${AGENCE.nom}.`);
+  ["navWa", "heroWa", "waFloat", "mobileWa", "faqWa", "footWa"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = wa;
+  });
+
+  document.getElementById("footTel").textContent = AGENCE.tel;
+  document.getElementById("footTel").href = "tel:" + AGENCE.tel.replace(/[^+\d]/g, "");
+  document.getElementById("footMail").textContent = AGENCE.email;
+  document.getElementById("footMail").href = "mailto:" + AGENCE.email;
+  document.getElementById("footAdresse").textContent = AGENCE.adresse;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+
 /* ============ RENDER ============ */
-const $ = s => document.querySelector(s);
+function render() {
+  document.getElementById("promesses").innerHTML = promises.map((p, i) => `
+    <div class="promesse reveal d${i + 1}">
+      <span class="promesse__ico" style="background:${p.bg};color:${p.fg}">${svg(p.icon)}</span>
+      <div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.text)}</p></div>
+    </div>`).join("");
 
-/* hero + contact destination selects, construits depuis les données */
-(function () {
-  const hero = $("#hDest");
-  destinations.forEach(d => {
-    const o = document.createElement("option");
-    o.value = d.name; o.textContent = `${d.code} · ${d.name}`;
-    hero.appendChild(o);
-  });
-  const cf = document.querySelector('#contactForm [name="dest"]');
-  destinations.forEach(d => {
-    const o = document.createElement("option");
-    o.value = d.name; o.textContent = d.name;
-    cf.appendChild(o);
-  });
-  ["Omra / Hajj (pèlerinage)", "Autre / je ne sais pas encore"].forEach(v => {
-    const o = document.createElement("option");
-    o.value = v; o.textContent = v;
-    cf.appendChild(o);
-  });
-})();
+  document.getElementById("audiences").innerHTML = audiences.map((a, i) => `
+    <a href="#devis" class="audience reveal d${(i % 4) + 1}" style="display:block;color:inherit">
+      <div class="audience__img"><img src="${img(a.img,480)}" srcset="${img(a.img,380)} 380w, ${img(a.img,640)} 640w" sizes="(max-width:700px) 46vw, 280px" loading="lazy" alt="${escapeHtml(a.title)}"></div>
+      <p class="audience__num" style="color:${a.color}"><span style="background:${a.color}"></span>${a.num}</p>
+      <h3>${escapeHtml(a.title)}</h3>
+      <p>${escapeHtml(a.text)}</p>
+    </a>`).join("");
 
-$("#destGrid").innerHTML = destinations.map((d, i) => `
-  <article class="stamp reveal d${(i % 4) + 1}">
-    <div class="stamp__img" style="background-image:url('${d.img}?w=560&q=55&auto=format&fit=crop')">
-      ${d.promo ? `<span class="stamp__seal">${d.promo}</span>` : ""}
-      <span class="stamp__code">${d.code}</span>
-    </div>
-    <div class="stamp__body">
-      <div class="stamp__city">${d.name} <span>${d.country}</span></div>
-      <div class="stamp__rule"></div>
-      <div class="stamp__meta">${d.dur}</div>
-      <div class="stamp__price">à partir de <b>${fmt(d.price)}</b> FCFA</div>
-      <a class="stamp__cta" data-wa="Bonjour, je souhaite un devis pour ${d.name} (${d.dur}).">Réserver ${d.code}</a>
-    </div>
-  </article>`).join("");
+  document.getElementById("etapes").innerHTML = steps.map((s, i) => `
+    <div class="etape reveal d${i + 1}">
+      <p class="num">${s.num}</p>
+      <h3>${escapeHtml(s.title)}</h3>
+      <p>${escapeHtml(s.text)}</p>
+    </div>`).join("");
 
-$("#pilgrimGrid").innerHTML = pilgrimage.map((p, i) => `
-  <article class="pcard ${p.wide ? "wide" : ""} reveal d${i + 1}">
-    <div style="flex:1 1 auto">
-      <div class="pcard__gate">${p.gate}</div>
-      <h3>${p.name}</h3>
-      <div class="dur">${p.dur}</div>
-      <ul>${p.inc.map(x => `<li>${x}</li>`).join("")}</ul>
-    </div>
-    <div class="price">à partir de<b>${p.price}</b></div>
-    <a class="btn btn--palm" data-wa="${p.wa}">Se renseigner</a>
-  </article>`).join("");
+  document.getElementById("bizList").innerHTML = bizItems.map(b => `<li>${svg(IC.check)}${escapeHtml(b)}</li>`).join("");
+  document.getElementById("bizCta").href = waLink(`Bonjour, je souhaite organiser un voyage d'entreprise avec ${AGENCE.nom}.`);
 
-$("#servLedger").innerHTML = services.map((s, i) => `
-  <div class="lrow reveal d${(i % 2) + 1}">
-    <div class="lrow__n">${String(i + 1).padStart(2, "0")}</div>
-    <div><h3>${s.t}</h3><p>${s.d}</p></div>
-  </div>`).join("");
+  document.getElementById("compareBody").innerHTML = compare.map(c => `
+    <tr>
+      <td>${escapeHtml(c.label)}</td>
+      <td class="us">${svg(IC.check)}${escapeHtml(c.us)}</td>
+      <td class="them">${escapeHtml(c.them)}</td>
+    </tr>`).join("");
 
-$("#offGrid").innerHTML = offers.map((o, i) => `
-  <article class="pass ${o.featured ? "featured" : ""} reveal d${i + 1}">
-    <div class="pass__img" style="background-image:url('${o.img}?w=680&q=55&auto=format&fit=crop')"></div>
-    <div class="pass__head">
-      <div class="pass__label">${o.label}</div>
-      <h3>${o.name}</h3>
-      <div class="pass__route">${o.route}</div>
-    </div>
-    <div class="pass__perf"></div>
-    <div class="pass__body">
-      <ul class="pass__inc">${o.inc.map(x => `<li>${x}</li>`).join("")}</ul>
-      <div class="pass__price"><span class="old">${fmt(o.old)}</span><b>${fmt(o.now)} FCFA</b></div>
-      <a class="btn ${o.featured ? "btn--wa" : "btn--ink"} btn--block" data-wa="Bonjour, je suis intéressé(e) par le package « ${o.name} » à ${fmt(o.now)} FCFA.">Réserver</a>
-      <div class="pass__stub"><span>${o.seat}</span><span>${o.tarif}</span></div>
-    </div>
-  </article>`).join("");
+  document.getElementById("avisGrid").innerHTML = reviews.map((r, i) => `
+    <figure class="avis-card reveal d${i + 1}" style="border-top-color:${r.color};transform:rotate(${r.rot}deg)">
+      <div class="avis-card__img"><img src="${img(r.img,340)}" srcset="${img(r.img,260)} 260w, ${img(r.img,460)} 460w" sizes="(max-width:700px) 46vw, 240px" loading="lazy" alt="${escapeHtml(r.name)}"></div>
+      <blockquote>«&nbsp;${r.quote}&nbsp;»</blockquote>
+      <figcaption><strong>${r.name}</strong><br><span>${escapeHtml(r.trip).replace(/&amp;/g, "&")}</span></figcaption>
+    </figure>`).join("");
 
-$("#statGrid").innerHTML = stats.map((s, i) => `
-  <div class="stat reveal d${(i % 4) + 1}">
-    <div class="num"><span class="pre">${s.pre}</span><span class="val" data-target="${s.n}">0</span><span class="suf">${s.suf}</span></div>
-    <div class="lab">${s.lab}</div>
-  </div>`).join("");
+  document.getElementById("faqList").innerHTML = faqsData.map(([q, a], i) => `
+    <div class="faq-item">
+      <button type="button" class="faq-q" data-faq="${i}" aria-expanded="false">
+        ${escapeHtml(q)}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-a" id="faqA${i}"><p>${escapeHtml(a)}</p></div>
+    </div>`).join("");
 
-$("#qSlides").innerHTML = testimonials.map(t => `
-  <div class="qslide">
-    <blockquote>
-      <p class="txt">« ${t.txt} »</p>
-      <div class="who">
-        <span class="mono-badge">${t.init}</span>
-        <span><b>${t.name}</b><span>${t.dest}</span></span>
+  document.getElementById("contacts").innerHTML = [
+    { bg: "var(--wa)", fg: "#fff", icon: IC.chat, label: "WhatsApp", value: AGENCE.whatsapp.replace(/^225/, "+225 "), href: waLink(`Bonjour, j'ai une question sur un voyage avec ${AGENCE.nom}.`), target: "_blank" },
+    { bg: "var(--blush)", fg: "var(--corail-fonce)", icon: IC.phone, label: "Téléphone", value: AGENCE.tel, href: "tel:" + AGENCE.tel.replace(/[^+\d]/g, ""), target: "_self" },
+    { bg: "var(--beurre)", fg: "#8A5A0B", icon: IC.mail, label: "E-mail", value: AGENCE.email, href: "mailto:" + AGENCE.email, target: "_self" },
+    { bg: "var(--orchidee)", fg: "var(--prune)", icon: IC.pin, label: "Agence", value: AGENCE.adresse, href: "#devis", target: "_self" }
+  ].map(c => `
+    <a class="contact-row" href="${c.href}" target="${c.target}" ${c.target === "_blank" ? 'rel="noopener"' : ""}>
+      <span class="contact-row__ico" style="background:${c.bg};color:${c.fg}">${svg(c.icon)}</span>
+      <span><span class="lab">${c.label}</span><span class="val">${escapeHtml(c.value)}</span></span>
+    </a>`).join("");
+
+  renderDestFilters();
+  renderDestGrid();
+  renderTripTypes();
+}
+
+function renderDestFilters() {
+  const filters = [["tout", "Tout"], ["afrique", "Afrique"], ["monde", "International"]];
+  document.getElementById("destFilters").innerHTML = filters.map(([k, label]) => `
+    <button type="button" class="seg-opt${state.filter === k ? " active" : ""}" data-filter="${k}">${label}</button>`).join("");
+}
+
+function renderDestGrid() {
+  const list = DEST.filter(d => state.filter === "tout" || d.r === state.filter);
+  document.getElementById("destGrid").innerHTML = list.map((d, i) => `
+    <article class="dest reveal d${(i % 4) + 1}">
+      <div class="dest__img"><img src="${img(d.img,520)}" srcset="${img(d.img,420)} 420w, ${img(d.img,700)} 700w" sizes="(max-width:700px) 92vw, 300px" loading="lazy" alt="${d.name.replace(/&amp;/g,"&")}"></div>
+      <div class="dest__meta">
+        <span class="country" style="color:${d.r === "afrique" ? "var(--corail-fonce)" : "var(--lagune)"}">${svg(IC.pin)}${escapeHtml(d.country)}</span>
+        <span>${escapeHtml(d.length)}</span>
       </div>
-    </blockquote>
-  </div>`).join("");
-
-$("#stepGrid").innerHTML = steps.map((s, i) => `
-  <div class="stp reveal d${(i % 4) + 1}">
-    <div class="stp__n">${String(i + 1).padStart(2, "0")}</div>
-    <h3>${s.t}</h3>
-    <p>${s.d}</p>
-  </div>`).join("");
-
-/* ---- bind data-wa (statiques + générés) ---- */
-document.querySelectorAll("[data-wa]").forEach(el => {
-  el.setAttribute("href", waLink(el.getAttribute("data-wa")));
-  el.setAttribute("target", "_blank");
-  el.setAttribute("rel", "noopener");
-});
-const waFloat = document.getElementById("waFloat");
-waFloat.setAttribute("href", waLink("Bonjour, je souhaite un devis pour un voyage. Pouvez-vous m'aider ?"));
-waFloat.setAttribute("target", "_blank");
-waFloat.setAttribute("rel", "noopener");
-
-/* ============ NAV scroll + burger ============ */
-const nav = $("#nav");
-const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
-const burger = $("#burger");
-const closeMenu = () => document.body.classList.remove("menu-open");
-burger.addEventListener("click", () => document.body.classList.toggle("menu-open"));
-$("#drawer").querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
-
-/* ============ Hero route → préremplit + scroll contact ============ */
-$("#searchForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const d = $("#hDest").value;
-  if (d) {
-    const cf = document.querySelector('#contactForm [name="dest"]');
-    if ([...cf.options].some(o => o.value === d)) cf.value = d;
-  }
-  document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-/* ============ Reveal + compteurs (scroll-driven, sans IntersectionObserver) ============ */
-const startCount = el => {
-  if (el.dataset.done) return;
-  el.dataset.done = "1";
-  const target = +el.dataset.target, dur = 1500, t0 = performance.now();
-  const tick = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(Math.round(target * eased));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-};
-let revealEls = [...document.querySelectorAll(".reveal")];
-const counters = [...document.querySelectorAll(".val[data-target]")];
-const checkReveal = () => {
-  const trigger = window.innerHeight * 0.9;
-  revealEls = revealEls.filter(el => {
-    if (el.getBoundingClientRect().top < trigger) { el.classList.add("in"); return false; }
-    return true;
+      <h3>${d.name}</h3>
+      <p>${escapeHtml(d.text)}</p>
+      <div class="dest__price">
+        <span class="val">dès <b>${escapeHtml(d.price)}</b> FCFA</span>
+        <a href="#devis" data-dest="${d.name.replace(/&amp;/g,"&")}">Je veux ce voyage${svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>')}</a>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-dest]").forEach(a => {
+    a.addEventListener("click", () => {
+      state.dest = a.dataset.dest;
+      const el = document.getElementById("f-dest");
+      if (el) el.value = state.dest;
+    });
   });
-  const cTrigger = window.innerHeight * 0.85;
-  counters.forEach(el => { if (el.getBoundingClientRect().top < cTrigger) startCount(el); });
-};
-window.addEventListener("scroll", checkReveal, { passive: true });
-window.addEventListener("resize", checkReveal);
-checkReveal();
-setTimeout(checkReveal, 60);
-setTimeout(checkReveal, 400);
-setTimeout(checkReveal, 1200);
+}
 
-/* ============ Avis carousel ============ */
-(function () {
-  const slides = $("#qSlides"), dotsWrap = $("#qDots");
-  const total = testimonials.length;
-  let idx = 0, timer;
-  testimonials.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", "Avis " + (i + 1));
-    b.addEventListener("click", () => { go(i); restart(); });
-    dotsWrap.appendChild(b);
+function renderTripTypes() {
+  document.getElementById("tripTypes").innerHTML = tripTypes.map(label => `
+    <button type="button" class="seg-opt${state.tripType === label ? " active" : ""}" data-trip="${label}">${label}</button>`).join("");
+}
+
+/* ============ INTERACTIONS ============ */
+function bindFilters() {
+  document.getElementById("destFilters").addEventListener("click", e => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    state.filter = btn.dataset.filter;
+    renderDestFilters();
+    renderDestGrid();
+    document.querySelectorAll("#destGrid .reveal").forEach(el => el.classList.add("in"));
   });
-  const dots = [...dotsWrap.children];
-  function go(i) {
-    idx = (i + total) % total;
-    slides.style.transform = `translateX(-${idx * 100}%)`;
-    dots.forEach((d, k) => d.classList.toggle("on", k === idx));
-  }
-  function restart() { clearInterval(timer); timer = setInterval(() => go(idx + 1), 6000); }
-  $("#qPrev").addEventListener("click", () => { go(idx - 1); restart(); });
-  $("#qNext").addEventListener("click", () => { go(idx + 1); restart(); });
-  go(0); restart();
-})();
+}
 
-/* ============ Contact form → WhatsApp ============ */
-const cform = $("#contactForm");
-const showToast = msg => {
-  const t = $("#toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 3500);
-};
-cform.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = cform.elements;
-  let ok = true;
-  [...cform.querySelectorAll(".fgroup")].forEach(g => g.classList.remove("err"));
-  ["nom", "tel", "dest"].forEach(name => {
-    const el = f[name];
-    if (!el.value.trim()) { el.closest(".fgroup").classList.add("err"); ok = false; }
+function bindTripTypes() {
+  document.getElementById("tripTypes").addEventListener("click", e => {
+    const btn = e.target.closest("[data-trip]");
+    if (!btn) return;
+    state.tripType = btn.dataset.trip;
+    renderTripTypes();
   });
-  if (f.email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) {
-    f.email.closest(".fgroup").classList.add("err"); ok = false;
-  }
-  if (!ok) { showToast("Merci de compléter les champs requis"); return; }
+}
 
-  const L = [];
-  L.push("Nouvelle demande de devis — " + AGENCE.nom);
-  L.push("");
-  L.push("Nom : " + f.nom.value.trim());
-  L.push("Tél : " + f.tel.value.trim());
-  if (f.email.value.trim()) L.push("Email : " + f.email.value.trim());
-  L.push("Destination : " + f.dest.value);
-  L.push("Voyageurs : " + f.pax.value);
-  if (f.date.value) L.push("Départ : " + f.date.value);
-  if (f.budget.value.trim()) L.push("Budget : " + f.budget.value.trim());
-  if (f.message.value.trim()) { L.push(""); L.push("Message : " + f.message.value.trim()); }
+function bindFaq() {
+  document.getElementById("faqList").addEventListener("click", e => {
+    const btn = e.target.closest(".faq-q");
+    if (!btn) return;
+    const i = Number(btn.dataset.faq);
+    state.openFaq = state.openFaq === i ? -1 : i;
+    document.querySelectorAll(".faq-q").forEach((b, idx) => {
+      const open = idx === state.openFaq;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.querySelector("svg").style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+      const panel = document.getElementById("faqA" + idx);
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
+  });
+}
 
-  window.open(waLink(L.join("\n")), "_blank", "noopener");
-  showToast("Votre demande s'ouvre dans WhatsApp");
-});
+function bindForm() {
+  const form = document.getElementById("devisForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = form.elements;
+    let ok = true;
+    [...form.querySelectorAll(".field")].forEach(g => g.classList.remove("err"));
+    ["nom", "tel"].forEach(name => {
+      if (!f[name].value.trim()) { f[name].closest(".field").classList.add("err"); ok = false; }
+    });
+    if (!ok) return;
+
+    const L = [
+      `Demande de devis — ${AGENCE.nom}`, "",
+      "Type de voyage : " + state.tripType,
+      "Nom : " + f.nom.value.trim(),
+      "Téléphone : " + f.tel.value.trim()
+    ];
+    if (f.dest.value.trim()) L.push("Destination : " + f.dest.value.trim());
+    if (f.periode.value.trim()) L.push("Période : " + f.periode.value.trim());
+    if (f.pax.value) L.push("Voyageurs : " + f.pax.value);
+    L.push("Budget : " + f.budget.value);
+    if (f.msg.value.trim()) L.push("", "Envies : " + f.msg.value.trim());
+
+    document.getElementById("thanksWa").href = waLink(L.join("\n"));
+    document.getElementById("devisOpen").hidden = true;
+    document.getElementById("devisThanks").hidden = false;
+  });
+
+  document.getElementById("devisReset").addEventListener("click", () => {
+    form.reset();
+    document.getElementById("devisThanks").hidden = true;
+    document.getElementById("devisOpen").hidden = false;
+  });
+}
+
+/* ============ REVEAL ============ */
+function initReveal() {
+  const els = () => [...document.querySelectorAll(".reveal")];
+  const revealAll = () => els().forEach(el => el.classList.add("in"));
+  if (!("IntersectionObserver" in window)) { revealAll(); return; }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els().forEach(el => io.observe(el));
+  setTimeout(revealAll, 2500);
+}
+
+/* ============ NAV ============ */
+function initNav() {
+  const burger = document.getElementById("burger");
+  burger.addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll("#drawer a").forEach(a => a.addEventListener("click", () => {
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
+}
 </script>
 
 </body></html>
