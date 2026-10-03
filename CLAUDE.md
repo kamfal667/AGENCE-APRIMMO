@@ -10,7 +10,7 @@ A multi-template static website system for prospects in Abidjan (Côte d'Ivoire)
 
 | Fichier | Secteur | Nom par défaut |
 |---|---|---|
-| `templates/template-immo.html` | Immobilier | AGENCE IMMOBILIERE LUMIERE |
+| `templates/template-immo.html` | Immobilier | [Nom de l'Agence] (reconstruit depuis l'export Claude Design « Sania Immobilier Abidjan », vanilla, bloc `AGENCE`) |
 | `templates/template-archi.html` | Architecture & Design | Confort Seven |
 | `templates/template-juridique.html` | Cabinet juridique / Avocat | Cabinet CJ2A — Me ADOU et Associés |
 | `templates/template-compta.html` | Cabinet comptable / Expert-comptable | [Nom du Cabinet] |
@@ -69,16 +69,23 @@ npx vercel --yes --name [nom-du-prospect]
 
 ## Points de personnalisation — template-immo.html
 
-| Quoi | Comment trouver |
+Template vanilla autonome (aucun framework). Tout le contenu est piloté par le JS en fin de fichier.
+
+| Quoi | Où |
 |---|---|
-| Nom de l'agence | Remplacement global (~14 occurrences : title, meta, og:title, og:site_name, header, footer…) |
-| Slogan | Attribut `data-slogan=""` (lignes ~535 et ~874) |
-| Numéro WhatsApp | `const WA_NUMBER='225XXXXXXXXXX'` (ligne ~1124) + liens `wa.me/225XXXXXXXXXX` |
-| Téléphone affiché | `<a href="tel:">[NUMÉRO]</a>` (ligne ~898) |
-| Email | `<a href="mailto:">[EMAIL]</a>` (ligne ~899) |
-| Adresse | `[ADRESSE], Abidjan` (lignes ~828, ~832, ~900) |
-| Couleur principale | `--navy:#1B2A4A` dans `:root` (ligne ~20) |
-| Couleur accent (or) | `--gold:#C8A951` dans `:root` (ligne ~22) |
+| Nom, mot accent doré (optionnel, doit terminer le nom), WhatsApp, tél, email, adresse | Bloc `const AGENCE = {...}` (ligne ~535). `applyConfig()` propage partout (nav, footer, liens wa.me, title, meta) |
+| Quartiers / types de bien (filtres) | `QUARTIERS`, `TYPES` (lignes ~547-556) |
+| Biens (8 exemples, 4 « À vendre » / 4 « À louer ») | `BIENS` (ligne ~557) : `name, where, type, mode, spec, price, img`. Le quartier filtré est cherché dans `where` |
+| Réassurance / profils / garanties / étapes | `trust`, `profils`, `garanties`, `steps` (lignes ~577-605) |
+| Avis (carrousel, textes d'exemple à remplacer) | `avis` (ligne ~606) |
+| FAQ | `faqsData` (ligne ~612) |
+| Couleurs | Variables `:root` : `--teal` #0E2F2C (principal), `--terre` #C4542D (CTA), `--or` #A06F24 / `--or-clair` #FACB8D, `--bg` #F3F2F2. `--terre-fonce` et `--or-fonce` servent au petit texte sur fond clair (contraste) |
+| Polices | Cormorant Garamond (titres) + Lora (texte), via Google Fonts |
+| Images | Unsplash vérifiées HTTP 200 : hero, garanties, fond contact en dur dans le HTML ; biens dans `BIENS[].img` (le JS ajoute `?w=…&q=75&auto=format&fit=crop`) |
+
+Comportement : Acheter/Louer filtre les biens ; « Vendre » transforme le bouton en « Estimer mon bien ». « Visiter » pré-remplit le formulaire contact. Les 2 formulaires (estimation, contact) valident puis affichent un panneau de remerciement avec lien WhatsApp (pas d'envoi serveur).
+
+Pièges : pas de `.reveal` sur les cartes biens (re-rendues par les filtres → animation CSS `rise`) ; `overflow-x:hidden` uniquement sur `html` ; ≤760px la barre `.mobile-bar` remplace `.wa-float` et `.nav-cta` (même convention que template-voyage).
 
 ## Points de personnalisation — template-archi.html
 
@@ -387,6 +394,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `kid-info` | https://kid-info.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `voyage-demo` | https://voyage-demo-black.vercel.app | voyage — démo du nouveau `template-voyage.html`, pas un prospect réel, coordonnées placeholder. **`voyage-demo.vercel.app` (sans suffixe) est pris par un tiers** — toujours utiliser l'URL `-black` ci-dessus. |
 | `dayana-promo` | https://dayana-promo.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
+| `immo-demo` | (voir ci-dessous) | immobilier — démo du nouveau `template-immo.html`, pas un prospect réel, coordonnées placeholder |
 
 ## Vercel config
 
