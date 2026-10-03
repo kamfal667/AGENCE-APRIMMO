@@ -394,7 +394,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `kid-info` | https://kid-info.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
 | `voyage-demo` | https://voyage-demo-black.vercel.app | voyage — démo du nouveau `template-voyage.html`, pas un prospect réel, coordonnées placeholder. **`voyage-demo.vercel.app` (sans suffixe) est pris par un tiers** — toujours utiliser l'URL `-black` ci-dessus. |
 | `dayana-promo` | https://dayana-promo.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder |
-| `immo-demo` | (voir ci-dessous) | immobilier — démo du nouveau `template-immo.html`, pas un prospect réel, coordonnées placeholder |
+| `immo-demo` | https://immo-demo-beige.vercel.app | immobilier — démo du nouveau `template-immo.html`, pas un prospect réel, coordonnées placeholder |
 
 ## Vercel config
 
