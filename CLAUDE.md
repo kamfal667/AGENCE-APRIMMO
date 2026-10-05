@@ -400,6 +400,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `immo-demo` | https://immo-demo-beige.vercel.app | immobilier — démo du nouveau `template-immo.html`, pas un prospect réel, coordonnées placeholder |
 | `klas-event` | https://klas-event.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 | `noble-events` | https://noble-events.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
+| `jmk-business-events` | https://jmk-business-events.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 
 ## Vercel config
 
