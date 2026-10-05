@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>[Nom de l'Agence] — Agence événementielle à Abidjan | Mariages, entreprises, réceptions</title>
 <meta name="description" content="[Nom de l'Agence], agence événementielle à Abidjan. Mariages, événements d'entreprise, lancements de produits et réceptions privées, de la conception au jour-J. Devis sur WhatsApp.">
-<meta name="theme-color" content="#170F26">
+<meta name="theme-color" content="#FFFFFF">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="[Nom de l'Agence] — Des événements qu'on n'oublie pas">
@@ -27,29 +27,30 @@
      laiton doré, framboise en accent unique.
      ============================================================ */
   :root {
-    --minuit:    #170F26;   /* indigo-noir — hero, galerie, contact, footer */
-    --minuit-2:  #241735;   /* panneaux surélevés sur fond sombre */
-    --minuit-3:  #2F2044;   /* cartes sur fond sombre */
-    --voile:     #F6EFF7;   /* lilas pâle — fond des sections claires */
-    --voile-2:   #ECE0EC;   /* lilas ombré — cartes / bandes alternées */
-    --or:        #C6963C;   /* laiton doré — accent, prix, chiffres */
-    --or-clair:  #E7C57C;   /* doré clair — sur fond sombre */
+    --minuit:    #FFFFFF;   /* fond principal (ex-violet) */
+    --minuit-2:  #F6F3EE;   /* panneaux / champs */
+    --minuit-3:  #EFEAE2;
+    --voile:     #FFFFFF;
+    --voile-2:   #F6F3EE;   /* bandes alternées, blanc chaud */
+    --encre:     #1C1A17;   /* boutons et traits forts */
+    --or:        #B8872E;   /* laiton doré — accent, chiffres */
+    --or-clair:  #9A6E1E;   /* doré foncé — texte sur fond clair */
     --framboise: #C42A61;   /* framboise — accent unique, bande citation */
     --wa:        #25D366;
 
-    --on-dark:      #EEE7F3;
-    --on-dark-mut:  #AFA0C4;
-    --on-light:     #241A33;
-    --on-light-mut: #6E5F80;
+    --on-dark:      #1C1A17;
+    --on-dark-mut:  #5F5A52;
+    --on-light:     #1C1A17;
+    --on-light-mut: #5F5A52;
 
-    --line-dark:  rgba(238,231,243,.14);
-    --line-light: rgba(36,26,51,.13);
+    --line-dark:  rgba(28,26,23,.13);
+    --line-light: rgba(28,26,23,.13);
 
     --display: "Instrument Serif", Georgia, "Times New Roman", serif;
     --corps:   "Manrope", -apple-system, "Segoe UI", sans-serif;
 
     --nav-h: 72px;
-    --shadow: 0 26px 60px -28px rgba(15,7,28,.55);
+    --shadow: 0 26px 60px -30px rgba(28,26,23,.35);
   }
 
   * { box-sizing: border-box; }
@@ -118,17 +119,17 @@
 
   /* ---------- boutons ---------- */
   .btn {
-    --bg: var(--minuit); --fg: #fff;
+    --bg: var(--encre); --fg: #fff;
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     font-family: var(--corps); font-weight: 700; font-size: 15px;
-    padding: 15px 27px; border: 0; cursor: pointer; border-radius: 3px;
+    padding: 15px 27px; border: 0; cursor: pointer; border-radius: 999px;
     background: var(--bg); color: var(--fg); line-height: 1.15; text-align: center;
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
   }
   .btn svg { width: 18px; height: 18px; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(15,7,28,.5); }
-  .btn--or { --bg: var(--or); --fg: #241605; }
-  .btn--or:hover { background: #D7A950; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(28,26,23,.4); }
+  .btn--or { --bg: var(--encre); --fg: #fff; }
+  .btn--or:hover { background: var(--or); }
   .btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px var(--line-light); }
   .band--dark .btn--ghost { box-shadow: inset 0 0 0 1px var(--line-dark); }
   .btn--ghost:hover { --bg: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
@@ -199,7 +200,7 @@
   .hero__place { font-style: italic; font-family: var(--display); font-size: clamp(16px, 2vw, 19px); color: var(--or-clair); margin: 0 0 18px; }
   .hero__name {
     font-size: clamp(42px, 6.4vw, 84px); font-style: italic; font-weight: 400; line-height: 1;
-    color: #FBF8FC; margin: 0 0 22px; text-wrap: balance;
+    color: var(--on-light); margin: 0 0 22px; text-wrap: balance;
   }
   html.js .hero__name { animation: nameIn 1s cubic-bezier(.2,.7,.2,1) .15s both; }
   @keyframes nameIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -215,11 +216,11 @@
     animation: drift 7s ease-in-out infinite;
   }
   .confetti span:nth-child(2) { background: var(--framboise); width: 5px; height: 5px; }
-  .confetti span:nth-child(3) { background: #fff; width: 4px; height: 4px; }
+  .confetti span:nth-child(3) { background: var(--encre); width: 4px; height: 4px; }
   @keyframes drift { 0%,100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-22px) translateX(10px); } }
 
   .hero__img {
-    position: absolute; border: 6px solid var(--minuit-2);
+    position: absolute; border: 6px solid #fff;
     outline: 1px solid color-mix(in srgb, var(--or) 35%, transparent);
     box-shadow: var(--shadow);
     background-size: cover; background-position: center;
@@ -268,18 +269,62 @@
   }
   .plate figcaption {
     font-size: 12.5px; font-weight: 600; color: #fff;
-    background: color-mix(in srgb, var(--minuit) 78%, transparent); padding: 6px 11px; border-radius: 2px;
+    background: rgba(28,26,23,.78); padding: 6px 11px; border-radius: 2px;
   }
   .plate--a { inset: 0 18% auto 0; aspect-ratio: 4/5; }
   .plate--b { right: 0; bottom: 0; width: 56%; aspect-ratio: 5/4; transform: rotate(2.2deg); }
 
-  /* ---------- SERVICES ---------- */
-  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
-  .svc { background: #fff; border: 1px solid var(--line-light); overflow: hidden; display: flex; flex-direction: column; }
-  .svc__img { aspect-ratio: 5/4; background-size: cover; background-position: center; }
-  .svc__b { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 10px; }
-  .svc__b h3 { font-size: 22px; font-style: italic; }
-  .svc__b p { font-size: 15px; color: var(--on-light-mut); margin: 0; }
+  /* ---------- SERVICES (liste interactive + scène image) ---------- */
+  .svc-wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
+  .svc-list { border-top: 1px solid var(--line-light); }
+  .svc-row { border-bottom: 1px solid var(--line-light); position: relative; }
+  .svc-row::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--or); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .svc-row.is-open::before { width: 100%; }
+  .svc-head {
+    width: 100%; display: grid; grid-template-columns: 56px 1fr 40px; align-items: center; gap: 12px;
+    text-align: left; background: none; border: 0; cursor: pointer; font: inherit; color: inherit;
+    padding: clamp(26px, 3.2vw, 38px) 0;
+  }
+  .svc-n { font-family: var(--display); font-style: italic; font-size: 26px; color: var(--on-light-mut); transition: color .3s; font-variant-numeric: tabular-nums; }
+  .svc-t h3 { font-size: clamp(26px, 3vw, 36px); line-height: 1.08; transition: transform .35s cubic-bezier(.2,.7,.2,1), color .3s; }
+  .svc-t p { margin: 8px 0 0; font-size: 15.5px; color: var(--on-light-mut); max-width: 46ch; }
+  .svc-ic { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-light); display: grid; place-items: center; transition: background .3s, color .3s, transform .35s, border-color .3s; }
+  .svc-ic svg { width: 16px; height: 16px; }
+  .svc-row.is-open .svc-n { color: var(--or); }
+  .svc-row.is-open .svc-ic { background: var(--encre); color: #fff; border-color: var(--encre); transform: rotate(45deg); }
+  .svc-head:hover .svc-t h3 { color: var(--or-clair); }
+  .svc-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+  .svc-row.is-open .svc-more { grid-template-rows: 1fr; }
+  .svc-more > div { overflow: hidden; }
+  .svc-more-in { padding: 0 52px 34px 68px; }
+  .svc-more-in .svc-img-m { display: none; }
+  .svc-more-in p { font-size: 16px; color: var(--on-light); margin: 0 0 18px; max-width: 52ch; }
+  .svc-tags { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .svc-tags li { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line-light); color: var(--on-light); }
+  .svc-cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-style: italic; font-size: 19px; color: var(--or-clair); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .svc-cta svg { width: 15px; height: 15px; transition: transform .25s; }
+  .svc-cta:hover svg { transform: translateX(4px); }
+
+  .svc-stage { position: sticky; top: calc(var(--nav-h) + 24px); }
+  .svc-frame { position: relative; aspect-ratio: 4/5; border: 8px solid #fff; box-shadow: var(--shadow); overflow: hidden; background: var(--minuit-2); }
+  .svc-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .svc-frame img.on { opacity: 1; transform: none; }
+  .svc-badge { position: absolute; left: -18px; bottom: 34px; z-index: 2; background: var(--encre); color: #fff; padding: 14px 20px; font-family: var(--display); font-style: italic; font-size: 20px; max-width: 80%; box-shadow: var(--shadow); }
+  .svc-badge small { display: block; font-family: var(--corps); font-style: normal; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #E7C57C; margin-bottom: 4px; }
+  .svc-ring { position: absolute; right: -22px; top: -22px; width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--or); z-index: 0; }
+  .svc-frame, .svc-badge { z-index: 1; }
+
+  /* ---------- bandeau défilant ---------- */
+  .marquee { overflow: hidden; border-block: 1px solid var(--line-light); background: var(--voile); padding: 22px 0; white-space: nowrap; }
+  .marquee__track { display: inline-flex; gap: 0; animation: marq 38s linear infinite; will-change: transform; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee span { font-family: var(--display); font-style: italic; font-size: clamp(24px, 3vw, 36px); color: var(--on-light); padding-inline: 26px; display: inline-flex; align-items: center; gap: 52px; }
+  .marquee span::after { content: "✦"; font-style: normal; font-size: .55em; color: var(--or); }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+  /* ---------- progression de lecture ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 130; background: linear-gradient(90deg, var(--or), var(--framboise)); transform-origin: 0 50%; transform: scaleX(0); }
 
   /* ---------- GALERIE ---------- */
   .galerie-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 34px; }
@@ -289,36 +334,57 @@
     padding: 9px 19px; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
   }
   .tab:hover { color: var(--on-dark); border-color: var(--or-clair); }
-  .tab.active { background: var(--or); border-color: var(--or); color: #241605; }
+  .tab.active { background: var(--encre); border-color: var(--encre); color: #fff; }
 
-  .galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .galerie { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 19vw, 250px); grid-auto-flow: dense; gap: 14px; }
   .galerie figure {
-    position: relative; margin: 0; overflow: hidden; aspect-ratio: 4/5;
+    position: relative; margin: 0; overflow: hidden; cursor: zoom-in; background: var(--minuit-2);
     display: flex; flex-direction: column; justify-content: flex-end;
-    transition: opacity .35s ease, transform .35s ease;
+    animation: gIn .55s cubic-bezier(.2,.7,.2,1) both;
   }
   .galerie figure.is-hidden { display: none; }
+  .galerie figure.w2 { grid-column: span 2; }
+  .galerie figure.h2 { grid-row: span 2; }
+  @keyframes gIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
   .galerie figure img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+    transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s;
   }
-  .galerie figure:hover img { transform: scale(1.06); }
+  .galerie figure:hover img { transform: scale(1.07); }
   .galerie figure::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(11,6,20,.78) 0%, transparent 55%);
+    content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(to top, rgba(20,16,12,.82) 0%, rgba(20,16,12,.05) 62%);
   }
-  .galerie figcaption { position: relative; z-index: 1; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-  .galerie figcaption .cat { font-size: 11.5px; font-weight: 700; color: var(--or-clair); }
-  .galerie figcaption .cap { font-size: 14.5px; font-weight: 600; }
+  .galerie figure:hover::after, .galerie figure:focus-visible::after { opacity: 1; }
+  .galerie figcaption { position: relative; z-index: 1; color: #fff; padding: 18px; display: flex; flex-direction: column; gap: 4px; transform: translateY(14px); opacity: 0; transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .35s; }
+  .galerie figure:hover figcaption, .galerie figure:focus-visible figcaption { transform: none; opacity: 1; }
+  .galerie figcaption .cat { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #E7C57C; }
+  .galerie figcaption .cap { font-family: var(--display); font-style: italic; font-size: 22px; line-height: 1.15; }
+  .galerie figure .zoom { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--encre); display: grid; place-items: center; opacity: 0; transform: scale(.8); transition: .3s; }
+  .galerie figure .zoom svg { width: 16px; height: 16px; }
+  .galerie figure:hover .zoom { opacity: 1; transform: none; }
+  @media (hover: none) { .galerie figcaption { opacity: 1; transform: none; } .galerie figure::after { opacity: 1; } .galerie figcaption .cap { font-size: 17px; } }
+  .galerie-count { font-size: 14px; color: var(--on-light-mut); margin: 22px 0 0; }
+
+  .lb { position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; padding: 24px; }
+  .lb.open { opacity: 1; pointer-events: auto; }
+  .lb figure { margin: 0; max-width: min(1000px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .lb img { max-width: 100%; max-height: calc(100svh - 150px); object-fit: contain; box-shadow: var(--shadow); border: 8px solid #fff; }
+  .lb figcaption { font-family: var(--display); font-style: italic; font-size: 22px; text-align: center; }
+  .lb figcaption small { display: block; font-family: var(--corps); font-style: normal; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--or-clair); margin-bottom: 4px; }
+  .lb button { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-light); background: #fff; color: var(--encre); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .lb button:hover { background: var(--encre); color: #fff; }
+  .lb button svg { width: 18px; height: 18px; }
+  .lb .lb-x { top: 18px; right: 18px; } .lb .lb-p { left: 18px; top: 50%; } .lb .lb-n { right: 18px; top: 50%; }
 
   /* ---------- FORMULES ---------- */
   .formules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
   .formule {
     display: flex; flex-direction: column; gap: 16px;
-    padding: 34px 28px; background: #fff; border: 1px solid var(--line-light); border-top: 3px solid var(--minuit);
+    padding: 34px 28px; background: #fff; border: 1px solid var(--line-light); border-top: 3px solid var(--encre);
   }
   .formule.is-flag { border-top-color: var(--or); box-shadow: var(--shadow); }
-  .formule__flag { align-self: flex-start; font-size: 12.5px; font-weight: 700; color: #241605; background: var(--or); padding: 4px 11px; border-radius: 2px; }
+  .formule__flag { align-self: flex-start; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--or); padding: 4px 11px; border-radius: 2px; }
   .formule h3 { font-size: 24px; font-style: italic; }
   .formule > p.sub { font-size: 14px; color: var(--on-light-mut); margin: 0; }
   .formule ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -383,7 +449,7 @@
   .field.err input, .field.err select, .field.err textarea { border-color: var(--framboise); }
 
   /* ---------- FOOTER ---------- */
-  footer.foot { background: var(--minuit); color: var(--on-dark); border-top: 1px solid var(--line-dark); padding: 46px 0 34px; }
+  footer.foot { background: var(--minuit-2); color: var(--on-dark); border-top: 1px solid var(--line-dark); padding: 46px 0 34px; }
   .foot .shell { display: flex; flex-wrap: wrap; gap: 22px 34px; align-items: center; justify-content: space-between; }
   .foot__brand { font-family: var(--display); font-style: italic; font-size: 21px; color: var(--on-dark); }
   .foot__nav { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -393,6 +459,13 @@
   .foot__social a { color: var(--on-dark-mut); }
   .foot__social a:hover { color: var(--or-clair); }
   .foot__copy { font-size: 13px; color: var(--on-dark-mut); width: 100%; }
+
+  .foot__map { width: 100%; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-bottom: 34px; border-bottom: 1px solid var(--line-light); }
+  .foot__map h3 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 12px; }
+  .foot__map p { color: var(--on-light-mut); margin: 0 0 18px; font-size: 16px; }
+  .foot__map-frame { position: relative; border: 8px solid #fff; box-shadow: var(--shadow); aspect-ratio: 16/8; background: var(--minuit-3); overflow: hidden; }
+  .foot__map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.25) contrast(1.02); }
+  @media (max-width: 880px) { .foot__map { grid-template-columns: 1fr; } .foot__map-frame { aspect-ratio: 4/3; } }
 
   /* ---------- WhatsApp flottant ---------- */
   .wa-float {
@@ -425,10 +498,16 @@
     .plates { order: -1; }
   }
   @media (max-width: 880px) {
+    .svc-wrap { grid-template-columns: 1fr; }
+    .svc-stage { display: none; }
+    .svc-head { grid-template-columns: 40px 1fr 40px; }
+    .svc-more-in { padding: 0 0 28px 0; }
+    .svc-more-in .svc-img-m { display: block; aspect-ratio: 16/10; width: 100%; object-fit: cover; margin-bottom: 18px; border: 5px solid #fff; box-shadow: var(--shadow); }
     .nav-links { display: none; }
     .nav-cta { display: none; }
     .hamburger { display: block; }
-    .galerie { grid-template-columns: repeat(2, 1fr); }
+    .galerie { grid-template-columns: repeat(2, 1fr); gap: 10px; grid-auto-rows: 38vw; }
+    .lb .lb-p, .lb .lb-n { top: auto; bottom: 18px; }
     .contact { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
@@ -439,6 +518,7 @@
 </style>
 </head>
 <body>
+  <div class="progress" id="progress"></div>
 
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
@@ -490,6 +570,8 @@
   </section>
 
   <!-- ===================== À PROPOS ===================== -->
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marqTrack"></div></div>
+
   <section class="band" id="apropos">
     <div class="shell story">
       <div class="plates reveal">
@@ -517,7 +599,14 @@
         <h2>Un accompagnement pour chaque occasion</h2>
         <p>De la demande en mariage à l'assemblée générale, une méthode identique : écouter, proposer, coordonner.</p>
       </div>
-      <div class="services" id="servicesGrid"></div>
+      <div class="svc-wrap">
+        <div class="svc-list" id="servicesGrid"></div>
+        <aside class="svc-stage reveal d1" aria-hidden="true">
+          <div class="svc-ring"></div>
+          <div class="svc-frame" id="svcFrame"></div>
+          <div class="svc-badge" id="svcBadge"></div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -531,11 +620,12 @@
       </div>
       <div class="galerie-tabs reveal" id="galerieTabs"></div>
       <div class="galerie reveal" id="galerieGrid"></div>
+      <p class="galerie-count" id="galerieCount"></p>
     </div>
   </section>
 
   <!-- ===================== FORMULES ===================== -->
-  <section class="band" id="formules">
+  <section class="band band--tint" id="formules">
     <div class="shell">
       <div class="sec-head reveal">
         <p class="chapitre">formules</p>
@@ -581,7 +671,6 @@
       <div class="reveal">
         <p class="chapitre">nous trouver</p>
         <h2>Parlons de votre événement</h2>
-        <div class="map"><span id="mapCaption">Carte — [adresse]</span></div>
         <ul class="coords">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -632,6 +721,17 @@
   <!-- ===================== FOOTER ===================== -->
   <footer class="foot">
     <div class="shell">
+      <div class="foot__map">
+        <div>
+          <p class="chapitre">où nous trouver</p>
+          <h3>À Abidjan, partout où vous nous attendez</h3>
+          <p id="footMapAdr">Cocody, Abidjan, Côte d'Ivoire</p>
+          <a class="svc-cta" href="https://www.openstreetmap.org/?mlat=5.3364&mlon=-4.0267#map=12/5.3364/-4.0267" target="_blank" rel="noopener">Ouvrir la carte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="foot__map-frame">
+          <iframe title="Carte d'Abidjan" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2%2C5.22%2C-3.82%2C5.47&amp;layer=mapnik&amp;marker=5.3364%2C-4.0267"></iframe>
+        </div>
+      </div>
       <span class="foot__brand" id="agenceNameFoot">[Nom de l'Agence]</span>
       <nav class="foot__nav">
         <a href="#services">Services</a>
@@ -676,14 +776,14 @@ const figures = [
   { n: "9",       lab: "ans d'expérience" }
 ];
 
-/* Services proposés — img = URL Unsplash (remplaçable) */
+/* Services — desc = ligne courte, detail = texte déplié, tags = 3 puces, kicker = légende sur l'image, img = URL Unsplash */
 const services = [
-  { nom: "Mariages & fiançailles", desc: "De la demande en mariage à la nuit de noces, une organisation sur mesure pensée autour de votre histoire.", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=70&auto=format&fit=crop" },
-  { nom: "Événements corporate & séminaires", desc: "Assemblées générales, séminaires, team building : une logistique sans accroc pour vos équipes et vos clients.", img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&q=70&auto=format&fit=crop" },
-  { nom: "Anniversaires & réceptions privées", desc: "Anniversaires, baptêmes, fiançailles : des réceptions à votre image, du salon au jardin.", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=70&auto=format&fit=crop" },
-  { nom: "Lancements de produits & showrooms", desc: "Mise en scène de marque, showroom éphémère, soirée de lancement : faites parler de vous.", img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=70&auto=format&fit=crop" },
-  { nom: "Scénographie & décoration", desc: "Structures florales, éclairages, mobilier : une direction artistique cohérente du sol au plafond.", img: "https://images.unsplash.com/photo-1587271636175-90d58cdad458?w=900&q=70&auto=format&fit=crop" },
-  { nom: "Traiteur & coordination jour-J", desc: "Un chef d'orchestre sur place du premier invité au dernier service, pour que vous restiez dans l'instant.", img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=70&auto=format&fit=crop" }
+  { nom: "Mariages & fiançailles", desc: "De la demande en mariage à la nuit de noces, une organisation sur mesure pensée autour de votre histoire.", detail: "Une équipe dédiée, un wedding planner à vos côtés, une cérémonie qui ressemble à votre histoire.", tags: ["Cérémonie & réception", "Décoration", "Coordination jour-J"], kicker: "Demande en mariage", img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=70&auto=format&fit=crop" },
+  { nom: "Événements corporate & séminaires", desc: "Assemblées générales, séminaires, team building : une logistique sans accroc pour vos équipes et vos clients.", detail: "Assemblées générales, séminaires et soirées d'entreprise gérés de A à Z : lieu, technique, accueil, restauration.", tags: ["Séminaires", "Team building", "Soirées d'entreprise"], kicker: "Pour vos équipes", img: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&q=70&auto=format&fit=crop" },
+  { nom: "Anniversaires & réceptions privées", desc: "Anniversaires, baptêmes, fiançailles : des réceptions à votre image, du salon au jardin.", detail: "Du salon au jardin, une fête intime ou plus grande, avec la même exigence que pour un grand événement.", tags: ["Anniversaires", "Baptêmes", "Fiançailles"], kicker: "Réceptions privées", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=70&auto=format&fit=crop" },
+  { nom: "Lancements de produits & showrooms", desc: "Mise en scène de marque, showroom éphémère, soirée de lancement : faites parler de vous.", detail: "Scénographie de marque, accueil presse et invités, show lumière : un lancement dont on parle le lendemain.", tags: ["Showroom éphémère", "Soirée de lancement", "Accueil VIP"], kicker: "Mise en scène de marque", img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=70&auto=format&fit=crop" },
+  { nom: "Scénographie & décoration", desc: "Structures florales, éclairages, mobilier : une direction artistique cohérente du sol au plafond.", detail: "Arches florales, éclairages, mobilier et tables dressées : une direction artistique unique, du sol au plafond.", tags: ["Fleurs & structures", "Lumières", "Mobilier"], kicker: "Direction artistique", img: "https://images.unsplash.com/photo-1587271636175-90d58cdad458?w=900&q=70&auto=format&fit=crop" },
+  { nom: "Traiteur & coordination jour-J", desc: "Un chef d'orchestre sur place du premier invité au dernier service, pour que vous restiez dans l'instant.", detail: "Menus pensés avec vous, service impeccable et un coordinateur présent sur place du premier au dernier invité.", tags: ["Cocktail & dîner", "Service en salle", "Régie jour-J"], kicker: "Du premier au dernier invité", img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=70&auto=format&fit=crop" }
 ];
 
 /* Vidéo de fond du hero (silencieuse, en boucle) + image de secours si elle ne charge pas */
@@ -783,6 +883,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (adr) adr.textContent = AGENCE.adresse;
   const mapCap = document.getElementById("mapCaption");
   if (mapCap) mapCap.textContent = "Carte — " + AGENCE.adresse;
+  const fma = document.getElementById("footMapAdr");
+  if (fma) fma.textContent = AGENCE.adresse;
   const tel = document.getElementById("agenceTel");
   if (tel) { tel.textContent = AGENCE.tel; tel.href = "tel:" + AGENCE.tel.replace(/[^+\d]/g, ""); }
   const mail = document.getElementById("agenceEmail");
@@ -836,18 +938,68 @@ function render() {
   const storyAnnee = document.getElementById("storyAnnee");
   if (storyAnnee) storyAnnee.textContent = figures[2] ? figures[2].n : "9";
 
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   document.getElementById("servicesGrid").innerHTML = services.map((s, i) => `
-    <article class="svc reveal d${(i % 3) + 1}">
-      <div class="svc__img" style="background-image:url('${s.img}')"></div>
-      <div class="svc__b"><h3>${escapeHtml(s.nom)}</h3><p>${escapeHtml(s.desc)}</p></div>
-    </article>`).join("");
+    <div class="svc-row reveal d${(i % 3) + 1}" data-i="${i}">
+      <button class="svc-head" type="button" aria-expanded="false" aria-controls="svcMore${i}">
+        <span class="svc-n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="svc-t"><h3>${escapeHtml(s.nom)}</h3><p>${escapeHtml(s.desc)}</p></span>
+        <span class="svc-ic">${PLUS}</span>
+      </button>
+      <div class="svc-more" id="svcMore${i}"><div><div class="svc-more-in">
+        <img class="svc-img-m" src="${s.img}" alt="" loading="lazy">
+        <p>${escapeHtml(s.detail)}</p>
+        <ul class="svc-tags">${s.tags.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        <a class="svc-cta" href="#contact" data-svc="${escapeHtml(s.nom)}">Demander un devis ${ARROW}</a>
+      </div></div></div>
+    </div>`).join("");
+  document.getElementById("svcFrame").innerHTML = services.map((s, i) => `<img src="${s.img}" alt="${escapeHtml(s.nom)}" ${i ? 'loading="lazy"' : ""}>`).join("");
+  const svcRows = [...document.querySelectorAll(".svc-row")];
+  const svcImgs = [...document.querySelectorAll("#svcFrame img")];
+  const svcBadge = document.getElementById("svcBadge");
+  function openSvc(i) {
+    svcRows.forEach((r, k) => {
+      const on = k === i;
+      r.classList.toggle("is-open", on);
+      r.querySelector(".svc-head").setAttribute("aria-expanded", on ? "true" : "false");
+      svcImgs[k].classList.toggle("on", on);
+    });
+    svcBadge.innerHTML = `<small>${String(i + 1).padStart(2, "0")} / ${String(services.length).padStart(2, "0")}</small>${escapeHtml(services[i].kicker)}`;
+  }
+  svcRows.forEach((r, i) => {
+    r.querySelector(".svc-head").addEventListener("click", () => {
+      if (r.classList.contains("is-open") && window.innerWidth <= 880) { r.classList.remove("is-open"); r.querySelector(".svc-head").setAttribute("aria-expanded", "false"); }
+      else openSvc(i);
+    });
+    r.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover) and (min-width:881px)").matches) openSvc(i); });
+  });
+  const SVC_TYPE = ["Mariage", "Entreprise", "Anniversaire", "Lancement", "Autre", "Autre"];
+  document.getElementById("servicesGrid").addEventListener("click", e => {
+    const a = e.target.closest(".svc-cta"); if (!a) return;
+    const sel = document.getElementById("dvType");
+    if (sel) sel.value = SVC_TYPE[Number(a.closest(".svc-row").dataset.i)];
+  });
+  openSvc(0);
+
+  const marq = document.getElementById("marqTrack");
+  const marqHtml = services.map(s => `<span>${escapeHtml(s.nom.split(" & ")[0])}</span>`).join("");
+  marq.innerHTML = marqHtml + marqHtml + marqHtml + marqHtml;
+
+  const prog = document.getElementById("progress");
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   document.getElementById("galerieTabs").innerHTML = GALERIE_CATS.map(c => `
     <button class="tab${c.key === "tous" ? " active" : ""}" data-cat="${c.key}" type="button">${escapeHtml(c.label)}</button>`).join("");
 
   const catLabel = key => (GALERIE_CATS.find(c => c.key === key) || {}).label || key;
   document.getElementById("galerieGrid").innerHTML = galerie.map(g => `
-    <figure data-cats="${g.cats.join(" ")}">
+    <figure data-cats="${g.cats.join(" ")}" data-i="${galerie.indexOf(g)}" tabindex="0" role="button" aria-label="Agrandir : ${escapeHtml(g.cap)}">
+      <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
       <img src="${g.img}" alt="${escapeHtml(g.cap)}" loading="lazy">
       <figcaption><span class="cat">${escapeHtml(catLabel(g.cats[0]))}</span><span class="cap">${escapeHtml(g.cap)}</span></figcaption>
     </figure>`).join("");
@@ -904,15 +1056,71 @@ function initReveal() {
 function initGalerie() {
   const tabs = [...document.querySelectorAll("#galerieTabs .tab")];
   const figs = [...document.querySelectorAll("#galerieGrid figure")];
-  tabs.forEach(tab => tab.addEventListener("click", () => {
-    tabs.forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    const cat = tab.dataset.cat;
+  const count = document.getElementById("galerieCount");
+  let cur = "tous", shown = [];
+
+  function layout() {
+    shown = figs.filter(f => !f.classList.contains("is-hidden"));
+    shown.forEach((f, k) => {
+      f.classList.remove("w2", "h2");
+      f.style.animationDelay = (k * 40) + "ms";
+      if (shown.length > 4) {
+        if (k % 7 === 0) f.classList.add("w2", "h2");
+        else if (k % 7 === 4) f.classList.add("w2");
+      }
+    });
+    count.textContent = shown.length + " réalisation" + (shown.length > 1 ? "s" : "") + " affichée" + (shown.length > 1 ? "s" : "");
+  }
+  function filter(cat) {
+    cur = cat;
     figs.forEach(f => {
       const show = cat === "tous" || f.dataset.cats.split(" ").includes(cat);
       f.classList.toggle("is-hidden", !show);
+      f.style.animation = "none"; void f.offsetWidth; f.style.animation = "";
     });
+    layout();
+  }
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    filter(tab.dataset.cat);
   }));
+  layout();
+
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  const R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  const lb = document.createElement("div");
+  lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Galerie");
+  lb.innerHTML = `<button class="lb-x" aria-label="Fermer">${X}</button><button class="lb-p" aria-label="Précédente">${L}</button><button class="lb-n" aria-label="Suivante">${R}</button><figure><img alt=""><figcaption></figcaption></figure>`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+  let pos = 0;
+  const catLabel = key => (GALERIE_CATS.find(c => c.key === key) || {}).label || key;
+  function show(k) {
+    pos = (k + shown.length) % shown.length;
+    const g = galerie[Number(shown[pos].dataset.i)];
+    lbImg.src = g.img.replace(/w=\d+/, "w=1400"); lbImg.alt = g.cap;
+    lbCap.innerHTML = `<small>${escapeHtml(catLabel(g.cats[0]))} · ${pos + 1}/${shown.length}</small>${escapeHtml(g.cap)}`;
+  }
+  const open = k => { show(k); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-x").focus(); };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+  document.getElementById("galerieGrid").addEventListener("click", e => {
+    const f = e.target.closest("figure"); if (f) open(shown.indexOf(f));
+  });
+  document.getElementById("galerieGrid").addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("figure")) { e.preventDefault(); open(shown.indexOf(e.target)); }
+  });
+  lb.querySelector(".lb-x").addEventListener("click", close);
+  lb.querySelector(".lb-p").addEventListener("click", () => show(pos - 1));
+  lb.querySelector(".lb-n").addEventListener("click", () => show(pos + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(pos - 1);
+    if (e.key === "ArrowRight") show(pos + 1);
+  });
 }
 
 /* ============ NAV ============ */

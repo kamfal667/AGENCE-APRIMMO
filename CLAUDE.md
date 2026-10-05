@@ -221,6 +221,8 @@ Un seul bloc à modifier — le JS propage `nom` (nav, footer, `<title>`, meta, 
 
 > Template hôtellerie « boutique-hôtel » (reconstruit fin sept. 2026 à partir d'un export Claude Design du prospect Hôtel Sania Abidjan — `.dc.html` + composant `DCLogic`). Direction « carnet tropical » : vert forêt (`--vert`), terracotta (`--terre`), crème chaude (`--creme`/`--carte`), laiton (`--or`/`--or-clair`), touches orange/saumon. Typo : **Fraunces** (titres) + **Inter** (corps/UI) via Google Fonts `<link>`. Contrairement aux autres templates, celui-ci embarque un **vrai widget de réservation fonctionnel** (dates natives, compteur de voyageurs, calcul de nuits, lien WhatsApp pré-rempli) — toute la logique React/`sc-if`/`sc-for` de l'export d'origine a été réécrite en JS vanilla (pas de framework, pas de build). 16 photos Unsplash hotlinkées (hero, 4 chambres, 4 temps forts « L'expérience », 7 photos de galerie) — toutes vérifiées HTTP 200 avant intégration. Icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité à 2,5 s), carte Google Maps embarquée générée dynamiquement à partir de `HOTEL.adresse` (pas de clé API).
 >
+> **Carte footer :** `<iframe>` OpenStreetMap (`export/embed.html?bbox=…&marker=5.3364,-4.0267`), centrée sur Abidjan — pour pointer l'adresse du prospect, changer `bbox` et `marker` dans `.foot__map-frame iframe` et le lien « Ouvrir la carte ».
+>
 > **Piège CSS connu (hérité du voyage/hôtel) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
 > **Piège `hidden` + `display`:** tout élément togglé avec l'attribut `hidden` en JS (ex. `.booking-result`) a besoin d'une règle `[hidden]{display:none}` explicite si la classe porte déjà une règle `display:flex/grid` — sinon la spécificité de la règle `display` bat l'attribut `hidden` et l'élément reste visible.
 > **Piège spécificité liens de tiroir mobile :** `.drawer a` (règle générique de couleur) bat `.btn{color:var(--fg)}` sur le bouton CTA du menu mobile (même poids de spécificité, mais `.drawer a` a un sélecteur composé) — d'où la règle dédiée `.drawer a.btn { color: var(--fg); }`. Vérifier ce point sur tout futur bouton inséré dans une liste de liens stylée globalement.
@@ -272,10 +274,10 @@ Salles de réunion (tableau Akwaba/Lagune/Baobab, capacités théâtre/U/conseil
 
 > **Template par défaut pour tout nouveau prospect événementiel** (redevenu le standard depuis fin sept. 2026, voir la table des templates plus haut).
 >
-> Template agence événementielle (sept. 2026), conçu au skill *frontend-design*. Direction « nuit de gala » : fond **indigo minuit** sombre pour hero/galerie/contact/footer, sections claires en **lilas pâle** (volontairement pas la crème chaude cliché des designs IA), accent **laiton doré** + **framboise** en couleur unique pour la bande citation. Typo : **Instrument Serif** italique (titres, gros et éditorial) + **Manrope** (corps) via Google Fonts `<link>`. Hero en deux colonnes (contenu / cadre visuel) au lieu du hero plein cadre des autres templates. **Vraies photos Unsplash** (pas de placeholders) sur l'à propos, les 6 cartes de services et la galerie « réalisations » — toutes vérifiées HTTP 200 avant intégration. Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s).
+> Template agence événementielle (sept. 2026), conçu au skill *frontend-design*. **Refonte oct. 2026 (issue du prospect `sym-evens`) : fond BLANC partout** (plus de violet), blanc chaud `#F6F3EE` pour les bandes alternées, texte encre `#1C1A17`, boutons noirs arrondis (pilule), accent **laiton doré** + **framboise** en couleur unique pour la bande citation. Nouveautés : **section Services interactive** (liste numérotée 01-06 qui se déplie au survol/clic avec texte détaillé + 3 puces + lien devis qui pré-sélectionne le type d'événement, grande photo qui change en fondu à droite ; sur mobile la photo s'affiche dans la ligne dépliée), **bandeau défilant** sous le hero (généré depuis `services`), **barre de progression de lecture** dorée/framboise, **galerie mosaïque + lightbox** (voir plus bas) et **carte OpenStreetMap d'Abidjan dans le footer**. Typo : **Instrument Serif** italique (titres, gros et éditorial) + **Manrope** (corps) via Google Fonts `<link>`. Hero en deux colonnes (contenu / cadre visuel) au lieu du hero plein cadre des autres templates. **Vraies photos Unsplash** (pas de placeholders) sur l'à propos, les 6 cartes de services et la galerie « réalisations » — toutes vérifiées HTTP 200 avant intégration. Aucune dépendance externe : icônes en SVG inline, révélation au scroll via **IntersectionObserver** (filet de sécurité `revealAll` à 2,5 s).
 >
 > **Vidéo de fond en hero :** `<video autoplay muted loop playsinline>` hotlinkée depuis `cdn.coverr.co` (Coverr — libre de droits, licence disponible sur coverr.co/license), pas de clé API ni de dépendance : l'URL directe suffit (`https://cdn.coverr.co/videos/<slug>/720p.mp4`, confirmée avec `curl -r 0-1` → `Content-Range` + `video/mp4`, taille ~2-5 Mo). `poster` = photo Unsplash de secours, affichée si la vidéo ne charge pas ou si `prefers-reduced-motion: reduce` (l'attribut `autoplay` est alors retiré en JS). Pour changer la vidéo : remplacer `HERO_VIDEO` (et `HERO_VIDEO_POSTER`) en tête du bloc DATA — tester d'abord l'URL avec `curl -r 0-1 -D-` (doit renvoyer `content-type: video/mp4`).
-> **Galerie filtrable :** onglets de catégories (Tous / Mariages / Corporate / Anniversaires / Soirées / Décoration / Traiteur) au-dessus d'une grille uniforme de 15 photos ; chaque entrée porte un tableau `cats[]` (peut appartenir à plusieurs catégories), le clic sur un onglet bascule `.is-hidden` sur les `<figure>` qui ne correspondent pas (`initGalerie()`).
+> **Galerie filtrable :** onglets de catégories (Tous / Mariages / Corporate / Anniversaires / Soirées / Décoration / Traiteur) au-dessus d'une **mosaïque** de 15 photos (tuiles `w2`/`h2` attribuées par `layout()` selon la position parmi les photos visibles, `grid-auto-flow:dense`) ; chaque entrée porte un tableau `cats[]` (peut appartenir à plusieurs catégories), le clic sur un onglet bascule `.is-hidden` sur les `<figure>` qui ne correspondent pas (`initGalerie()`). Clic sur une photo = **lightbox** plein écran (flèches, ←/→ clavier, Échap, clic hors image) qui navigue parmi les photos filtrées ; compteur « N réalisations affichées » sous la grille.
 >
 > **Piège CSS connu (hérité du voyage/hôtel) :** la règle révélée est `html.js .reveal.in` (et non `.reveal.in`), sinon `html.js .reveal { opacity:0 }` gagne en spécificité et tout reste invisible.
 > **Piège galerie :** les `<figure>` de `.galerie` contiennent un `<img>` **et** un `<figcaption>` — l'`<img>` doit être `position:absolute;inset:0` (retiré du flux flex), sinon les deux enfants se partagent l'espace en `flex-direction:row` et la légende se retrouve écrasée dans une colonne étroite.
@@ -292,15 +294,16 @@ const AGENCE = {
 };
 ```
 
-Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, meta, citations), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact + légende carte) et tous les liens `wa.me` automatiquement.
+Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, meta, citations), `tel` (+ lien `tel:`), `email` (+ lien `mailto:`), `adresse` (bloc contact + texte à côté de la carte du footer) et tous les liens `wa.me` automatiquement.
 
 **Couleurs (variables CSS dans `:root`) :**
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `--minuit` | `#170F26` | Indigo-noir — hero, galerie, contact, footer |
-| `--voile` | `#F6EFF7` | Lilas pâle — fond des sections claires |
-| `--or` | `#C6963C` | Laiton doré — accent, prix, chiffres |
+| `--minuit` | `#FFFFFF` | Fond « sombre » historique, désormais blanc (hero, galerie, contact) — le nom est conservé pour ne pas casser le CSS |
+| `--voile-2` / `--minuit-2` | `#F6F3EE` | Blanc chaud — bandes alternées, footer, champs |
+| `--encre` | `#1C1A17` | Texte, boutons, traits forts |
+| `--or` / `--or-clair` | `#B8872E` / `#9A6E1E` | Laiton doré (accent) / doré foncé pour le texte sur fond clair |
 | `--framboise` | `#C42A61` | Framboise — **une seule** bande (citation) |
 
 **Tableaux de données JS (modifier directement) :**
@@ -308,7 +311,7 @@ Un seul bloc à modifier — le JS propage `nom` (nav, hero, footer, `<title>`, 
 | Tableau | Contenu |
 |---|---|
 | `figures` | 3 repères sous le hero : `n`, `lab`. Défauts : 180+ événements · 12 000+ invités · 9 ans. |
-| `services` | 6 cartes avec photo : `nom`, `desc`, `img` (URL Unsplash). |
+| `services` | 6 lignes dépliables : `nom`, `desc` (ligne courte), `detail` (texte déplié), `tags[]` (3 puces), `kicker` (légende sur la photo), `img` (URL Unsplash). Le tableau `SVC_TYPE` (dans `render()`) associe chaque service à une valeur du select du formulaire. |
 | `galerie` | 15 photos « réalisations » : `cap` (légende), `cats[]` (une ou plusieurs clés de `GALERIE_CATS`), `img` (URL Unsplash). |
 | `GALERIE_CATS` | Onglets de filtre de la galerie : `key`, `label`. `"tous"` doit rester le premier. |
 | `formules` | 3 formules : `nom`, `flag` (badge or ou `""`), `sub`, `inc[]`, `prix`. |
