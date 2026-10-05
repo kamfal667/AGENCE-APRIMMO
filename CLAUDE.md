@@ -403,6 +403,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `jmk-business-events` | https://jmk-business-events.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 | `hirondelle-services` | https://hirondelle-services.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 | `dan-planner` | https://dan-planner.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
+| `ayanas-palace` | https://ayanas-palace.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 
 ## Vercel config
 
