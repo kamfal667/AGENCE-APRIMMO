@@ -406,6 +406,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `ayanas-palace` | https://ayanas-palace.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
 | `evo-events` | https://evo-events-two.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder. **`evo-events.vercel.app` (sans suffixe) est pris par un tiers** — utiliser l'URL `-two`. |
 | `sog-location` | https://sog-location.vercel.app | événementiel — nouvelle base `template-evenementiel.html` (fond blanc) — coordonnées placeholder |
+| `le-pavillon-dor` | https://le-pavillon-dor.vercel.app | événementiel (salle de réception supposée) — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 
 ## Vercel config
 
