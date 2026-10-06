@@ -410,6 +410,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `luxury-agency` | https://luxury-agency-psi.vercel.app | événementiel (supposé) — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 | `iris-event` | https://iris-event.vercel.app | événementiel — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 | `galf-aviation` | https://galf-aviation.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder |
+| `sa-agency` | https://sa-agency.vercel.app | événementiel — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 
 ## Vercel config
 
