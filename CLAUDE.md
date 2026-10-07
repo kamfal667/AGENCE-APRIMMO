@@ -414,6 +414,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `afrika-event` | https://afrika-event.vercel.app | événementiel — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 | `ana-wedding` | https://ana-wedding-eight.vercel.app | événementiel (mariages) — nouvelle base `template-evenementiel.html` — nom écrit « Weeding » par le client, corrigé en Wedding — coordonnées placeholder |
 | `mifrah-travels` | https://mifrah-travels.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder |
+| `yedi-event` | https://yedi-event.vercel.app | événementiel — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 
 ## Vercel config
 
