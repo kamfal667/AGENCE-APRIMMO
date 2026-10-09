@@ -423,6 +423,8 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `ib-travel-tours` | https://ib-travel-tours.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 | `salam-travels-ci` | https://salam-travels-ci.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 | `horizon-voyage` | https://horizon-voyage.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
+| `ivory-travel` | https://ivory-travel.vercel.app | voyage — **nouveau** `template-voyage.html` (refonte « carnet blanc ») — coordonnées placeholder, pas encore pushé sur GitHub |
+| `frequence-reelle-production` | https://frequence-reelle-production.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 
 ## Vercel config
 
