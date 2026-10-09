@@ -416,6 +416,9 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `mifrah-travels` | https://mifrah-travels.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder |
 | `yedi-event` | https://yedi-event.vercel.app | événementiel — nouvelle base `template-evenementiel.html` — coordonnées placeholder |
 | `asena-event` | https://asena-event.vercel.app | événementiel — migré sur la nouvelle base `template-evenementiel.html` — coordonnées placeholder |
+| `ib-travel-tours` | https://ib-travel-tours.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
+| `salam-travels-ci` | https://salam-travels-ci.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
+| `horizon-voyage` | https://horizon-voyage.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 
 ## Vercel config
 
