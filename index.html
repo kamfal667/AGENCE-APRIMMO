@@ -1,915 +1,934 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Nom du Cabinet] — Expert-comptable à Abidjan</title>
-<meta name="description" content="Cabinet d'expertise comptable à Abidjan : comptabilité SYSCOHADA, déclarations DGI et CNPS, bilans, conseil fiscal et audit pour PME, TPE et entrepreneurs.">
-<meta property="og:title" content="[Nom du Cabinet] — Expert-comptable à Abidjan">
-<meta property="og:description" content="Comptabilité, fiscalité et conseil pour les entreprises ivoiriennes. Diagnostic gratuit sous 24 h.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabinet BLEOUE AKA | Avocats à Abidjan, Côte d'Ivoire</title>
+<meta name="description" content="Cabinet d'avocats à Abidjan, Côte d'Ivoire. Droit des affaires, immobilier, famille, pénal, travail, contrats, recouvrement. Réponse sous 24 h.">
+<meta property="og:title" content="Cabinet BLEOUE AKA, avocats à Abidjan">
+<meta property="og:description" content="Votre défense commence par l'écoute. Conseil et contentieux pour particuliers et entreprises à Abidjan et partout en Côte d'Ivoire.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=1200&q=75&auto=format&fit=crop">
-<meta name="theme-color" content="#12171C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Cpath d='M16 22h32M16 32h32M16 42h20' stroke='%23fff' stroke-width='5'/%3E%3Crect x='42' y='38' width='8' height='8' fill='%23C73414'/%3E%3C/svg%3E">
+<meta property="og:locale" content="fr_CI">
+<meta name="theme-color" content="#F6F6F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231D2C8E'/%3E%3Cpath d='M32 12v38M16 20h32M16 20l-6 14a6 6 0 0 0 12 0zM48 20l-6 14a6 6 0 0 0 12 0zM22 50h20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<script>
+  /* Masque les titres le temps que GSAP les découpe ; filet de sécurité si le CDN ne répond pas. */
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    var h = document.documentElement;
+    h.classList.add("pre");
+    setTimeout(function () { h.classList.remove("pre"); }, 3500);
+  })();
+</script>
 <style>
-:root{
-  --encre:#12171C; --gris:#4B545C;
-  --papier:#F1F4EC; --papier-2:#E3E9DC; --quadrille:#CDDAC6; --blanc:#FFFFFF;
-  --vermillon:#C73414; --vermillon-2:#A82A0E;
-  --filet:rgba(18,23,28,.18);
-  --font:'Schibsted Grotesk',system-ui,sans-serif;
-  --gut:calc((100vw - min(1240px, 100vw - 48px))/2);
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:80px}
-body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.6 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
-img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
-ul,ol{padding:0;list-style:none}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--vermillon);outline-offset:3px}
-.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.tab-num{font-variant-numeric:tabular-nums lining-nums}
-.skip{position:absolute;left:12px;top:-60px;background:var(--blanc);padding:10px 16px;z-index:200;font-weight:700;border:2px solid var(--encre)}
-.skip:focus{top:12px}
+  /* ============ DA — « L'acte » ============
+     Papier d'acte, encre bleue de tampon, rouge de cachet (réservé aux sceaux).
+     Une seule famille : Newsreader (axe optique : titres serrés, texte aéré). */
+  :root {
+    --papier: #F6F6F2;
+    --papier-2: #E9EBF2;
+    --blanc: #FFFFFF;
+    --encre: #0E1233;
+    --texte-2: #444A6B;
+    --bleu: #1D2C8E;
+    --bleu-pale: #C9D0F7;
+    --rouge: #BF3320;
+    --filet: rgba(14,18,51,.22);
+    --filet-fort: rgba(14,18,51,.55);
+    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --gut: clamp(20px, 4vw, 56px);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--papier); color: var(--encre);
+    font-family: var(--serif); font-size: 18px; line-height: 1.6; font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gut); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 200; background: var(--encre); color: #fff; padding: 12px 18px; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  [id] { scroll-margin-top: 72px; }
+  html.pre [data-split], html.pre .h-in { visibility: hidden; }
 
-.h2{font:800 clamp(2.1rem,4.8vw,3.9rem)/1.02 var(--font);letter-spacing:-.035em;text-wrap:balance}
-.lede{font-size:1.15rem;color:var(--gris);max-width:52ch}
-.section{padding:clamp(64px,9vw,120px) 0}
+  h1, h2 { font-weight: 400; letter-spacing: -.022em; font-variation-settings: "opsz" 72; }
+  h2 { font-size: clamp(2.2rem, 5.2vw, 4.5rem); line-height: 1.02; text-wrap: balance; }
+  h3 { font-weight: 500; letter-spacing: -.01em; }
+  .split-line { display: block; }
 
-/* Boutons : rectangles francs */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:2px solid var(--encre);border-radius:2px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;background:var(--blanc);color:var(--encre);transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s;touch-action:manipulation}
-.btn svg{width:18px;height:18px;flex:none}
-.btn:hover{box-shadow:4px 4px 0 var(--encre);transform:translate(-2px,-2px)}
-.btn:active{transform:none;box-shadow:none}
-.btn-rouge{background:var(--vermillon);border-color:var(--vermillon);color:var(--blanc)}
-.btn-rouge:hover{box-shadow:4px 4px 0 var(--encre)}
-.btn-noir{background:var(--encre);color:var(--blanc)}
-.btn-noir:hover{box-shadow:4px 4px 0 var(--vermillon)}
-.btn-clair{background:transparent;color:var(--blanc);border-color:var(--blanc)}
-.btn-clair:hover{box-shadow:4px 4px 0 var(--blanc)}
+  /* ---------- boutons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 28px; background: var(--bleu); color: #fff; border: 0; border-radius: 2px; font-size: 17px; font-weight: 500; text-decoration: none; transition: background .25s var(--ease), color .25s var(--ease); }
+  .btn:hover { background: var(--encre); }
+  .btn.light { background: #fff; color: var(--bleu); }
+  .btn.light:hover { background: var(--bleu-pale); }
+  .link { display: inline-block; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; padding: 14px 0; min-height: 44px; }
+  .link:hover { text-decoration-thickness: 3px; }
 
-/* Bandeau d'infos + navigation */
-.strip{background:var(--encre);color:rgba(255,255,255,.82);font-size:.9rem}
-.strip .wrap{display:flex;justify-content:space-between;gap:24px;min-height:40px;align-items:center}
-.strip ul{display:flex;gap:28px;align-items:center}
-.strip a{text-decoration:none}
-.strip a:hover{color:var(--blanc);text-decoration:underline}
-.strip .oui{display:inline-flex;align-items:center;gap:8px}
-.strip .oui::before{content:"";width:8px;height:8px;background:#46C37B;border-radius:50%}
-.nav{position:sticky;top:0;z-index:100;background:var(--blanc);border-bottom:2px solid var(--encre)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.mark{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none;line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.menu{display:flex;gap:4px;align-items:center}
-.menu a{padding:10px 14px;text-decoration:none;font-weight:600;font-size:.97rem;border-bottom:3px solid transparent}
-.menu a:hover{border-color:var(--encre)}
-.menu a.on{border-color:var(--vermillon)}
-.nav .btn{min-height:46px;padding:0 20px}
-.burger{display:none;width:46px;height:46px;border:2px solid var(--encre);background:var(--blanc);cursor:pointer;place-items:center;border-radius:2px}
-.burger svg{width:22px;height:22px}
-.drawer{display:none}
+  /* ---------- navigation : la plaque du cabinet ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 60; background: var(--papier); border-bottom: 1px solid var(--filet); }
+  .nav-in { max-width: 1320px; margin: 0 auto; padding: 0 var(--gut); height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: inline-flex; align-items: stretch; text-decoration: none; font-size: 17px; line-height: 1; }
+  .logo b { display: flex; align-items: center; padding: 9px 11px; background: var(--bleu); color: #fff; font-weight: 600; letter-spacing: .04em; }
+  .logo span { display: flex; align-items: center; padding: 9px 13px; border: 1px solid var(--bleu); border-left: 0; font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); font-size: 16px; }
+  .nav-links a { text-decoration: none; padding: 10px 0; background: linear-gradient(var(--bleu), var(--bleu)) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); }
+  .nav-links a:hover, .nav-links a.act { background-size: 100% 2px; }
+  .nav-links .nav-cta { background: var(--bleu); color: #fff; padding: 11px 20px; border-radius: 2px; font-weight: 500; }
+  .nav-links .nav-cta:hover { background: var(--encre); }
+  .burger { display: none; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; position: relative; z-index: 80; }
+  .burger i { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--encre); transition: transform .35s var(--ease), background .2s; }
+  .burger i:nth-child(1) { top: 18px; } .burger i:nth-child(2) { top: 29px; }
+  html.menu-open .nav { background: transparent; border-color: transparent; }
+  html.menu-open .nav .logo b { background: #fff; color: var(--bleu); }
+  html.menu-open .nav .logo span { border-color: #fff; color: #fff; }
+  html.menu-open .burger i { background: #fff; }
+  html.menu-open .burger i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  html.menu-open .burger i:nth-child(2) { transform: translateY(-5.5px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; z-index: 50; background: var(--bleu); color: #fff; padding: 96px var(--gut) 40px; display: flex; flex-direction: column; justify-content: space-between; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .6s var(--ease), visibility 0s .6s; }
+  html.menu-open { overflow: hidden; }
+  html.menu-open .menu { clip-path: inset(0); visibility: visible; transition: clip-path .6s var(--ease), visibility 0s; }
+  .menu nav { display: flex; flex-direction: column; }
+  .menu nav a { text-decoration: none; font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -.02em; line-height: 1.1; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.28); }
+  .menu p { color: var(--bleu-pale); font-size: 15px; }
 
-/* Hero : cahier quadrillé, marge rouge, bilan posé sur la photo */
-.hero{position:relative;background:var(--papier);overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--quadrille) 1px,transparent 1px),linear-gradient(90deg,var(--quadrille) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);opacity:.75}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
-.hero .wrap::before{content:"";position:absolute;left:-18px;top:-80px;bottom:-96px;width:2px;background:var(--vermillon);opacity:.55}
-.hero h1{font:800 clamp(2.9rem,6.6vw,6.1rem)/.96 var(--font);letter-spacing:-.045em;text-wrap:balance}
-.hero .lede{margin-top:28px;color:#2E373E}
-.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.garants{margin-top:44px;display:grid;gap:0;border-top:2px solid var(--encre);max-width:520px}
-.garants li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--filet);font-size:.97rem}
-.garants b{font-weight:700}
-.hero-stage{position:relative;min-height:680px}
-.hero-photo{position:absolute;top:0;bottom:0;left:26%;right:calc(var(--gut) * -1)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.sheet{position:absolute;left:0;top:50%;width:min(480px,100%);transform:translateY(-50%) rotate(-1.6deg);background:var(--blanc);border:2px solid var(--encre);box-shadow:10px 12px 0 rgba(18,23,28,.9)}
-.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px;background:var(--encre);color:var(--blanc)}
-.sheet header b{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
-.sheet header span{font-size:.82rem;color:rgba(255,255,255,.7)}
-.sheet .cols{display:grid;grid-template-columns:1fr 1fr}
-.sheet .col{padding:14px 18px 0;display:flex;flex-direction:column}
-.sheet .col + .col{border-left:2px solid var(--encre)}
-.sheet h3{font-weight:800;font-size:.95rem;padding-bottom:8px;border-bottom:2px solid var(--encre);margin-bottom:2px}
-.sheet li{display:flex;flex-direction:column;gap:0;padding:9px 0;border-bottom:1px solid var(--quadrille);font-size:.84rem;line-height:1.25}
-.sheet li span{color:var(--gris)}
-.sheet li b{font-weight:700;font-size:.98rem}
-.sheet .tot{margin-top:auto;padding:12px 0 14px;display:flex;flex-direction:column;border-top:2px solid var(--encre);font-size:.84rem;font-weight:700}
-.sheet .tot b{font-size:1.2rem;font-weight:800}
-.sheet footer{padding:10px 18px 36px;background:var(--papier);font-size:.82rem;color:var(--gris);border-top:2px solid var(--encre)}
-.stamp{position:absolute;right:-34px;bottom:-30px;transform:rotate(-10deg);border:4px solid var(--vermillon);color:var(--vermillon);padding:8px 16px 7px;font-weight:900;font-size:1.35rem;line-height:1;letter-spacing:.04em;text-transform:uppercase;text-align:center;mix-blend-mode:multiply;opacity:0;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 2px var(--blanc),inset 0 0 0 4px var(--vermillon)}
-.stamp small{display:block;font-weight:700;font-size:.62rem;letter-spacing:.18em;margin-top:5px}
-.sheet.ok .stamp{animation:thump .4s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes thump{0%{opacity:0;transform:rotate(-4deg) scale(2.4)}60%{opacity:1}100%{opacity:.92;transform:rotate(-10deg) scale(1)}}
-.in{opacity:0;transform:translateY(20px);animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--d,0)*1s)}
-@keyframes rise{to{opacity:1;transform:none}}
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(112px, 15vh, 150px) 0 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .hero h1 { font-size: clamp(2.6rem, 7.4vw, 6.9rem); line-height: .98; letter-spacing: -.03em; text-wrap: balance; }
+  .hero-sub { max-width: 31em; margin-top: clamp(24px, 3.4vw, 40px); font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: var(--texte-2); }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
 
-/* Chiffres */
-.chiffres{border-top:2px solid var(--encre);border-bottom:2px solid var(--encre)}
-.chiffres ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.chiffres li{padding:34px 24px 30px;border-left:2px solid var(--encre)}
-.chiffres li:first-child{border-left:0;padding-left:0}
-.chiffres strong{display:block;font:900 clamp(2.8rem,5.6vw,5rem)/.9 var(--font);letter-spacing:-.05em}
-.chiffres span{display:block;margin-top:12px;color:var(--gris);font-size:.98rem;max-width:20ch}
+  /* la feuille : demande d'assistance, tamponnée par le cabinet */
+  .acte-wrap { position: relative; padding: 8px 18px 40px 6px; }
+  .acte { position: relative; background: var(--blanc); border: 1px solid var(--filet); padding: clamp(22px, 2.6vw, 34px); font-size: 16px; line-height: 1.55; transform: rotate(1.4deg); transform-origin: 50% 100%; box-shadow: 0 1px 0 var(--filet); }
+  .acte::before, .acte::after { content: ""; position: absolute; inset: 0; background: var(--blanc); border: 1px solid var(--filet); z-index: -1; }
+  .acte::before { transform: rotate(-2.6deg) translate(-6px, 6px); }
+  .acte::after { transform: rotate(3.6deg) translate(8px, 4px); }
+  .acte-head { font-size: 13px !important; display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--filet-fort); font-size: 14px; color: var(--texte-2); }
+  .acte h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; letter-spacing: -.015em; margin: 18px 0 14px; font-weight: 500; }
+  .clause { margin-bottom: 9px; }
+  .clause em { color: var(--bleu); }
+  .clause.par { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--filet); font-weight: 500; }
+  .acte-sign { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 26px; min-height: 64px; font-size: 15px; color: var(--texte-2); }
+  .acte-sign b { display: block; color: var(--encre); font-weight: 500; font-size: 17px; }
+  .sceau { position: absolute; right: -8px; bottom: -34px; width: clamp(104px, 11vw, 140px); aspect-ratio: 1; color: var(--rouge); mix-blend-mode: multiply; transform: rotate(-11deg); pointer-events: none; }
+  .sceau svg { width: 100%; height: 100%; }
 
-/* Services : intercalaires de classeur */
-.sv-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-top:4px}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;scroll-snap-align:start;min-height:52px;padding:0 22px;background:var(--papier-2);border:2px solid var(--encre);border-bottom:0;border-radius:2px 2px 0 0;font-weight:700;font-size:1rem;cursor:pointer;position:relative;top:0;transition:background .2s;touch-action:manipulation}
-.tab:hover{background:var(--papier)}
-.tab[aria-selected="true"]{background:var(--blanc);box-shadow:inset 0 5px 0 var(--vermillon);padding-top:4px;z-index:2;margin-bottom:-2px;min-height:56px}
-.pn{display:grid;grid-template-columns:5fr 6fr;border:2px solid var(--encre);background:var(--blanc);position:relative;z-index:1;animation:fadein .45s var(--ease)}
-@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pn-img{position:relative;min-height:420px;background:var(--papier-2);border-right:2px solid var(--encre)}
-.pn-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pn-img figcaption{position:absolute;left:0;bottom:0;right:0;background:var(--encre);color:var(--blanc);padding:14px 20px;font-size:.92rem}
-.pn-img figcaption b{display:block;font-weight:700;margin-bottom:2px}
-.pn-body{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;gap:18px}
-.pn-body h3{font:800 clamp(1.8rem,3.2vw,2.7rem)/1.04 var(--font);letter-spacing:-.03em}
-.pn-body p{color:var(--gris);max-width:54ch}
-.incl{border-top:2px solid var(--encre);margin-top:4px}
-.incl li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--filet);font-weight:500}
-.incl svg{width:20px;height:20px;color:var(--vermillon);margin-top:3px}
-.pn-body .btn{align-self:flex-start;margin-top:auto}
+  /* chiffres */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--filet-fort); }
+  .fact { padding: 22px 20px 28px 0; }
+  .fact + .fact { padding-left: 20px; border-left: 1px solid var(--filet); }
+  .fact b { display: block; font-weight: 300; font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 72; }
+  .fact span { display: block; margin-top: 8px; font-size: 16px; color: var(--texte-2); }
 
-/* Secteurs : table */
-.secteurs{background:var(--encre);color:var(--blanc)}
-.sec-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
-.sec-grid .lede{color:rgba(255,255,255,.72);margin-top:22px}
-.sec-grid .btn{margin-top:32px}
-.sec-list{border-top:2px solid var(--blanc)}
-.sec-list li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22);align-items:baseline}
-.sec-list h3{font-weight:800;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15}
-.sec-list p{color:rgba(255,255,255,.72);font-size:1rem}
+  /* ---------- le cabinet ---------- */
+  .cabinet { margin-top: clamp(56px, 8vw, 110px); background: var(--bleu); color: #fff; padding: clamp(80px, 12vw, 168px) 0 clamp(72px, 10vw, 140px); }
+  .cabinet h2 { max-width: 14.5em; }
+  .cab-lead { margin-top: clamp(40px, 6vw, 84px); max-width: 30em; font-size: clamp(1.45rem, 2.7vw, 2.3rem); line-height: 1.28; letter-spacing: -.012em; font-weight: 400; }
+  .cab-more { margin-top: 28px; max-width: 34em; color: var(--bleu-pale); font-size: 19px; }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid rgba(255,255,255,.5); }
+  .value { padding: 22px 28px 0 0; }
+  .value + .value { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.28); }
+  .value h3 { font-size: 1.6rem; }
+  .value p { margin-top: 8px; color: var(--bleu-pale); font-size: 17px; }
 
-/* Formules : tableau comparatif */
-.fm-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:36px}
-.profil{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.profil .lab{font-weight:700;margin-right:6px}
-.chip{min-height:46px;padding:0 20px;border:2px solid var(--encre);border-radius:2px;background:var(--blanc);font-weight:600;cursor:pointer;transition:background .2s,color .2s;touch-action:manipulation}
-.chip:hover{background:var(--papier)}
-.chip[aria-pressed="true"]{background:var(--encre);color:var(--blanc)}
-.reco{min-height:3.2em;margin:18px 0 26px;font-weight:500;max-width:72ch}
-.fm-table{width:100%;border-collapse:collapse;border:2px solid var(--encre);table-layout:fixed}
-.fm-table th,.fm-table td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--filet);vertical-align:middle}
-.fm-table thead th{border-bottom:2px solid var(--encre);vertical-align:top;padding-top:26px;padding-bottom:20px}
-.fm-table thead th:first-child{width:30%}
-.fm-table th[scope="row"]{font-weight:600}
-.fm-table td{font-weight:500}
-.fm-table .nom{display:block;font-weight:800;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
-.fm-table .px{display:block;margin-top:12px;line-height:1.35;font-weight:600;font-size:.92rem;color:var(--gris)}
-.fm-table .px b{font-size:1.45rem;color:var(--encre);font-weight:800;letter-spacing:-.02em}
-.fm-table .no{color:#9AA3A9}
-.fm-table td svg{width:20px;height:20px;color:var(--vermillon);vertical-align:middle}
-.fm-table tfoot td{border-bottom:0;padding:20px 18px}
-.fm-table [data-c]{transition:background .3s}
-.fm-table.sel-0 [data-c="0"],.fm-table.sel-1 [data-c="1"],.fm-table.sel-2 [data-c="2"]{background:var(--papier);box-shadow:inset 3px 0 0 var(--vermillon)}
-.fm-table.sel-0 thead [data-c="0"]::after,.fm-table.sel-1 thead [data-c="1"]::after,.fm-table.sel-2 thead [data-c="2"]::after{content:"Recommandée pour vous";display:inline-block;margin-top:12px;background:var(--vermillon);color:var(--blanc);font-weight:700;font-size:.78rem;padding:3px 10px}
-.fm-cards{display:none}
-.note{margin-top:22px;font-size:.92rem;color:var(--gris)}
+  /* ---------- domaines ---------- */
+  .domaines { padding: clamp(80px, 11vw, 150px) 0; }
+  .dom-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .dom-side { position: sticky; top: 88px; }
+  .dom-side h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+  .dom-side p { margin-top: 22px; max-width: 22em; color: var(--texte-2); }
+  .dlist { border-bottom: 1px solid var(--filet-fort); }
+  .dom { position: relative; --l: 1; }
+  .dom::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--filet-fort); transform: scaleX(var(--l)); transform-origin: left; }
+  .dom-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 4px 16px; align-items: center; text-align: left; background: none; border: 0; padding: 26px 0; }
+  .dom-t { font-size: clamp(1.45rem, 2.6vw, 2.3rem); line-height: 1.12; letter-spacing: -.015em; font-weight: 450; transition: color .25s; }
+  .dom-s { grid-column: 1; color: var(--texte-2); font-size: 16px; }
+  .dom-i { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 28px; height: 28px; }
+  .dom-i::before, .dom-i::after { content: ""; position: absolute; left: 3px; right: 3px; top: 13px; height: 2px; background: var(--bleu); transition: transform .45s var(--ease); }
+  .dom-i::after { transform: rotate(90deg); }
+  .dom-btn:hover .dom-t { color: var(--bleu); }
+  .dom.open .dom-i::after { transform: rotate(0); }
+  .dom.open .dom-t { color: var(--bleu); }
+  .dom-p { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .dom.open .dom-p { grid-template-rows: 1fr; }
+  .dom-in { min-height: 0; overflow: hidden; }
+  .dom-in ul { padding: 0 0 6px; max-width: 34em; }
+  .dom-in li { position: relative; padding: 9px 0 9px 22px; }
+  .dom-in li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 10px; height: 2px; background: var(--bleu); }
+  .dom-in .link { margin-bottom: 20px; }
 
-/* Méthode */
-.methode{background:var(--papier);border-top:2px solid var(--encre)}
-.mt-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
-.mt-grid .sticky{position:sticky;top:110px}
-.mt-grid .lede{margin-top:20px}
-.etapes{border-top:2px solid var(--encre)}
-.etapes li{display:grid;grid-template-columns:96px 1fr auto;gap:10px 24px;padding:26px 0;border-bottom:1px solid var(--filet);align-items:start}
-.etapes .n{font:900 4.2rem/.8 var(--font);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--encre)}
-.etapes h3{font-weight:800;font-size:1.45rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
-.etapes p{color:var(--gris);max-width:46ch}
-.etapes em{font-style:normal;font-weight:700;font-size:.9rem;background:var(--encre);color:var(--blanc);padding:4px 12px;white-space:nowrap;align-self:start}
+  /* ---------- procédure ---------- */
+  .proc-sec { background: var(--papier-2); padding: clamp(80px, 11vw, 150px) 0; }
+  .proc { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: clamp(48px, 7vw, 88px); padding-top: 52px; }
+  .proc-line { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--filet); }
+  .proc-line i { position: absolute; inset: 0; background: var(--bleu); transform-origin: 0 0; }
+  .step { position: relative; }
+  .step::before { content: ""; position: absolute; left: 0; top: -52px; width: 24px; height: 24px; background: var(--papier-2); border: 2px solid var(--bleu); transition: background .4s var(--ease); }
+  html:not(.gsap) .step::before, .step.on::before { background: var(--bleu); }
+  .step-n { display: block; font-size: clamp(3rem, 5.2vw, 4.8rem); line-height: 1; font-weight: 300; color: var(--bleu); letter-spacing: -.03em; font-variation-settings: "opsz" 72; }
+  .step h3 { margin-top: 18px; font-size: 1.5rem; line-height: 1.15; }
+  .step p { margin-top: 8px; color: var(--texte-2); font-size: 17px; max-width: 18em; }
 
-/* Un mois type */
-.mois{border-top:2px solid var(--encre)}
-.mois-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
-.regle{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.regle::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--encre) 0 2px,transparent 2px calc(100%/30))}
-.regle::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--encre)}
-.jour{padding:34px 22px 0 0;position:relative}
-.jour::before{content:"";position:absolute;left:0;top:0;width:3px;height:30px;background:var(--encre)}
-.jour .j{font:900 3.4rem/.9 var(--font);letter-spacing:-.05em}
-.jour .j small{font-size:1rem;font-weight:700;letter-spacing:0;margin-right:6px}
-.jour h3{font-weight:800;font-size:1.2rem;letter-spacing:-.015em;line-height:1.2;margin:14px 0 8px}
-.jour p{color:var(--gris);font-size:.98rem}
-.jour.legal::before{background:var(--vermillon);width:5px}
-.jour.legal .j{color:var(--vermillon)}
-.jour.legal h3::after{content:"Échéance légale";display:block;margin-top:8px;font-weight:700;font-size:.78rem;color:var(--blanc);background:var(--vermillon);width:max-content;padding:2px 9px}
-.annuel{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--encre)}
-.annuel div{padding:22px 24px;border-left:2px solid var(--encre)}
-.annuel div:first-child{border-left:0}
-.annuel b{display:block;font-weight:800;font-size:1.1rem;letter-spacing:-.01em;margin-bottom:4px}
-.annuel span{color:var(--gris);font-size:.98rem}
+  /* ---------- engagements : la charte ---------- */
+  .engage { padding: clamp(80px, 11vw, 150px) 0; }
+  .charte { position: relative; margin-top: clamp(40px, 6vw, 72px); background: var(--blanc); border: 1px solid var(--encre); outline: 1px solid var(--encre); outline-offset: 6px; }
+  .articles { display: grid; grid-template-columns: 1fr 1fr; }
+  .article { padding: clamp(24px, 3.4vw, 44px); }
+  .article:nth-child(even) { border-left: 1px solid var(--filet); }
+  .article:nth-child(n+3) { border-top: 1px solid var(--filet); }
+  .article small { display: block; font-size: 15px; color: var(--bleu); font-weight: 500; }
+  .article h3 { margin-top: 6px; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.12; }
+  .article p { margin-top: 10px; color: var(--texte-2); max-width: 24em; }
+  .charte-foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 22px clamp(24px, 3.4vw, 44px) 26px; border-top: 1px solid var(--filet-fort); font-size: 16px; color: var(--texte-2); min-height: 96px; }
+  .charte-foot b { color: var(--encre); font-weight: 500; display: block; font-size: 18px; }
+  .charte .sceau { right: clamp(16px, 5vw, 64px); bottom: 10px; width: 112px; }
 
-/* Cabinet */
-.bande{position:relative;height:clamp(360px,46vw,600px);background:var(--encre);overflow:hidden}
-.bande img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:.85}
-.bande::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,23,28,.92) 5%,rgba(18,23,28,.1) 70%)}
-.bande .wrap{position:absolute;left:50%;bottom:clamp(28px,5vw,64px);transform:translateX(-50%);z-index:2;color:var(--blanc)}
-.bande h2{font:800 clamp(2.2rem,5.6vw,4.8rem)/1 var(--font);letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
-.cab-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start;padding:clamp(48px,7vw,96px) 0}
-.cab-grid .gros{font:900 clamp(5rem,12vw,10rem)/.8 var(--font);letter-spacing:-.07em}
-.cab-grid .gros-l{margin-top:14px;font-weight:600;max-width:20ch;color:var(--gris)}
-.cab-grid p{font-size:1.15rem;max-width:56ch}
-.vals{margin-top:28px;border-top:2px solid var(--encre)}
-.vals li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--filet)}
-.vals b{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.vals span{color:var(--gris)}
+  /* ---------- attestations ---------- */
+  .attest { padding: 0 0 clamp(80px, 11vw, 150px); }
+  .att-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
+  .att-lead { border-left: 3px solid var(--bleu); padding-left: clamp(20px, 3vw, 40px); }
+  .att-lead blockquote p { font-size: clamp(1.6rem, 3.3vw, 2.9rem); line-height: 1.16; letter-spacing: -.018em; font-variation-settings: "opsz" 72; }
+  .att-side { border-top: 1px solid var(--filet-fort); }
+  .att-side figure { padding: 26px 0; border-bottom: 1px solid var(--filet); }
+  .att-side blockquote p { font-size: 1.25rem; line-height: 1.4; }
+  figcaption { margin-top: 14px; font-size: 16px; color: var(--texte-2); }
+  figcaption b { color: var(--encre); font-weight: 600; }
 
-/* Avis */
-.avis{background:var(--papier);border-top:2px solid var(--encre)}
-.avis h2{margin-bottom:48px;max-width:18ch}
-.av-list{border-top:2px solid var(--encre)}
-.av{display:grid;grid-template-columns:200px 1fr;gap:12px 40px;padding:34px 0;border-bottom:1px solid var(--filet)}
-.av figcaption{font-weight:700;font-size:.98rem}
-.av figcaption span{display:block;font-weight:500;color:var(--gris)}
-.av blockquote{font-weight:600;font-size:clamp(1.3rem,2.4vw,1.95rem);line-height:1.25;letter-spacing:-.02em;max-width:42ch;text-wrap:pretty}
+  /* ---------- contact ---------- */
+  .contact { background: var(--papier-2); padding: clamp(64px, 9vw, 120px) 0; }
+  .c-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--bleu); color: #fff; }
+  .c-info { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .c-info h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+  .c-list { display: grid; gap: 18px; }
+  .c-list dt { font-size: 15px; color: var(--bleu-pale); }
+  .c-list dd { font-size: 19px; }
+  .c-list a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .c-form { background: var(--blanc); color: var(--encre); padding: clamp(24px, 4vw, 52px); margin: 10px; position: relative; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fld { display: block; }
+  .fld.full { grid-column: 1 / -1; }
+  .fld label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 500; }
+  .fld input, .fld select, .fld textarea { width: 100%; min-height: 50px; padding: 12px 14px; background: var(--papier); border: 1px solid var(--filet-fort); border-radius: 2px; font-size: 17px; transition: border-color .2s, background .2s; }
+  .fld textarea { min-height: 132px; resize: vertical; }
+  .fld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--encre) 50%), linear-gradient(135deg, var(--encre) 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { background: #fff; border-color: var(--bleu); outline: 2px solid var(--bleu); outline-offset: 0; }
+  .fld [aria-invalid="true"] { border-color: var(--rouge); background: #FFF6F4; }
+  .msg { display: block; margin-top: 6px; font-size: 15px; color: var(--rouge); font-weight: 500; }
+  .msg[hidden] { display: none; }
+  .form .btn { grid-column: 1 / -1; width: 100%; }
+  .form-note { grid-column: 1 / -1; font-size: 15px; color: var(--texte-2); }
+  .merci { display: none; text-align: left; }
+  .c-form.sent .form { display: none; }
+  .c-form.sent .merci { display: block; }
+  .merci h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 450; max-width: 12em; }
+  .merci p { margin: 14px 0 24px; color: var(--texte-2); max-width: 28em; }
+  .merci .sceau { position: relative; right: auto; bottom: auto; margin-bottom: 18px; width: 108px; }
 
-/* FAQ */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
-.faq-grid .sticky{position:sticky;top:110px}
-.faq-grid .lede{margin-top:20px}
-.faq-grid .btn{margin-top:28px}
-.faq details{border-top:1px solid var(--filet)}
-.faq details:first-child{border-top:2px solid var(--encre)}
-.faq details:last-child{border-bottom:2px solid var(--encre)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:1.22rem;line-height:1.25;letter-spacing:-.015em;min-height:52px}
-.faq summary::-webkit-details-marker{display:none}
-.faq .pm{flex:none;width:36px;height:36px;border:2px solid var(--encre);display:grid;place-items:center;transition:background .25s,color .25s}
-.faq .pm svg{width:16px;height:16px;transition:transform .3s var(--ease)}
-.faq details[open] .pm{background:var(--encre);color:var(--blanc)}
-.faq details[open] .pm svg{transform:rotate(45deg)}
-.faq .rep{padding:0 56px 26px 0;color:var(--gris);max-width:62ch}
+  /* ---------- pied de page ---------- */
+  .footer { background: var(--encre); color: #fff; padding: clamp(56px, 8vw, 96px) 0 28px; }
+  .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; align-items: flex-start; }
+  .footer .logo b { background: #fff; color: var(--encre); }
+  .footer .logo span { border-color: #fff; }
+  .foot-bar { margin-top: 16px; color: var(--bleu-pale); font-size: 16px; max-width: 22em; }
+  .foot-links { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 48px; font-size: 17px; }
+  .foot-links a { text-decoration: none; padding: 8px 0; }
+  .foot-links a:hover { text-decoration: underline; }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(40px, 6vw, 72px); padding-top: 22px; border-top: 1px solid rgba(255,255,255,.25); font-size: 15px; color: var(--bleu-pale); }
+  .socials { display: flex; gap: 6px; }
+  .socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); color: #fff; transition: background .2s, color .2s; }
+  .socials a:hover { background: #fff; color: var(--encre); }
 
-/* Contact : fiche de demande */
-.contact{position:relative;background:var(--papier);border-top:2px solid var(--encre);overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--quadrille) 1px,transparent 1px),linear-gradient(90deg,var(--quadrille) 1px,transparent 1px);background-size:36px 36px;opacity:.6;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%);mask-image:linear-gradient(to bottom,transparent,#000 40%)}
-.ct-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.ct-grid h2{font-size:clamp(2.4rem,6vw,5rem)}
-.ct-grid .lede{margin-top:22px}
-.gros-liens{margin-top:38px;border-top:2px solid var(--encre)}
-.gros-liens a,.gros-liens div{display:block;padding:16px 0;border-bottom:1px solid var(--filet);text-decoration:none}
-.gros-liens small{display:block;font-size:.85rem;color:var(--gris);font-weight:600}
-.gros-liens b{font-weight:800;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:-.025em;overflow-wrap:anywhere}
-.gros-liens a:hover b{color:var(--vermillon)}
-.form{background:var(--blanc);border:2px solid var(--encre);box-shadow:10px 12px 0 var(--encre)}
-.form-h{background:var(--encre);color:var(--blanc);padding:18px clamp(20px,3vw,34px);display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
-.form-h h3{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
-.form-h span{font-size:.88rem;color:rgba(255,255,255,.72)}
-.form-b{padding:clamp(22px,3.4vw,38px) clamp(20px,3vw,34px) clamp(24px,3.4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
-.fld{display:grid;gap:4px;min-width:0}
-.fld.full{grid-column:1/-1}
-.fld label{font-weight:700;font-size:.9rem}
-.fld input,.fld select,.fld textarea{width:100%;min-height:50px;padding:10px 2px;border:0;border-bottom:2px solid var(--encre);border-radius:0;background:transparent;transition:background .2s,border-color .2s}
-.fld select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312171C' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/18px no-repeat;padding-right:26px}
-.fld textarea{min-height:96px;resize:vertical;border:2px solid var(--encre);padding:10px 12px}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;background:var(--papier);border-color:var(--vermillon)}
-.fld .err{display:none;color:var(--vermillon-2);font-size:.88rem;font-weight:600}
-.fld.bad input{border-color:var(--vermillon)}
-.fld.bad .err{display:block}
-.form-b .btn{grid-column:1/-1}
-.form-b .fine{grid-column:1/-1;font-size:.86rem;color:var(--gris)}
-.merci{display:none;padding:clamp(26px,4vw,44px);gap:16px}
-.merci h3{font-weight:800;font-size:1.8rem;letter-spacing:-.03em;line-height:1.1}
-.merci p{color:var(--gris)}
-.merci .btn{justify-self:start}
-.form.sent .form-b{display:none}
-.form.sent .merci{display:grid}
+  /* ---------- contacts rapides ---------- */
+  .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 55; width: 56px; height: 56px; display: grid; place-items: center; background: var(--bleu); color: #fff; border-radius: 2px; box-shadow: 0 6px 22px rgba(14,18,51,.3); transition: background .25s; }
+  .wa-float:hover { background: var(--encre); }
+  .mbar { display: none; }
+  html.menu-open .mbar { display: none !important; }
 
-/* Pied de page */
-.foot{background:var(--encre);color:rgba(255,255,255,.76);padding:72px 0 28px;font-size:.98rem}
-.foot-grid{display:grid;grid-template-columns:1.3fr .7fr .9fr 1.2fr;gap:40px}
-.foot h4{font-weight:800;font-size:1.05rem;color:var(--blanc);margin-bottom:16px}
-.foot li{margin-bottom:10px}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--blanc);text-decoration:underline}
-.foot .mark{display:block;color:var(--blanc);font-size:1.6rem;margin-bottom:14px;white-space:normal}
-.map{border:2px solid rgba(255,255,255,.4);aspect-ratio:16/10;overflow:hidden}
-.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.1)}
-.foot-bot{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;color:rgba(255,255,255,.55)}
 
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;background:#1FA463;color:#fff;display:grid;place-items:center;border:2px solid var(--encre);border-radius:2px;box-shadow:4px 4px 0 var(--encre);transition:transform .2s var(--ease),box-shadow .2s}
-.wa-float:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--encre)}
-.wa-float svg{width:28px;height:28px}
-.mobile-bar{display:none}
+  /* ---------- photos : duo-ton bleu d'encre, même traitement partout ---------- */
+  .ph { position: relative; overflow: hidden; margin: 0; background: var(--bleu); }
+  .ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); mix-blend-mode: screen; }
+  [data-par] img { height: 118%; top: -9%; }
+  .hero-visual { position: relative; padding-bottom: clamp(90px, 10vw, 150px); }
+  .hero-photo { aspect-ratio: 4 / 5; }
+  .hero-visual .acte-wrap { position: absolute; left: -14%; bottom: 0; width: 86%; padding: 0 8px 36px 0; }
+  .cab-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 6vw, 84px); }
+  .cab-grid .cab-lead { margin-top: 0; }
+  .cab-photo { aspect-ratio: 4 / 5; background: var(--encre); }
+  .dom-stack { aspect-ratio: 16 / 11; margin-top: 28px; }
+  .dom-stack img { clip-path: inset(0 0 0 100%); transition: clip-path .9s var(--ease); }
+  .dom-stack img.on { clip-path: inset(0); }
+  .dom-img { display: none; aspect-ratio: 16 / 9; margin: 4px 0 18px; }
+  .band { position: relative; min-height: min(78vh, 720px); display: flex; align-items: flex-end; padding: clamp(48px, 7vw, 96px) 0; color: #fff; overflow: hidden; }
+  .band-img { position: absolute; inset: 0; background: var(--encre); }
+  .band-img img { height: 134%; top: -17%; }
+  .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,18,51,.82), rgba(14,18,51,0) 62%); pointer-events: none; }
+  .band-in { position: relative; z-index: 1; width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
+  .band-t { font-size: clamp(2.2rem, 6.4vw, 5.8rem); line-height: 1; letter-spacing: -.028em; max-width: 12em; text-wrap: balance; font-variation-settings: "opsz" 72; }
+  .who { display: flex; align-items: center; gap: 14px; }
+  .who .av { flex: none; width: 56px; height: 56px; }
+  .who .av.lg { width: 76px; height: 76px; }
+  .faq { padding: 0 0 clamp(80px, 11vw, 150px); }
+  .faq .dom-t { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+  .dom-in p { max-width: 36em; padding: 0 0 24px; color: var(--texte-2); }
+  .c-info { background: linear-gradient(rgba(29,44,142,.9), rgba(29,44,142,.96)), url("https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=900&q=70&auto=format&fit=crop") center / cover; }
 
-@media (max-width:1100px){
-  .menu,.nav .btn,.strip ul.droite{display:none}
-  .burger{display:grid}
-  .drawer{position:fixed;inset:calc(var(--navtop,72px)) 0 auto 0;background:var(--blanc);border-bottom:2px solid var(--encre);padding:8px 24px 26px;z-index:99;display:grid;transform:translateY(-130%);transition:transform .35s var(--ease);visibility:hidden}
-  .drawer.open{transform:none;visibility:visible}
-  .drawer a{text-decoration:none;padding:16px 0;border-bottom:1px solid var(--filet);font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
-  .drawer a.btn{margin-top:18px;border:2px solid var(--vermillon);font-size:1rem;letter-spacing:0;justify-content:center}
-  .hero .wrap,.sec-grid,.mt-grid,.cab-grid,.faq-grid,.ct-grid{grid-template-columns:1fr}
-  .hero .wrap::before{display:none}
-  .hero-stage{min-height:0;display:block}
-  .hero-photo{position:relative;inset:auto;aspect-ratio:16/10;margin-inline:calc(var(--gut) * -1)}
-  .sheet{position:relative;top:auto;left:auto;width:auto;max-width:520px;transform:rotate(-1deg);margin:-90px 12px 0 0}
-  .sec-grid .btn{margin-top:24px}
-  .sticky{position:static!important}
-  .pn{grid-template-columns:1fr}
-  .pn-img{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:2px solid var(--encre)}
-  .fm-table{display:none}
-  .fm-cards{display:grid;gap:20px;max-width:560px}
-  .regle{grid-template-columns:1fr 1fr;row-gap:44px}
-  .regle::before{display:none}
-  .annuel{grid-template-columns:1fr}
-  .annuel div{border-left:0;border-top:2px solid var(--encre)}
-  .annuel div:first-child{border-top:0}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .etapes li{grid-template-columns:72px 1fr}
-  .etapes em{grid-column:2;justify-self:start}
-  .etapes .n{font-size:3.4rem}
-}
-.plan{border:2px solid var(--encre);background:var(--blanc);padding:26px 24px;display:flex;flex-direction:column;gap:16px;position:relative}
-.plan.reco-on{background:var(--papier);box-shadow:8px 8px 0 var(--vermillon)}
-.plan .badge{display:none;position:absolute;top:-14px;left:20px;background:var(--vermillon);color:#fff;font-weight:700;font-size:.8rem;padding:3px 12px}
-.plan.reco-on .badge{display:block}
-.plan h3{font-weight:800;font-size:1.7rem;letter-spacing:-.03em;line-height:1}
-.plan .pour{color:var(--gris)}
-.plan .prix{padding:14px 0;border-block:2px solid var(--encre);font-weight:600;color:var(--gris)}
-.plan .prix b{font-size:1.9rem;font-weight:800;color:var(--encre);letter-spacing:-.03em}
-.plan ul{display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:24px 1fr;gap:8px}
-.plan li svg{width:20px;height:20px;color:var(--vermillon);margin-top:3px}
-@media (max-width:760px){
-  body{padding-bottom:76px}
-  .wrap{width:min(1240px,100% - 36px)}
-  :root{--gut:18px}
-  .strip{display:none}
-  .wa-float{display:none}
-  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--blanc);border-top:2px solid var(--encre)}
-  .mobile-bar .btn{min-height:50px;padding:0 10px}
-  .sheet .cols{grid-template-columns:1fr}
-  .sheet .col + .col{border-left:0;border-top:2px solid var(--encre)}
-  .sheet{margin:-60px 6px 0 0}
-  .stamp{right:-6px;bottom:30px;font-size:1.1rem}
-  .chiffres ul{grid-template-columns:1fr 1fr}
-  .chiffres li{padding:24px 14px 22px;border-left:0;border-top:2px solid var(--encre)}
-  .chiffres li:nth-child(-n+2){border-top:0}
-  .chiffres li:nth-child(odd){padding-left:0}
-  .chiffres li:nth-child(even){border-left:2px solid var(--encre)}
-  .sec-list li{grid-template-columns:1fr}
-  .regle{grid-template-columns:1fr;row-gap:36px}
-  .jour{padding-right:0}
-  .vals li{grid-template-columns:1fr}
-  .av{grid-template-columns:1fr;gap:14px}
-  .form-b{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .faq summary{font-size:1.1rem}
-  .faq .rep{padding-right:0}
-  .pn-body{padding:22px 18px 26px}
-  .pn-body .btn{align-self:stretch}
-}
-@media (max-width:360px){
-  .hero h1{font-size:2.6rem}
-  .btn{padding:0 16px}
-  .mark{font-size:1.15rem}
-  .etapes li{grid-template-columns:1fr}
-  .etapes em{grid-column:1}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .in{opacity:1;transform:none}
-  .sheet.ok .stamp{opacity:.92}
-}
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { padding-bottom: 0; }
+    .hero-photo { aspect-ratio: 16 / 10; }
+    .hero-visual .acte-wrap { position: relative; left: auto; bottom: auto; width: min(520px, 94%); margin: -64px 0 0 0; padding: 0 22px 36px 0; }
+    .cab-grid { grid-template-columns: 1fr; }
+    .cab-photo { aspect-ratio: 16 / 10; }
+    .dom-stack { display: none; }
+    .dom-img { display: block; }
+    .dom-grid { grid-template-columns: 1fr; }
+    .dom-side { position: static; }
+    .proc { grid-template-columns: 1fr; padding: 0 0 0 52px; row-gap: 40px; }
+    .proc-line { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+    .proc-line i { transform-origin: 0 0; }
+    .step::before { left: -52px; top: 6px; }
+    .att-grid { grid-template-columns: 1fr; }
+    .c-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .burger { display: block; }
+  }
+  @media (max-width: 760px) {
+    body { padding-bottom: 64px; }
+    .band { min-height: 62vh; }
+    .who .av.lg { width: 64px; height: 64px; }
+    .wa-float { display: none; }
+    .mbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0 0; z-index: 55; background: var(--papier); border-top: 1px solid var(--filet-fort); }
+    .mbar a { display: flex; align-items: center; justify-content: center; min-height: 64px; text-decoration: none; font-weight: 500; }
+    .mbar a + a { background: var(--bleu); color: #fff; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--filet); }
+    .values { grid-template-columns: 1fr; }
+    .value, .value + .value { padding: 20px 0; border-left: 0; }
+    .value + .value { border-top: 1px solid rgba(255,255,255,.28); }
+    .articles { grid-template-columns: 1fr; }
+    .article:nth-child(even) { border-left: 0; }
+    .article + .article { border-top: 1px solid var(--filet); }
+    .form { grid-template-columns: 1fr; }
+    .charte-foot { flex-direction: column; align-items: flex-start; padding-bottom: 120px; }
+    .charte .sceau { right: 20px; bottom: 14px; }
+    .foot-links { grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  }
+  @media (max-width: 400px) {
+    body { font-size: 17px; }
+    .logo { font-size: 15px; }
+    .logo b { padding: 8px 9px; } .logo span { padding: 8px 10px; }
+    .hero-ctas .btn { width: 100%; }
+    .hero-visual .acte-wrap { padding-right: 14px; margin-top: -40px; }
+    .dom-btn { padding: 20px 0; }
+  }
+  @media print { .nav, .wa-float, .mbar, .menu { display: none; } }
 </style>
 </head>
 <body>
+
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5L19.500 7" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="square"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="square"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.600 15.100L2 22l5-1.300A10 10 0 1012 2zm5.800 14.200c-.2.700-1.400 1.300-1.900 1.300-.5.100-1.100.1-1.800-.1a14 14 0 01-5.200-3.200 9.700 9.700 0 01-2-3c-.4-1.300.1-2.200.5-2.600.3-.3.700-.4.900-.4h.6c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .6l-.4.600-.4.400c-.1.200-.3.300-.1.600a7.400 7.400 0 002.800 2.500c.4.200.6.200.8-.1l.9-1c.2-.3.400-.2.600-.1l1.800.9c.3.100.4.200.5.400.1.200.1.800-.1 1.300z"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  </defs>
+<!-- filtre d'encre : donne au sceau le grain d'un vrai tampon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="encre" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"></feTurbulence>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -.9" result="m"></feColorMatrix>
+    <feComposite in="SourceGraphic" in2="m" operator="in"></feComposite>
+  </filter>
 </svg>
 
-<div class="strip">
-  <div class="wrap">
-    <ul>
-      <li class="oui"><span data-horaires>Lun – Ven, 8 h – 18 h</span></li>
-      <li>Diagnostic gratuit, réponse sous 24 h</li>
-    </ul>
-    <ul class="droite">
-      <li><a data-tel href="#">+225 XX XX XX XX XX</a></li>
-      <li><a data-mail href="#">contact@votrecabinet.ci</a></li>
-    </ul>
-  </div>
-</div>
+<!-- ======================= NAVIGATION ======================= -->
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="mark" data-nom>[Nom du Cabinet]</a>
-    <nav class="menu" aria-label="Navigation principale">
-      <a href="#services">Services</a><a href="#formules">Formules</a><a href="#methode">Méthode</a><a href="#cabinet">Cabinet</a><a href="#faq">FAQ</a>
+  <div class="nav-in">
+    <a class="logo" href="#accueil" aria-label="Accueil"><b data-cfg="sigle">BA</b><span data-cfg="nomCourt">BLEOUE AKA</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#cabinet">Le cabinet</a>
+      <a href="#expertises">Expertises</a>
+      <a href="#approche">Procédure</a>
+      <a href="#temoignages">Témoignages</a>
+      <a class="nav-cta" href="#contact">Prendre rendez-vous</a>
     </nav>
-    <a href="#contact" class="btn btn-rouge">Diagnostic gratuit</a>
-    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
-<nav class="drawer" id="drawer" aria-label="Menu mobile">
-  <a href="#services">Services</a><a href="#formules">Formules</a><a href="#methode">Méthode</a><a href="#cabinet">Cabinet</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-  <a href="#contact" class="btn btn-rouge">Diagnostic gratuit</a>
-</nav>
+<div class="menu on-dark" id="menu">
+  <nav aria-label="Menu mobile">
+    <a href="#cabinet">Le cabinet</a>
+    <a href="#expertises">Expertises</a>
+    <a href="#approche">Procédure</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#contact">Prendre rendez-vous</a>
+  </nav>
+  <p data-cfg="barreau">Cabinet inscrit au Barreau de Côte d'Ivoire</p>
+</div>
 
 <main id="contenu">
-<section class="hero" id="top">
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="accueil" aria-labelledby="h1">
   <div class="wrap">
-    <div>
-      <h1 class="in" style="--d:.05">Des comptes qui tombent juste.</h1>
-      <p class="lede in" style="--d:.2">Comptabilité SYSCOHADA, déclarations DGI et CNPS, bilans et conseil fiscal pour les PME, TPE et entrepreneurs d'Abidjan. Vous dirigez, nous tenons les comptes.</p>
-      <div class="hero-cta in" style="--d:.35">
-        <a class="btn btn-rouge" href="#contact">Obtenir mon diagnostic gratuit <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn" href="#formules">Voir les formules</a>
-      </div>
-      <ul class="garants in" style="--d:.5">
-        <li><b>Ordre des Experts-Comptables</b><span>Cabinet inscrit</span></li>
-        <li><b>SYSCOHADA révisé</b><span>Référentiel appliqué</span></li>
-        <li><b>Secret professionnel</b><span>Données confidentielles</span></li>
-      </ul>
-    </div>
-    <div class="hero-stage in" style="--d:.25">
-      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=1100&q=75&auto=format&fit=crop" alt="Bureau d'un comptable : tableur ouvert sur un ordinateur portable, calculatrice et dossiers" width="1100" height="1300" fetchpriority="high"></div>
-      <div class="sheet" id="sheet" role="img" aria-label="Exemple de bilan équilibré : total actif et total passif égaux à 46 500 000 FCFA">
-        <header><b>Bilan au 31 décembre</b><span>Exemple, en FCFA</span></header>
-        <div class="cols" aria-hidden="true">
-          <div class="col">
-            <h3>Actif</h3>
-            <ul>
-              <li><span>Immobilisations</span><b class="v tab-num" data-v="18400000">0</b></li>
-              <li><span>Stocks</span><b class="v tab-num" data-v="6250000">0</b></li>
-              <li><span>Créances clients</span><b class="v tab-num" data-v="9780000">0</b></li>
-              <li><span>Trésorerie</span><b class="v tab-num" data-v="12070000">0</b></li>
-            </ul>
-            <div class="tot"><span>Total actif</span><b class="v tab-num" data-v="46500000">0</b></div>
-          </div>
-          <div class="col">
-            <h3>Passif</h3>
-            <ul>
-              <li><span>Capital</span><b class="v tab-num" data-v="15000000">0</b></li>
-              <li><span>Réserves et résultat</span><b class="v tab-num" data-v="14200000">0</b></li>
-              <li><span>Dettes fournisseurs</span><b class="v tab-num" data-v="9450000">0</b></li>
-              <li><span>Dettes fiscales et sociales</span><b class="v tab-num" data-v="7850000">0</b></li>
-            </ul>
-            <div class="tot"><span>Total passif</span><b class="v tab-num" data-v="46500000">0</b></div>
-          </div>
+    <div class="hero-grid">
+      <div>
+        <h1 id="h1" data-split>Votre défense commence par l'écoute.</h1>
+        <p class="hero-sub h-in">Conseil et contentieux pour les particuliers et les entreprises d'Abidjan. Le droit expliqué sans jargon, vos intérêts défendus avec rigueur.</p>
+        <div class="hero-ctas h-in">
+          <a class="btn" id="heroWa" href="#contact">Prendre rendez-vous</a>
+          <a class="link" href="#expertises">Voir nos domaines d'expertise</a>
         </div>
-        <footer>Actif = Passif. Chaque ligne est rapprochée avant dépôt.</footer>
-        <div class="stamp" aria-hidden="true">Comptes visés<small>Expert-comptable</small></div>
+      </div>
+
+      <div class="hero-visual h-in">
+        <figure class="ph hero-photo"><img src="https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=1000&q=70&auto=format&fit=crop" width="1000" height="1250" alt="Colonnes d'un palais de justice" fetchpriority="high"></figure>
+        <div class="acte-wrap">
+        <article class="acte" id="acte" aria-label="Exemple de demande d'assistance">
+          <div class="acte-head"><span>Dossier n° <span id="dosNum">2026/0412</span></span><span id="dosDate">Abidjan</span></div>
+          <h2>Demande d'assistance</h2>
+          <div class="acte-body">
+            <p class="clause"><em>Attendu que</em> vous traversez une situation qui vous dépasse&nbsp;;</p>
+            <p class="clause"><em>Attendu qu'</em>il vous faut une réponse claire, pas du jargon&nbsp;;</p>
+            <p class="clause"><em>Attendu que</em> votre dossier restera strictement confidentiel&nbsp;;</p>
+            <p class="clause par"><em>Par ces motifs,</em> le cabinet vous reçoit, vous écoute et vous répond sous 24 heures.</p>
+          </div>
+          <div class="acte-sign"><span>Fait à Abidjan<b data-cfg="avocat">Maître BLEOUE AKA</b></span></div>
+          <div class="sceau js-sceau" id="sceauHero" aria-hidden="true"></div>
+        </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts" id="chiffres">
+      <div class="fact"><b><span class="count" data-target="15" data-prefix="+">+15</span></b><span>ans d'expérience</span></div>
+      <div class="fact"><b><span class="count" data-target="500" data-prefix="+">+500</span></b><span>dossiers traités</span></div>
+      <div class="fact"><b><span class="count" data-target="200" data-prefix="+">+200</span></b><span>clients accompagnés</span></div>
+      <div class="fact"><b><span class="count" data-target="95" data-suffix="%">95%</span></b><span>de clients satisfaits</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LE CABINET ======================= -->
+<section class="cabinet on-dark" id="cabinet" aria-labelledby="h-cabinet">
+  <div class="wrap">
+    <h2 id="h-cabinet" data-split>Le droit, expliqué simplement. Vos intérêts, défendus fermement.</h2>
+    <div class="cab-grid">
+      <div>
+    <p class="cab-lead" id="cabLead">Fondé à Abidjan, le cabinet <span data-cfg="nom">Cabinet BLEOUE AKA</span> accompagne particuliers et entreprises avec une conviction simple : chaque dossier mérite une attention totale et une stratégie sur mesure.</p>
+    <p class="cab-more">Nous privilégions une relation directe et transparente. Vous savez toujours où en est votre dossier, et pourquoi. Du premier rendez-vous jusqu'à la résolution, notre engagement reste le même.</p>
+      </div>
+      <figure class="ph cab-photo" data-par="6"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=900&q=70&auto=format&fit=crop" width="900" height="1125" loading="lazy" alt="Bibliothèque juridique du cabinet"></figure>
+    </div>
+    <div class="values">
+      <div class="value"><h3>Rigueur</h3><p>Une analyse exhaustive de chaque dossier, sans approximation.</p></div>
+      <div class="value"><h3>Confidentialité</h3><p>Le secret professionnel comme fondement de la relation.</p></div>
+      <div class="value"><h3>Engagement</h3><p>Vos intérêts défendus avec constance et détermination.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DOMAINES ======================= -->
+<section class="domaines" id="expertises" aria-labelledby="h-dom">
+  <div class="wrap dom-grid">
+    <div class="dom-side">
+      <h2 id="h-dom" data-split>Huit domaines d'intervention, une même exigence</h2>
+      <p>Ouvrez un domaine pour voir les dossiers que nous traitons au quotidien.</p>
+      <div class="ph dom-stack" aria-hidden="true"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="" class=on><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt=""></div>
+    </div>
+    <div class="dlist" id="dlist">
+      <div class="dom" data-dom="Droit des affaires & commercial">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp1" id="db1"><span class="dom-t">Droit des affaires &amp; commercial</span><span class="dom-s">Accompagnement des entreprises au quotidien.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp1" role="region" aria-labelledby="db1"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Réunion de travail entre associés" loading="lazy"></figure><ul><li>Création et structuration de sociétés</li><li>Contrats commerciaux et litiges entre associés</li><li>Règlement des différends commerciaux</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Droit immobilier">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp2" id="db2"><span class="dom-t">Droit immobilier</span><span class="dom-s">Transactions, baux et contentieux fonciers.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp2" role="region" aria-labelledby="db2"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Locaux professionnels" loading="lazy"></figure><ul><li>Vérification des titres fonciers avant un achat</li><li>Rédaction et contentieux des baux</li><li>Litiges de propriété et d'expulsion</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Droit de la famille & successions">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp3" id="db3"><span class="dom-t">Droit de la famille &amp; successions</span><span class="dom-s">Protéger ce qui compte le plus.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp3" role="region" aria-labelledby="db3"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Échange autour d'un ordinateur" loading="lazy"></figure><ul><li>Divorce, garde des enfants, pension alimentaire</li><li>Ouverture et règlement de successions</li><li>Testaments et protection du patrimoine familial</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Droit pénal">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp4" id="db4"><span class="dom-t">Droit pénal</span><span class="dom-s">Une défense rigoureuse à chaque étape.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp4" role="region" aria-labelledby="db4"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Marteau de magistrat" loading="lazy"></figure><ul><li>Assistance dès la garde à vue</li><li>Dépôt de plainte et constitution de partie civile</li><li>Défense devant les juridictions pénales</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Droit du travail">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp5" id="db5"><span class="dom-t">Droit du travail</span><span class="dom-s">Employeurs et salariés, conseillés et défendus.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp5" role="region" aria-labelledby="db5"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Open space d'entreprise" loading="lazy"></figure><ul><li>Licenciement et rupture du contrat de travail</li><li>Contrats de travail et règlement intérieur</li><li>Contentieux devant le tribunal du travail</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Droit des contrats">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp6" id="db6"><span class="dom-t">Droit des contrats</span><span class="dom-s">Rédaction, négociation, sécurisation.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp6" role="region" aria-labelledby="db6"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Signature d'un contrat" loading="lazy"></figure><ul><li>Rédaction de contrats sur mesure</li><li>Négociation et révision de clauses</li><li>Mise en demeure et recours en cas d'inexécution</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Recouvrement de créances">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp7" id="db7"><span class="dom-t">Recouvrement de créances</span><span class="dom-s">Des procédures rapides et efficaces.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp7" role="region" aria-labelledby="db7"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Calculatrice et documents financiers" loading="lazy"></figure><ul><li>Mise en demeure et négociation amiable</li><li>Injonction de payer et exécution des décisions</li><li>Saisies et suivi jusqu'au paiement</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
+      </div>
+      <div class="dom" data-dom="Conseil juridique aux entreprises">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="dp8" id="db8"><span class="dom-t">Conseil juridique aux entreprises</span><span class="dom-s">Un partenaire juridique permanent.</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="dp8" role="region" aria-labelledby="db8"><div class="dom-in"><figure class="ph dom-img"><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=800&q=70&auto=format&fit=crop" width="800" height="550" alt="Réunion autour d'une table" loading="lazy"></figure><ul><li>Assistance juridique régulière de votre direction</li><li>Revue de contrats et conformité</li><li>Accompagnement des acquisitions et partenariats</li></ul><a class="link" href="#contact" data-pick>Exposer mon dossier</a></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="chiffres" aria-label="Le cabinet en chiffres">
+<!-- ======================= BANDE PHOTO ======================= -->
+<section class="band on-dark" aria-label="Devant toutes les juridictions">
+  <div class="band-img ph" data-par="10"><img src="https://images.unsplash.com/photo-1453945619913-79ec89a82c51?w=1800&q=70&auto=format&fit=crop" width="1800" height="1000" loading="lazy" alt="Façade à colonnes d'une cour de justice"></div>
+  <div class="wrap band-in">
+    <p class="band-t" data-split>Devant toutes les juridictions de Côte d'Ivoire.</p>
+    <a class="btn light" href="#contact">Prendre rendez-vous</a>
+  </div>
+</section>
+
+<!-- ======================= PROCÉDURE ======================= -->
+<section class="proc-sec" id="approche" aria-labelledby="h-proc">
   <div class="wrap">
-    <ul>
-      <li><strong class="tab-num" data-count="15" data-pre="+">0</strong><span>ans d'expérience auprès des entreprises ivoiriennes</span></li>
-      <li><strong class="tab-num" data-count="200" data-pre="+">0</strong><span>entreprises accompagnées</span></li>
-      <li><strong class="tab-num" data-count="1200" data-pre="+">0</strong><span>déclarations traitées chaque année</span></li>
-      <li><strong class="tab-num" data-count="98" data-suf=" %">0</strong><span>de clients qui nous restent fidèles</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="sv-head">
-      <h2 class="h2" style="max-width:15ch">Tout ce qu'il faut à votre entreprise, rangé dans un seul classeur.</h2>
-      <p class="lede" style="max-width:40ch">Choisissez un intercalaire : chaque service dit ce qu'il comprend et ce que vous recevez.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Nos services" id="tabs"></div>
-    <div id="panel" role="tabpanel" tabindex="0"></div>
-  </div>
-</section>
-
-<section class="section secteurs" id="secteurs">
-  <div class="wrap sec-grid">
-    <div class="sticky">
-      <h2 class="h2">Une comptabilité de chantier n'est pas celle d'une pharmacie.</h2>
-      <p class="lede">Nous adaptons le plan comptable, le suivi et les alertes au fonctionnement réel de votre activité.</p>
-      <a href="#contact" class="btn btn-clair">Parler de mon activité <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <ul class="sec-list" id="secList"></ul>
-  </div>
-</section>
-
-<section class="section" id="formules">
-  <div class="wrap">
-    <div class="fm-head">
-      <h2 class="h2" style="max-width:16ch">Un forfait mensuel clair, sans mauvaise surprise.</h2>
-      <div class="profil" role="group" aria-label="Votre type de structure">
-        <span class="lab">Vous êtes :</span>
-        <button class="chip" type="button" data-p="auto" aria-pressed="false">Auto-entrepreneur</button>
-        <button class="chip" type="button" data-p="tpe" aria-pressed="false">TPE</button>
-        <button class="chip" type="button" data-p="pme" aria-pressed="false">PME</button>
-        <button class="chip" type="button" data-p="startup" aria-pressed="false">Startup</button>
-      </div>
-    </div>
-    <p class="reco" id="reco" aria-live="polite">Choisissez votre profil : nous vous indiquons la formule qui correspond le mieux.</p>
-    <div id="fmTable"></div>
-    <div class="fm-cards" id="fmCards"></div>
-    <p class="note">Montants indicatifs en FCFA, hors taxes. Le devis ferme est établi après le diagnostic gratuit, selon votre volume d'opérations.</p>
-  </div>
-</section>
-
-<section class="section methode" id="methode">
-  <div class="wrap mt-grid">
-    <div class="sticky">
-      <h2 class="h2">Quatre étapes, de votre premier message au reporting.</h2>
-      <p class="lede">Vous savez toujours où en est votre dossier, et ce qui se passe ensuite.</p>
-    </div>
-    <ol class="etapes">
-      <li><span class="n tab-num" aria-hidden="true">1</span><div><h3>Premier contact</h3><p>Un échange et un diagnostic gratuit de votre situation comptable et fiscale.</p></div><em>Réponse sous 24 h</em></li>
-      <li><span class="n tab-num" aria-hidden="true">2</span><div><h3>Proposition de mission</h3><p>Un devis personnalisé, transparent et sans engagement de votre part.</p></div><em>Devis sous 48 h</em></li>
-      <li><span class="n tab-num" aria-hidden="true">3</span><div><h3>Prise en charge</h3><p>Nous reprenons vos pièces, ouvrons vos dossiers et gérons le quotidien.</p></div><em>Démarrage en 1 semaine</em></li>
-      <li><span class="n tab-num" aria-hidden="true">4</span><div><h3>Reporting</h3><p>Tableaux de bord, bilans et conseils réguliers pour décider en connaissance de cause.</p></div><em>Chaque mois ou trimestre</em></li>
+    <h2 id="h-proc" data-split>Une méthode en quatre temps</h2>
+    <ol class="proc" id="proc">
+      <li class="proc-line" aria-hidden="true"><i id="procFill"></i></li>
+      <li class="step"><span class="step-n">1</span><h3>Consultation initiale</h3><p>Écoute attentive de votre situation, en toute confidentialité.</p></li>
+      <li class="step"><span class="step-n">2</span><h3>Analyse &amp; stratégie</h3><p>Étude approfondie du dossier et plan d'action clair.</p></li>
+      <li class="step"><span class="step-n">3</span><h3>Action juridique</h3><p>Défense déterminée de vos intérêts, devant toutes les juridictions.</p></li>
+      <li class="step"><span class="step-n">4</span><h3>Résolution</h3><p>Accompagnement jusqu'à la conclusion de votre affaire.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="section mois" id="echeances">
+<!-- ======================= ENGAGEMENTS ======================= -->
+<section class="engage" id="engagements" aria-labelledby="h-eng">
   <div class="wrap">
-    <div class="mois-head">
-      <h2 class="h2" style="max-width:14ch">Un mois type avec nous.</h2>
-      <p class="lede" style="max-width:42ch">Nous suivons pour vous les dates clés de la DGI, de la CNPS et du droit OHADA, et nous vous prévenons avant chaque échéance.</p>
-    </div>
-    <ol class="regle">
-      <li class="jour"><div class="j tab-num"><small>Jour</small>5</div><h3>Vos pièces arrivent</h3><p>Factures, relevés, paie : par WhatsApp ou email.</p></li>
-      <li class="jour"><div class="j tab-num"><small>Jour</small>10</div><h3>Saisie et contrôle</h3><p>Écritures passées, comptes rapprochés des relevés bancaires.</p></li>
-      <li class="jour legal"><div class="j tab-num"><small>Jour</small>15</div><h3>TVA, retenues et CNPS</h3><p>Déclarations déposées avant la date limite du mois suivant.</p></li>
-      <li class="jour"><div class="j tab-num"><small>Jour</small>20</div><h3>Tableau de bord</h3><p>Résultat, trésorerie et points de vigilance, en une page.</p></li>
-      <li class="jour"><div class="j tab-num"><small>Jour</small>30</div><h3>Paie du mois</h3><p>Bulletins établis et cotisations calculées pour le mois suivant.</p></li>
-    </ol>
-    <div class="annuel">
-      <div><b>Arrêté des comptes</b><span>À la clôture de l'exercice</span></div>
-      <div><b>Liasse fiscale et états financiers</b><span>Selon votre régime d'imposition</span></div>
-      <div><b>Approbation en assemblée</b><span>Sous 6 mois après la clôture</span></div>
-    </div>
-    <p class="note">Dates indicatives, confirmées pour votre entreprise lors du diagnostic.</p>
-  </div>
-</section>
-
-<section id="cabinet">
-  <div class="bande">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1800&q=70&auto=format&fit=crop" alt="Deux professionnelles échangent autour d'un ordinateur portable et de notes" width="1800" height="1200">
-    <div class="wrap"><h2>Une comptabilité bien tenue est un levier de décision.</h2></div>
-  </div>
-  <div class="wrap cab-grid">
-    <div>
-      <div class="gros tab-num">15</div>
-      <p class="gros-l">ans à tenir les comptes d'entreprises ivoiriennes</p>
-    </div>
-    <div>
-      <p>Depuis plus de quinze ans, <b data-nom>[Nom du Cabinet]</b> accompagne les entreprises dans la gestion de leur comptabilité et de leurs obligations fiscales. Un chiffre juste, à temps, change la façon dont on dirige.</p>
-      <ul class="vals">
-        <li><b>Rigueur et fiabilité</b><span>Double contrôle de chaque dossier avant tout dépôt.</span></li>
-        <li><b>Confidentialité absolue</b><span>Vos données restent entre vous et nous, secret professionnel à l'appui.</span></li>
-        <li><b>Un interlocuteur qui répond</b><span>Un contact dédié, joignable par téléphone ou WhatsApp.</span></li>
-      </ul>
+    <h2 id="h-eng" data-split>Des engagements concrets, pas des promesses</h2>
+    <div class="charte">
+      <div class="articles">
+        <article class="article"><small>Article 1</small><h3>Confidentialité absolue</h3><p>Le secret professionnel, sans compromis.</p></article>
+        <article class="article"><small>Article 2</small><h3>Réponse sous 24 h</h3><p>Chaque demande reçoit une réponse rapide.</p></article>
+        <article class="article"><small>Article 3</small><h3>Honoraires transparents</h3><p>Un devis clair avant tout engagement.</p></article>
+        <article class="article"><small>Article 4</small><h3>Basé à Abidjan</h3><p>Disponible partout en Côte d'Ivoire.</p></article>
+      </div>
+      <div class="charte-foot">
+        <span>Fait à Abidjan, le <span class="js-date">jour de votre appel</span><b data-cfg="avocat">Maître BLEOUE AKA</b></span>
+        <div class="sceau js-sceau" id="sceauCharte" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section avis" id="avis">
+<!-- ======================= TÉMOIGNAGES ======================= -->
+<section class="attest" id="temoignages" aria-labelledby="h-att">
   <div class="wrap">
-    <h2 class="h2">Ils nous confient leurs comptes depuis des années.</h2>
-    <div class="av-list" id="avList"></div>
+    <h2 id="h-att" data-split>Ils nous ont fait confiance</h2>
+    <div class="att-grid">
+      <figure class="att-lead">
+        <blockquote><p>« Un accompagnement d'une grande rigueur lors de la restructuration de notre société. Chaque étape nous a été expliquée avec clarté. »</p></blockquote>
+        <figcaption class="who"><span class="ph av lg"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=70&auto=format&fit=crop" width="300" height="300" loading="lazy" alt="Portrait de M. K."></span><span><b>M. K.</b>, droit des affaires</span></figcaption>
+      </figure>
+      <div class="att-side">
+        <figure>
+          <blockquote><p>« Dans un moment difficile, le cabinet a su faire preuve d'humanité et d'efficacité. Je me suis sentie écoutée et défendue. »</p></blockquote>
+          <figcaption class="who"><span class="ph av"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=70&auto=format&fit=crop" width="300" height="300" loading="lazy" alt="Portrait de Mme T."></span><span><b>Mme T.</b>, droit de la famille</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>« Des créances que je pensais perdues ont été recouvrées en quelques mois. Professionnalisme remarquable. »</p></blockquote>
+          <figcaption class="who"><span class="ph av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=70&auto=format&fit=crop" width="300" height="300" loading="lazy" alt="Portrait de M. D."></span><span><b>M. D.</b>, recouvrement de créances</span></figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section faq" id="faq">
-  <div class="wrap faq-grid">
-    <div class="sticky">
-      <h2 class="h2">Ce que l'on nous demande avant de commencer.</h2>
-      <p class="lede">Une autre question ? Écrivez-nous sur WhatsApp, nous répondons dans la journée.</p>
-      <a class="btn" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Poser ma question</a>
+<!-- ======================= FAQ ======================= -->
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap dom-grid">
+    <div class="dom-side"><h2 id="h-faq" data-split>Vos questions avant de nous écrire</h2></div>
+    <div class="dlist" id="flist">
+      <div class="dom">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="fp1" id="fb1"><span class="dom-t">Comment se passe le premier rendez-vous ?</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="fp1" role="region" aria-labelledby="fb1"><div class="dom-in"><p>Vous exposez votre situation, nous posons les questions utiles et nous vous disons honnêtement ce qui est possible, avec quels délais et quelles démarches. Aucune décision n'est attendue ce jour-là.</p></div></div>
+      </div>
+      <div class="dom">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="fp2" id="fb2"><span class="dom-t">Combien coûtent vos services ?</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="fp2" role="region" aria-labelledby="fb2"><div class="dom-in"><p>Les honoraires dépendent de la nature et de la complexité du dossier. Un devis clair vous est remis avant tout engagement : vous savez ce que vous payez, et pourquoi.</p></div></div>
+      </div>
+      <div class="dom">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="fp3" id="fb3"><span class="dom-t">Ce que je vous confie reste-t-il confidentiel ?</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="fp3" role="region" aria-labelledby="fb3"><div class="dom-in"><p>Oui. Le secret professionnel couvre tout ce que vous nous confiez, dès le premier échange, même si vous décidez de ne pas poursuivre avec nous.</p></div></div>
+      </div>
+      <div class="dom">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="fp4" id="fb4"><span class="dom-t">Intervenez-vous en dehors d'Abidjan ?</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="fp4" role="region" aria-labelledby="fb4"><div class="dom-in"><p>Oui. Le cabinet est basé à Abidjan et intervient partout en Côte d'Ivoire. Les premiers échanges peuvent se faire par téléphone ou par WhatsApp.</p></div></div>
+      </div>
+      <div class="dom">
+        <h3><button class="dom-btn" type="button" aria-expanded="false" aria-controls="fp5" id="fb5"><span class="dom-t">Quels documents dois-je apporter ?</span><span class="dom-i" aria-hidden="true"></span></button></h3>
+        <div class="dom-p" id="fp5" role="region" aria-labelledby="fb5"><div class="dom-in"><p>Tout ce que vous avez : contrats, courriers, convocations, jugements, photos de documents. S'il manque des pièces, nous vous disons lesquelles réunir.</p></div></div>
+      </div>
     </div>
-    <div id="faqList"></div>
   </div>
 </section>
 
-<section class="section contact" id="contact">
-  <div class="wrap ct-grid">
-    <div>
-      <h2 class="h2">Parlons de vos comptes.</h2>
-      <p class="lede">Recevez un diagnostic comptable gratuit sous 24 h. Votre message est préparé et envoyé directement sur notre WhatsApp.</p>
-      <div class="gros-liens">
-        <a data-tel href="#"><small>Téléphone</small><b>+225 XX XX XX XX XX</b></a>
-        <a data-mail href="#"><small>Email</small><b>contact@votrecabinet.ci</b></a>
-        <div><small>Adresse</small><b data-adresse>Cocody, Abidjan, Côte d'Ivoire</b></div>
-        <div><small>Horaires</small><b data-horaires>Lun – Ven, 8 h – 18 h</b></div>
+<!-- ======================= CONTACT ======================= -->
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="c-card">
+      <div class="c-info on-dark">
+        <h2 id="h-contact" data-split>Parlons de votre situation</h2>
+        <dl class="c-list">
+          <div><dt>Adresse</dt><dd id="cfgAddress">Cocody, Abidjan — Côte d'Ivoire</dd></div>
+          <div><dt>Téléphone</dt><dd><a id="cfgPhone" href="#">+225 XX XX XX XX XX</a></dd></div>
+          <div><dt>Email</dt><dd><a id="cfgEmail" href="#">contact@bleoue-aka.ci</a></dd></div>
+          <div><dt>Horaires</dt><dd id="cfgHours">Lundi au vendredi, 8 h – 18 h</dd></div>
+        </dl>
+      </div>
+      <div class="c-form" id="cForm">
+        <form class="form" id="rdvForm" novalidate>
+          <div class="fld"><label for="fNom">Nom complet *</label><input id="fNom" name="nom" type="text" autocomplete="name" required aria-describedby="mNom"><span class="msg" id="mNom" hidden>Indiquez votre nom.</span></div>
+          <div class="fld"><label for="fTel">Téléphone *</label><input id="fTel" name="tel" type="tel" autocomplete="tel" required aria-describedby="mTel"><span class="msg" id="mTel" hidden>Indiquez un numéro pour vous rappeler.</span></div>
+          <div class="fld full"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="mEmail"><span class="msg" id="mEmail" hidden>Cette adresse email n'est pas valide.</span></div>
+          <div class="fld full">
+            <label for="fDomaine">Domaine juridique *</label>
+            <select id="fDomaine" name="domaine" required aria-describedby="mDomaine">
+              <option value="">Sélectionner…</option>
+              <option>Droit des affaires &amp; commercial</option>
+              <option>Droit immobilier</option>
+              <option>Droit de la famille &amp; successions</option>
+              <option>Droit pénal</option>
+              <option>Droit du travail</option>
+              <option>Droit des contrats</option>
+              <option>Recouvrement de créances</option>
+              <option>Conseil juridique aux entreprises</option>
+              <option>Autre</option>
+            </select>
+            <span class="msg" id="mDomaine" hidden>Choisissez le domaine le plus proche.</span>
+          </div>
+          <div class="fld full"><label for="fDesc">Votre situation en quelques lignes *</label><textarea id="fDesc" name="description" required aria-describedby="mDesc"></textarea><span class="msg" id="mDesc" hidden>Décrivez brièvement votre situation.</span></div>
+          <div class="fld full">
+            <label for="fDispo">Disponibilité préférée</label>
+            <select id="fDispo" name="dispo">
+              <option value="">Indifférent</option>
+              <option>Matin (8 h – 12 h)</option>
+              <option>Après-midi (12 h – 18 h)</option>
+              <option>Dès que possible</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Envoyer ma demande sur WhatsApp</button>
+          <p class="form-note">Votre demande ouvre WhatsApp avec un message pré-rempli. Aucune donnée n'est stockée sur ce site.</p>
+        </form>
+        <div class="merci" id="merci" role="status" tabindex="-1">
+          <div class="sceau js-sceau" id="sceauMerci" aria-hidden="true"></div>
+          <h3>Votre demande est prête à partir.</h3>
+          <p>WhatsApp s'est ouvert avec votre message. S'il ne s'est pas ouvert, utilisez le bouton ci-dessous : le cabinet vous répond sous 24 heures.</p>
+          <a class="btn" id="merciWa" href="#" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+        </div>
       </div>
     </div>
-    <form class="form" id="form" novalidate>
-      <div class="form-h"><h3>Fiche de demande</h3><span>Diagnostic gratuit, sans engagement</span></div>
-      <div class="form-b">
-        <div class="fld"><label for="f-nom">Nom complet *</label><input id="f-nom" name="nom" autocomplete="name" required aria-describedby="e-nom"><span class="err" id="e-nom">Indiquez votre nom pour que nous puissions vous répondre.</span></div>
-        <div class="fld"><label for="f-tel">Téléphone *</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-tel"><span class="err" id="e-tel">Saisissez un numéro valide, par exemple 07 00 00 00 00.</span></div>
-        <div class="fld"><label for="f-mail">Email</label><input id="f-mail" name="mail" type="email" autocomplete="email" aria-describedby="e-mail"><span class="err" id="e-mail">Cette adresse email semble incomplète.</span></div>
-        <div class="fld"><label for="f-type">Type de structure</label><select id="f-type" name="type"><option>TPE</option><option>PME</option><option>Startup</option><option>Auto-entrepreneur</option><option>Particulier</option><option>Autre</option></select></div>
-        <div class="fld full"><label for="f-besoin">Votre besoin</label><select id="f-besoin" name="besoin"></select></div>
-        <div class="fld full"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" placeholder="Décrivez brièvement votre activité et ce que vous attendez de nous."></textarea></div>
-        <button class="btn btn-rouge" type="submit"><svg><use href="#i-wa"/></svg>Envoyer via WhatsApp</button>
-        <p class="fine">Aucune donnée n'est stockée sur ce site. Votre message s'ouvre dans WhatsApp, prêt à envoyer.</p>
-      </div>
-      <div class="merci" role="status" tabindex="-1" id="merci">
-        <h3>Merci, votre demande est prête.</h3>
-        <p>Si WhatsApp ne s'est pas ouvert, utilisez le bouton ci-dessous. Nous revenons vers vous sous 24 h.</p>
-        <a class="btn btn-noir" id="merciWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Ouvrir WhatsApp</a>
-      </div>
-    </form>
   </div>
 </section>
+
 </main>
 
-<footer class="foot">
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer on-dark">
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="foot-top">
       <div>
-        <a href="#top" class="mark" data-nom>[Nom du Cabinet]</a>
-        <p>Votre expert-comptable à Abidjan. Comptabilité, fiscalité et conseil pour les entreprises ivoiriennes.</p>
+        <a class="logo" href="#accueil" aria-label="Retour en haut"><b data-cfg="sigle">BA</b><span data-cfg="nomCourt">BLEOUE AKA</span></a>
+        <p class="foot-bar" data-cfg="barreau">Cabinet inscrit au Barreau de Côte d'Ivoire</p>
       </div>
-      <div>
-        <h4>Navigation</h4>
-        <ul><li><a href="#services">Services</a></li><li><a href="#formules">Formules</a></li><li><a href="#methode">Méthode</a></li><li><a href="#faq">FAQ</a></li></ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul><li><a data-tel href="#">+225 XX XX XX XX XX</a></li><li><a data-mail href="#">contact@votrecabinet.ci</a></li><li data-adresse>Cocody, Abidjan</li></ul>
-      </div>
-      <div>
-        <h4>Nous trouver</h4>
-        <div class="map"><iframe id="mapFrame" title="Carte : localisation du cabinet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Abidjan%2C%20C%C3%B4te%20d%27Ivoire&output=embed"></iframe></div>
+      <nav class="foot-links" aria-label="Pied de page">
+        <a href="#cabinet">Le cabinet</a>
+        <a href="#expertises">Expertises</a>
+        <a href="#approche">Procédure</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Mentions légales</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span class="js-year">2026</span> <span data-cfg="nom">Cabinet BLEOUE AKA</span>. Tous droits réservés.</span>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="4" height="13"></rect><circle cx="4" cy="4" r="2"></circle><path d="M10 9h3.8v1.8h.1c.5-1 1.8-2.1 3.7-2.1 4 0 4.7 2.6 4.7 6V22h-4v-6.5c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22h-4z"></path></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8z"></path></svg></a>
+        <a href="#" id="footWa" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path></svg></a>
       </div>
     </div>
-    <div class="foot-bot"><span>© <span id="annee">2026</span> <span data-nom>[Nom du Cabinet]</span>. Tous droits réservés.</span><span>Cabinet membre de l'Ordre des Experts-Comptables de Côte d'Ivoire</span></div>
   </div>
 </footer>
 
-<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp"><svg><use href="#i-wa"/></svg></a>
-<div class="mobile-bar">
-  <a class="btn" data-tel href="#"><svg><use href="#i-phone"/></svg>Appeler</a>
-  <a class="btn btn-rouge" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-</div>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8.8 9.2c.3 2.4 3.6 5.4 6 5.8"></path></svg>
+</a>
+<div class="mbar"><a id="mbTel" href="#">Appeler</a><a id="mbWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script>
-/* ============ CONFIG — un seul bloc à modifier par prospect ============ */
-const CABINET = {
-  nom: "Y3 Audit et Conseils",
-  whatsapp: "225XXXXXXXXXX",      // format international sans + ni espaces (ex : 2250700000000)
-  tel: "+225 XX XX XX XX XX",
-  email: "contact@votrecabinet.ci",
-  adresse: "Cocody, Abidjan, Côte d'Ivoire",
-  horaires: "Lun – Ven, 8 h – 18 h"
-};
-
-/* ============ DATA — modifier directement ============ */
-const IMG = id => `https://images.unsplash.com/photo-${id}?w=1000&q=75&auto=format&fit=crop`;
-
-/* besoin : valeur du select « Votre besoin » du formulaire */
-const SERVICES = [
-  { tab:"Comptabilité", nom:"Tenue de comptabilité", besoin:"Tenue de comptabilité", txt:"Saisie, lettrage et suivi régulier de vos comptes, dans le respect du référentiel SYSCOHADA révisé. Vos écritures sont à jour chaque mois, pas à la veille du bilan.", inc:["Saisie et lettrage des pièces","Rapprochements bancaires","Suivi de trésorerie","Compte rendu clair, sans jargon"], livrable:"Journal, grand livre et balance, remis chaque mois", img:"1454165804606-c3d57bc86b40", alt:"Mains annotant un cahier à côté d'un ordinateur portable" },
-  { tab:"Bilans", nom:"Bilans et comptes annuels", besoin:"Bilan et comptes annuels", txt:"Établissement de vos états financiers et de votre liasse fiscale à la clôture de l'exercice, prêts pour votre banque, vos associés et l'administration.", inc:["Bilan, compte de résultat, annexes","Liasse fiscale complète","Dossier de présentation aux associés","Explication des chiffres en rendez-vous"], livrable:"États financiers signés et liasse déposée", img:"1450101499163-c8848c66ca85", alt:"Une personne signe un document avec un stylo" },
-  { tab:"DGI et CNPS", nom:"Déclarations DGI et CNPS", besoin:"Déclarations fiscales et sociales", txt:"Préparation et dépôt de vos déclarations de TVA, d'impôts et de cotisations sociales, dans les délais. Un rappel avant chaque échéance, jamais de pénalité de retard.", inc:["TVA, retenues et impôts sur les bénéfices","Cotisations sociales CNPS","Calendrier des échéances partagé","Réponse aux courriers de l'administration"], livrable:"Accusés de dépôt classés dans votre dossier", img:"1554224155-6726b3ff858f", alt:"Formulaires fiscaux et calculatrice sur un bureau" },
-  { tab:"Conseil", nom:"Conseil fiscal et juridique", besoin:"Conseil fiscal et juridique", txt:"Choix du statut, optimisation et accompagnement dans vos décisions stratégiques : investir, embaucher, ouvrir une filiale, s'associer.", inc:["Choix du statut et du régime fiscal","Optimisation légale de la charge fiscale","Contrats, pactes et assemblées","Simulation avant chaque grande décision"], livrable:"Note de recommandation chiffrée", img:"1460925895917-afdab827c52f", alt:"Tableau de bord financier sur un ordinateur portable" },
-  { tab:"Création", nom:"Création d'entreprise", besoin:"Création d'entreprise", txt:"Immatriculation, business plan et accompagnement des premiers pas de votre activité. Vous démarrez avec une structure adaptée et des comptes propres dès le premier jour.", inc:["Choix de la forme juridique","Rédaction des statuts","Immatriculation et formalités","Business plan et prévisionnel"], livrable:"Entreprise immatriculée, comptabilité ouverte", img:"1579621970563-ebec7560ff3e", alt:"Jeune pousse verte sur fond neutre" },
-  { tab:"Audit", nom:"Audit et commissariat aux comptes", besoin:"Audit", txt:"Vérification, certification et sécurisation de vos comptes en toute indépendance. Une mission qui rassure vos associés, vos banques et vos partenaires.", inc:["Audit légal et contractuel","Commissariat aux comptes","Revue du contrôle interne","Détection des anomalies avant le contrôle fiscal"], livrable:"Rapport indépendant et motivé", img:"1618044733300-9472054094ee", alt:"Relevés financiers annotés" }
-];
-
-const SECTEURS = [
-  ["BTP et immobilier","Situations de travaux, retenues de garantie, suivi par chantier."],
-  ["Commerce et distribution","Stocks, caisses multi-points de vente, marges par famille de produits."],
-  ["Santé et pharmacie","Tiers payant, rotations de stock, rapprochement des assurances."],
-  ["Hôtellerie et restauration","Ventes quotidiennes, coûts matières, saisonnalité de la trésorerie."],
-  ["Transport et logistique","Suivi des véhicules, carburant, amortissements et contrats."],
-  ["ONG et associations","Comptabilité par projet, justificatifs de bailleurs, rapports financiers."]
-];
-
-/* Montants d'exemple en FCFA, à adapter au prospect. reco : profils pour lesquels la formule est recommandée. */
-const PLANS = [
-  { nom:"Essentiel", pour:"Auto-entrepreneurs et petites structures à faible volume d'écritures.", prix:"60 000", reco:["auto"] },
-  { nom:"Croissance", pour:"TPE et startups qui veulent un suivi mensuel et un interlocuteur dédié.", prix:"150 000", reco:["tpe","startup"] },
-  { nom:"Sérénité", pour:"PME qui externalisent leur fonction financière.", prix:"300 000", reco:["pme"] }
-];
-/* true = inclus, false = non inclus, texte = précision */
-const LIGNES = [
-  ["Tenue de comptabilité", ["Trimestrielle","Mensuelle","Mensuelle"]],
-  ["Déclarations DGI et CNPS", [true,true,true]],
-  ["Bilan et liasse fiscale", [true,true,true]],
-  ["Paie", [false,"Jusqu'à 10 salariés","Illimitée"]],
-  ["Tableau de bord", [false,"Trimestriel","Mensuel"]],
-  ["Interlocuteur dédié", [false,true,true]],
-  ["Budget et plan de trésorerie", [false,false,true]],
-  ["Rendez-vous avec l'expert", [false,"Sur demande","Chaque mois"]],
-  ["Réponses par WhatsApp", [true,true,true]]
-];
-const RECO_TXT = {
-  auto:"Pour un auto-entrepreneur, la formule Essentiel couvre vos obligations sans payer pour ce dont vous n'avez pas besoin.",
-  tpe:"Pour une TPE, la formule Croissance apporte le suivi mensuel et l'interlocuteur dédié qui évitent les mauvaises surprises.",
-  pme:"Pour une PME, la formule Sérénité prend en charge toute la fonction financière, du budget à la paie.",
-  startup:"Pour une startup, la formule Croissance suit votre rythme et se renforce quand vous recrutez."
-};
-
-const AVIS = [
-  { q:"Un cabinet sérieux et réactif. Nos déclarations sont enfin gérées sans stress, toujours dans les délais.", nom:"M. K.", role:"Dirigeant, entreprise de BTP" },
-  { q:"Des conseils clairs et des honoraires transparents. Je recommande à tout entrepreneur.", nom:"Mme T.", role:"Commerce de détail" },
-  { q:"Ils nous ont accompagnés de la création jusqu'au premier bilan. Un vrai partenaire de croissance.", nom:"M. D.", role:"Startup technologique" }
-];
-
-const FAQS = [
-  ["Quels sont vos honoraires ?","Ils dépendent de la taille de votre structure et du volume d'opérations. Nous proposons des forfaits mensuels clairs, établis après un diagnostic gratuit, sans frais cachés."],
-  ["Vous occupez-vous des déclarations à la DGI et à la CNPS ?","Oui. Nous préparons et déposons l'ensemble de vos déclarations fiscales (TVA, impôts, BIC) et sociales (CNPS), dans le strict respect des échéances légales."],
-  ["Puis-je vous confier ma comptabilité en cours d'année ?","Absolument. Nous pouvons reprendre votre comptabilité à tout moment de l'exercice, après un point de situation qui assure la continuité de vos comptes."],
-  ["Intervenez-vous pour les petites structures et les auto-entrepreneurs ?","Oui. Nous accompagnons aussi bien les TPE, auto-entrepreneurs et particuliers que les PME, avec des offres adaptées à chaque profil et à chaque budget."],
-  ["Quels documents dois-je vous transmettre ?","Factures d'achat et de vente, relevés bancaires, bulletins de paie et contrats. Vous pouvez les envoyer par WhatsApp ou par email, nous les classons et les saisissons."],
-  ["Comment se passe le changement de cabinet ?","Nous prenons contact avec votre ancien expert-comptable, récupérons les dossiers et vérifions les soldes d'ouverture. Vous n'avez aucune démarche compliquée à faire."]
-];
-
-/* ============ MOTEUR ============ */
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ic = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-const fr = n => n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const waLink = msg => 'https://wa.me/' + CABINET.whatsapp + (msg ? '?text=' + encodeURIComponent(msg) : '');
-
-function applyConfig(){
-  const hello = `Bonjour ${CABINET.nom}, je souhaite un diagnostic comptable gratuit.`;
-  document.title = `${CABINET.nom} — Expert-comptable à Abidjan`;
-  $$('meta[property="og:title"]').forEach(m => m.content = document.title);
-  $$('[data-nom]').forEach(e => e.textContent = CABINET.nom);
-  $$('[data-adresse]').forEach(e => e.textContent = CABINET.adresse);
-  $$('[data-horaires]').forEach(e => e.textContent = CABINET.horaires);
-  $$('[data-tel]').forEach(e => { e.href = 'tel:' + CABINET.tel.replace(/[^+\d]/g,''); const t = $('b', e) || (e.querySelector('svg') ? null : e); if(t) t.textContent = CABINET.tel; });
-  $$('[data-mail]').forEach(e => { e.href = 'mailto:' + CABINET.email; const t = $('b', e) || e; t.textContent = CABINET.email; });
-  $$('[data-wa]').forEach(e => e.href = waLink(hello));
-  $('#annee').textContent = new Date().getFullYear();
-  $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(CABINET.adresse) + '&output=embed';
-}
-
-function cell(v){
-  if(v === true) return `${ic('i-check')}<span class="sr-only" style="position:absolute;left:-9999px">Inclus</span>`;
-  if(v === false) return `<span class="no" aria-label="Non inclus">–</span>`;
-  return esc(v);
-}
-
-function render(){
-  $('#tabs').innerHTML = SERVICES.map((s,i) => `<button class="tab" role="tab" id="tab-${i}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}" data-i="${i}">${esc(s.tab)}</button>`).join('');
-  $('#secList').innerHTML = SECTEURS.map(([n,t]) => `<li><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('');
-
-  $('#fmTable').innerHTML = `<table class="fm-table" id="fmT"><caption style="position:absolute;left:-9999px">Comparatif des formules</caption>
-    <thead><tr><th scope="col"><span class="sr-only" style="position:absolute;left:-9999px">Prestation</span></th>${PLANS.map((p,i)=>`<th scope="col" data-c="${i}"><span class="nom">${esc(p.nom)}</span><span class="px"><b class="tab-num">${esc(p.prix)}</b> FCFA / mois<br>à partir de</span></th>`).join('')}</tr></thead>
-    <tbody>${LIGNES.map(([l,v]) => `<tr><th scope="row">${esc(l)}</th>${v.map((x,i)=>`<td data-c="${i}">${cell(x)}</td>`).join('')}</tr>`).join('')}</tbody>
-    <tfoot><tr><td></td>${PLANS.map((p,i)=>`<td data-c="${i}"><a class="btn ${i===1?'btn-rouge':''}" href="#contact" data-plan="${esc(p.nom)}">Choisir ${esc(p.nom)}</a></td>`).join('')}</tr></tfoot></table>`;
-
-  $('#fmCards').innerHTML = PLANS.map((p,i) => `
-    <article class="plan" data-i="${i}"><span class="badge">Recommandée pour vous</span>
-      <h3>${esc(p.nom)}</h3><p class="pour">${esc(p.pour)}</p>
-      <div class="prix">à partir de <b class="tab-num">${esc(p.prix)}</b> FCFA / mois</div>
-      <ul>${LIGNES.filter(([,v]) => v[i] !== false).map(([l,v]) => `<li>${ic('i-check')}<span>${esc(l)}${v[i] !== true ? ' : ' + esc(v[i]) : ''}</span></li>`).join('')}</ul>
-      <a class="btn ${i===1?'btn-rouge':''}" href="#contact" data-plan="${esc(p.nom)}">Choisir ${esc(p.nom)}</a>
-    </article>`).join('');
-
-  $('#avList').innerHTML = AVIS.map(a => `<figure class="av"><figcaption>${esc(a.nom)}<span>${esc(a.role)}</span></figcaption><blockquote>${esc(a.q)}</blockquote></figure>`).join('');
-  $('#faqList').innerHTML = FAQS.map(([q,r]) => `<details><summary>${esc(q)}<span class="pm">${ic('i-plus')}</span></summary><div class="rep">${esc(r)}</div></details>`).join('');
-  $('#f-besoin').innerHTML = SERVICES.map(s => `<option>${esc(s.besoin)}</option>`).join('');
-}
-
-/* Services : intercalaires */
-function initTabs(){
-  const tabs = $$('.tab'), panel = $('#panel');
-  function show(i, focus){
-    const s = SERVICES[i];
-    tabs.forEach((t,k) => { t.setAttribute('aria-selected', k===i); t.tabIndex = k===i ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tab-' + i);
-    panel.innerHTML = `<div class="pn">
-      <figure class="pn-img"><img src="${IMG(s.img)}" alt="${esc(s.alt)}" width="1000" height="800"><figcaption><b>Ce que vous recevez</b>${esc(s.livrable)}</figcaption></figure>
-      <div class="pn-body"><h3>${esc(s.nom)}</h3><p>${esc(s.txt)}</p>
-        <ul class="incl">${s.inc.map(x => `<li>${ic('i-check')}<span>${esc(x)}</span></li>`).join('')}</ul>
-        <a class="btn btn-noir" href="#contact" data-besoin="${esc(s.besoin)}">Demander ce service ${ic('i-arrow')}</a></div></div>`;
-    if(focus) tabs[i].focus();
-  }
-  tabs.forEach((t,i) => {
-    t.addEventListener('click', () => show(i));
-    t.addEventListener('keydown', e => {
-      const k = { ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1 }[e.key];
-      if(k === undefined) return;
-      e.preventDefault(); show((k + tabs.length) % tabs.length, true);
-    });
-  });
-  panel.addEventListener('click', e => { const a = e.target.closest('[data-besoin]'); if(a) $('#f-besoin').value = a.dataset.besoin; });
-  show(0);
-}
-
-/* Navigation */
-function initNav(){
-  const b = $('#burger'), d = $('#drawer'), nav = $('#nav');
-  const place = () => d.style.setProperty('--navtop', Math.max(0, nav.getBoundingClientRect().bottom) + 'px');
-  const set = o => { if(o) place(); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
-  b.addEventListener('click', () => set(!d.classList.contains('open')));
-  $$('a', d).forEach(a => a.addEventListener('click', () => set(false)));
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
-  const links = $$('.menu a'), map = {};
-  links.forEach(a => map[a.getAttribute('href').slice(1)] = a);
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if(e.isIntersecting){ links.forEach(l => l.classList.remove('on')); if(map[e.target.id]) map[e.target.id].classList.add('on'); }
-  }), { rootMargin:'-45% 0px -50% 0px' });
-  Object.keys(map).forEach(id => { const s = document.getElementById(id); if(s) io.observe(s); });
-}
-
-/* Bilan du hero : les montants se calculent, puis le tampon tombe */
-function initSheet(){
-  const sheet = $('#sheet'), vs = $$('.v', sheet);
-  const fin = () => { vs.forEach(v => v.textContent = fr(+v.dataset.v)); sheet.classList.add('ok'); };
-  if(reduce){ fin(); return; }
-  vs.forEach((v,i) => {
-    const to = +v.dataset.v, delay = 700 + i * 140, dur = 1100, t0 = performance.now() + delay;
-    (function tick(t){
-      if(t < t0) return requestAnimationFrame(tick);
-      const p = Math.min(1, (t - t0) / dur);
-      v.textContent = fr(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if(p < 1) requestAnimationFrame(tick);
-    })(performance.now());
-  });
-  setTimeout(() => sheet.classList.add('ok'), 700 + vs.length * 140 + 1300);
-}
-
-/* Chiffres : décompte à l'entrée dans l'écran */
-function initCount(){
-  const els = $$('[data-count]');
-  const fin = el => el.textContent = (el.dataset.pre||'') + fr(+el.dataset.count) + (el.dataset.suf||'');
-  if(reduce || !('IntersectionObserver' in window)){ els.forEach(fin); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if(!e.isIntersecting) return; io.unobserve(e.target);
-    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
-    (function tick(t){
-      const p = Math.min(1, (t - t0) / dur);
-      el.textContent = (el.dataset.pre||'') + fr(Math.round(to * (1 - Math.pow(1 - p, 3)))) + (el.dataset.suf||'');
-      if(p < 1) requestAnimationFrame(tick);
-    })(t0);
-  }), { threshold:.6 });
-  els.forEach(el => { el.textContent = (el.dataset.pre||'') + '0' + (el.dataset.suf||''); io.observe(el); });
-}
-
-/* Sélecteur de profil → formule recommandée */
-function initPlans(){
-  const chips = $$('.chip'), cards = $$('.plan'), t = $('#fmT'), reco = $('#reco');
-  const typeMap = { auto:'Auto-entrepreneur', tpe:'TPE', pme:'PME', startup:'Startup' };
-  chips.forEach(c => c.addEventListener('click', () => {
-    const p = c.dataset.p;
-    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-    t.className = 'fm-table ' + PLANS.map((pl,i) => pl.reco.includes(p) ? 'sel-' + i : '').join(' ');
-    cards.forEach((card,i) => card.classList.toggle('reco-on', PLANS[i].reco.includes(p)));
-    reco.textContent = RECO_TXT[p];
-    $('#f-type').value = typeMap[p];
-  }));
-  $$('[data-plan]').forEach(a => a.addEventListener('click', () => {
-    const m = $('#f-msg'); if(!m.value) m.value = `Je suis intéressé par la formule ${a.dataset.plan}.`;
-  }));
-}
-
-/* Formulaire → message WhatsApp pré-rempli */
-function initForm(){
-  const f = $('#form');
-  const rules = {
-    'f-nom': v => v.trim().length >= 2,
-    'f-tel': v => v.replace(/\D/g,'').length >= 8,
-    'f-mail': v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+  /* =====================================================
+     CONFIGURATION — un seul bloc à modifier par prospect.
+     Le JS propage chaque valeur partout (data-cfg, liens, <title>).
+     ===================================================== */
+  var CONFIG = {
+    sigle: "BA",                                   // plaque + sceau
+    nom: "Cabinet BLEOUE AKA",       // nom complet (title, cabinet, pied de page)
+    nomCourt: "BLEOUE AKA",                    // logo (nav + footer)
+    avocat: "Maître BLEOUE AKA",                           // signature (feuille du hero, charte)
+    barreau: "Cabinet inscrit au Barreau de Côte d'Ivoire",
+    whatsapp: "225XXXXXXXXXX",                       // format international, sans +
+    telephone: "+225 XX XX XX XX XX",
+    email: "contact@bleoue-aka.ci",
+    adresse: "Cocody, Abidjan — Côte d'Ivoire",
+    horaires: "Lundi au vendredi, 8 h – 18 h",
+    messageWhatsApp: "Bonjour, je souhaite prendre rendez-vous avec le cabinet pour une consultation juridique."
   };
-  const check = id => { const i = document.getElementById(id), ok = rules[id](i.value); i.closest('.fld').classList.toggle('bad', !ok); i.setAttribute('aria-invalid', !ok); return ok; };
-  Object.keys(rules).forEach(id => document.getElementById(id).addEventListener('blur', () => check(id)));
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = Object.keys(rules).map(check).every(Boolean);
-    if(!ok){ const bad = $('.fld.bad input', f); if(bad) bad.focus(); return; }
-    const v = id => document.getElementById(id).value.trim();
-    const msg = [
-      `Bonjour ${CABINET.nom}, je souhaite un diagnostic comptable gratuit.`,
-      `Nom : ${v('f-nom')}`, `Téléphone : ${v('f-tel')}`, v('f-mail') && `Email : ${v('f-mail')}`,
-      `Structure : ${v('f-type')}`, `Besoin : ${v('f-besoin')}`, v('f-msg') && `Message : ${v('f-msg')}`
-    ].filter(Boolean).join('\n');
-    const url = waLink(msg);
-    $('#merciWa').href = url;
-    f.classList.add('sent');
-    $('#merci').focus();
-    window.open(url, '_blank', 'noopener');
-  });
-}
 
-applyConfig(); render(); initTabs(); initNav(); initSheet(); initCount(); initPlans(); initForm();
+  /* ---------- 1. config → page ---------- */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    document.querySelectorAll("[data-cfg]").forEach(function (el) { el.textContent = CONFIG[el.dataset.cfg]; });
+    document.title = CONFIG.nom + " | Avocats à Abidjan, Côte d'Ivoire";
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) { ogt.setAttribute("content", CONFIG.nom + ", avocats à Abidjan"); }
+    var wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.messageWhatsApp);
+    ["heroWa", "waFloat", "footWa", "mbWa"].forEach(function (id) { var el = $(id); if (el) { el.href = wa; el.target = "_blank"; el.rel = "noopener"; } });
+    var tel = "tel:" + CONFIG.telephone.replace(/\s/g, "");
+    $("cfgPhone").textContent = CONFIG.telephone; $("cfgPhone").href = tel; $("mbTel").href = tel;
+    $("cfgEmail").textContent = CONFIG.email; $("cfgEmail").href = "mailto:" + CONFIG.email;
+    $("cfgAddress").textContent = CONFIG.adresse;
+    $("cfgHours").textContent = CONFIG.horaires;
+    var d = new Date();
+    var long = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    $("dosDate").textContent = "Abidjan, le " + long;
+    $("dosNum").textContent = d.getFullYear() + "/0412";
+    document.querySelectorAll(".js-date").forEach(function (el) { el.textContent = long; });
+    document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = d.getFullYear(); });
+    /* sceaux : même SVG partout, texte circulaire + sigle */
+    document.querySelectorAll(".js-sceau").forEach(function (el, i) {
+      var id = "arc" + i;
+      el.innerHTML = '<svg viewBox="0 0 200 200" filter="url(#encre)" fill="none" stroke="currentColor">' +
+        '<circle cx="100" cy="100" r="94" stroke-width="3.5"/><circle cx="100" cy="100" r="56" stroke-width="1.5"/>' +
+        '<path id="' + id + '" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0" stroke="none"/>' +
+        '<text font-family="Newsreader,Georgia,serif" font-size="15" font-weight="600" fill="currentColor" stroke="none" letter-spacing="1.5">' +
+        '<textPath href="#' + id + '" textLength="462" lengthAdjust="spacing" startOffset="0">BARREAU DE CÔTE D’IVOIRE — ABIDJAN — </textPath></text>' +
+        '<path d="M100 66v50M82 72h36M82 72l-8 17a8 8 0 0 0 16 0zM118 72l-8 17a8 8 0 0 0 16 0zM88 116h24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<text x="100" y="140" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="19" font-weight="700" fill="currentColor" stroke="none" letter-spacing="2">' + CONFIG.sigle + '</text></svg>';
+    });
+  })();
+
+  /* ---------- 2. nav : lien actif + menu mobile ---------- */
+  (function () {
+    var root = document.documentElement, burger = document.getElementById("burger"), menu = document.getElementById("menu");
+    function set(open) {
+      root.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      if (open && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.fromTo("#menu nav a", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, stagger: .07, ease: "power3.out", delay: .15, overwrite: true });
+      }
+    }
+    burger.addEventListener("click", function () { set(!root.classList.contains("menu-open")); });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); burger.focus(); } });
+    window.matchMedia("(min-width: 861px)").addEventListener("change", function (e) { if (e.matches) { set(false); } });
+    var links = document.querySelectorAll(".nav-links a:not(.nav-cta)");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { links.forEach(function (a) { a.classList.toggle("act", a.getAttribute("href") === "#" + en.target.id); }); }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["accueil", "cabinet", "expertises", "approche", "engagements", "temoignages", "contact"].forEach(function (id) { var s = document.getElementById(id); if (s) { io.observe(s); } });
+    }
+  })();
+
+  /* ---------- 3. accordéons (domaines + FAQ) : un seul ouvert par liste ---------- */
+  (function () {
+    var stack = document.querySelectorAll(".dom-stack img");
+    function setRow(row, open) {
+      var btn = row.querySelector(".dom-btn"), panel = row.querySelector(".dom-p");
+      row.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { panel.removeAttribute("inert"); } else { panel.setAttribute("inert", ""); }
+    }
+    function show(i) { stack.forEach(function (im, k) { im.classList.toggle("on", k === i); }); }
+    document.querySelectorAll(".dlist").forEach(function (list) {
+      var rows = list.querySelectorAll(".dom"), isDom = list.id === "dlist";
+      rows.forEach(function (row, idx) {
+        setRow(row, false);
+        row.querySelector(".dom-btn").addEventListener("click", function () {
+          var willOpen = !row.classList.contains("open");
+          rows.forEach(function (r) { setRow(r, r === row && willOpen); });
+          if (willOpen && isDom) { show(idx); }
+          if (willOpen && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            gsap.fromTo(row.querySelectorAll("li, .dom-in p"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .5, stagger: .07, ease: "power2.out", delay: .1, overwrite: true });
+          }
+          if (window.ScrollTrigger) { setTimeout(function () { ScrollTrigger.refresh(); }, 650); }
+        });
+        var pick = row.querySelector("[data-pick]");
+        if (pick) {
+          pick.addEventListener("click", function () {
+            var sel = document.getElementById("fDomaine");
+            for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].text === row.dataset.dom) { sel.selectedIndex = i; } }
+          });
+        }
+      });
+      if (isDom) { setRow(rows[0], true); }
+    });
+  })();
+
+  /* ---------- 4. formulaire → WhatsApp ---------- */
+  (function () {
+    var form = document.getElementById("rdvForm"), box = document.getElementById("cForm");
+    var map = { fNom: "mNom", fTel: "mTel", fDomaine: "mDomaine", fDesc: "mDesc", fEmail: "mEmail" };
+    function flag(id, bad) {
+      var el = document.getElementById(id), m = document.getElementById(map[id]);
+      if (bad) { el.setAttribute("aria-invalid", "true"); } else { el.removeAttribute("aria-invalid"); }
+      m.hidden = !bad;
+    }
+    Object.keys(map).forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () { flag(id, false); });
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var first = null;
+      ["fNom", "fTel", "fDomaine", "fDesc"].forEach(function (id) {
+        var bad = document.getElementById(id).value.trim() === "";
+        flag(id, bad);
+        if (bad && !first) { first = id; }
+      });
+      var em = document.getElementById("fEmail");
+      var badMail = em.value.trim() !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+      flag("fEmail", badMail);
+      if (badMail && !first) { first = "fEmail"; }
+      if (first) { document.getElementById(first).focus(); return; }
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var msg = "Bonjour, je souhaite prendre rendez-vous pour une consultation juridique.\n\n" +
+        "Nom : " + v("fNom") + "\nTéléphone : " + v("fTel") + "\n" +
+        (v("fEmail") ? "Email : " + v("fEmail") + "\n" : "") +
+        "Domaine : " + v("fDomaine") + "\nSituation : " + v("fDesc") + "\n" +
+        (v("fDispo") ? "Disponibilité : " + v("fDispo") : "");
+      var url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+      document.getElementById("merciWa").href = url;
+      box.classList.add("sent");
+      var merci = document.getElementById("merci");
+      merci.focus();
+      if (window.gsap && window.__slam && !matchMedia("(prefers-reduced-motion: reduce)").matches) { window.__slam(document.getElementById("sceauMerci"), merci, .15); }
+    });
+  })();
+
+  /* ---------- 5. GSAP : une séquence d'ouverture, le reste répond au scroll ---------- */
+  (function () {
+    var root = document.documentElement;
+    if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.classList.remove("pre"); return; }
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    /* le coup de tampon : arrive de haut, s'écrase, la feuille tressaute */
+    window.__slam = function (seal, sheet, delay) {
+      var tl = gsap.timeline({ delay: delay || 0 });
+      tl.fromTo(seal, { opacity: 0, scale: 2.2, rotate: -3 }, { opacity: 1, scale: 1, rotate: -11, duration: .26, ease: "power3.in" });
+      if (sheet) { tl.to(sheet, { y: 4, duration: .06, yoyo: true, repeat: 1, ease: "power1.inOut" }, ">-0.02"); }
+      return tl;
+    };
+
+    var mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", function () {
+      root.classList.add("gsap");
+      var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      var started = false;
+      function start() {
+        if (started) { return; } started = true;
+
+        /* — ouverture : titre en lignes masquées, feuille posée, clauses « tapées », coup de tampon — */
+        var h1 = SplitText.create(".hero h1", { type: "lines", mask: "lines" });
+        var clauses = SplitText.create(".acte .clause", { type: "lines" });
+        root.classList.remove("pre");
+        var tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        tl.from(".hero-photo", { clipPath: "inset(0 0 100% 0)", duration: 1.4, ease: "power4.inOut" }, 0)
+          .from(".hero-photo img", { scale: 1.35, duration: 1.8, ease: "power3.out" }, 0)
+          .from(h1.lines, { yPercent: 110, duration: 1.15, stagger: .1 }, 0.1)
+          .from(".hero-sub, .hero-ctas", { opacity: 0, y: 18, duration: .9, stagger: .12 }, "-=.7")
+          .from(".acte-wrap", { opacity: 0, y: 70, rotate: 4, duration: 1.2 }, "-=0.9")
+          .from(".acte-head, .acte h2, .acte-sign", { opacity: 0, duration: .6, stagger: .1, ease: "power1.out" }, "-=.7")
+          .from(clauses.lines, { opacity: 0, x: -10, duration: .5, stagger: .13, ease: "power2.out" }, "-=.3")
+          .add(window.__slam(document.getElementById("sceauHero"), ".acte", 0), "+=.15");
+        /* l'ouverture tient en un bloc : rien n'est caché si GSAP s'arrête en route */
+        tl.eventCallback("onComplete", function () { h1.revert(); clauses.revert(); });
+        tl.eventCallback("onInterrupt", function () { gsap.set(".sceau", { opacity: 1 }); });
+
+        /* — chiffres : décompte à l'entrée dans l'écran — */
+        document.querySelectorAll(".count").forEach(function (el) {
+          var o = { v: 0 }, t = +el.dataset.target, p = el.dataset.prefix || "", s = el.dataset.suffix || "";
+          ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: function () {
+            gsap.to(o, { v: t, duration: 1.8, ease: "power3.out", onUpdate: function () { el.textContent = p + Math.round(o.v) + s; } });
+          } });
+          el.textContent = p + "0" + s;
+        });
+
+        /* — titres : masque de lignes, restauré en texte natif une fois joué — */
+        gsap.utils.toArray("[data-split]").forEach(function (el) {
+          if (el.closest(".hero")) { return; }
+          var sp = SplitText.create(el, { type: "lines", mask: "lines" });
+          gsap.from(sp.lines, { yPercent: 108, duration: 1.05, stagger: .09, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }, onComplete: function () { sp.revert(); } });
+        });
+
+        /* — le cabinet : le texte se lit au rythme du défilement — */
+        var words = SplitText.create("#cabLead", { type: "words" });
+        gsap.fromTo(words.words, { opacity: .22 }, { opacity: 1, ease: "none", stagger: .12, scrollTrigger: { trigger: "#cabLead", start: "top 82%", end: "bottom 48%", scrub: .6 } });
+
+        /* — photos : parallaxe douce + découverte au passage — */
+        gsap.utils.toArray("[data-par]").forEach(function (box) {
+          var img = box.querySelector("img"), amp = +box.dataset.par || 6;
+          gsap.fromTo(img, { yPercent: -amp }, { yPercent: amp, ease: "none", scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+        gsap.from(".cab-photo", { clipPath: "inset(100% 0 0 0)", duration: 1.3, ease: "power4.inOut", scrollTrigger: { trigger: ".cab-photo", start: "top 85%", once: true } });
+        gsap.from(".dom-stack", { clipPath: "inset(0 0 100% 0)", duration: 1.2, ease: "power4.inOut", scrollTrigger: { trigger: ".dom-stack", start: "top 90%", once: true } });
+        gsap.from(".att-grid .av", { scale: .6, opacity: 0, duration: .7, stagger: .12, ease: "back.out(1.6)", scrollTrigger: { trigger: ".att-grid", start: "top 80%", once: true } });
+
+        /* — domaines : les filets se tirent — */
+        gsap.from(".dom", { "--l": 0, duration: 1.1, stagger: .08, ease: "power3.inOut", scrollTrigger: { trigger: "#dlist", start: "top 85%", once: true } });
+
+        /* — procédure : la ligne avance, chaque étape s'allume à son passage — */
+        var fill = document.getElementById("procFill");
+        var mq = gsap.matchMedia();
+        mq.add("(min-width: 1001px)", function () {
+          gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: "#proc", start: "top 75%", end: "bottom 60%", scrub: .5 } });
+        });
+        mq.add("(max-width: 1000px)", function () {
+          gsap.fromTo(fill, { scaleY: 0, scaleX: 1 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#proc", start: "top 70%", end: "bottom 65%", scrub: .5 } });
+        });
+        document.querySelectorAll(".step").forEach(function (st) {
+          ScrollTrigger.create({ trigger: st, start: "top 72%", onEnter: function () { st.classList.add("on"); }, onLeaveBack: function () { st.classList.remove("on"); } });
+        });
+
+        /* — charte : signée et tamponnée à l'arrivée — */
+        var seal2 = document.getElementById("sceauCharte");
+        gsap.set(seal2, { opacity: 0 });
+        ScrollTrigger.create({ trigger: ".charte-foot", start: "top 85%", once: true, onEnter: function () { window.__slam(seal2, ".charte", .25); } });
+
+        ScrollTrigger.refresh();
+      }
+      ready.then(start);
+      setTimeout(start, 1800);
+      return function () { root.classList.remove("pre"); };
+    });
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  })();
 </script>
 </body>
 </html>

@@ -447,6 +447,7 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `brou-gaston` | https://brou-gaston.kamfal.workers.dev | compta — nouveau `template-compta.html`, **déployé sur Cloudflare** — nom « Cabinet Brou Gaston », coordonnées placeholder, pas encore pushé sur GitHub (403) |
 | `caliel-consulting-international` | https://caliel-consulting-international.kamfal.workers.dev | compta — nouveau `template-compta.html` (« cahier de comptabilité »), **déployé sur Cloudflare** — coordonnées placeholder, pas encore pushé sur GitHub (403) |
 | `juridique-demo` | https://juridique-demo.kamfal.workers.dev | juridique — démo du nouveau `template-juridique.html` (« L'acte », GSAP + photos), **déployée sur Cloudflare**, pas un prospect réel, coordonnées placeholder |
+| `bleoue-aka` | https://bleoue-aka.kamfal.workers.dev | juridique — nouveau `template-juridique.html` (« L'acte »), **déployé sur Cloudflare** — nom « Cabinet BLEOUE AKA », coordonnées placeholder (WhatsApp/tél/email à fournir) |
 
 ## Vercel config
 
