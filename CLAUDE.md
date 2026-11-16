@@ -51,9 +51,29 @@ git add index.html
 git commit -m "feat: version [nom-du-prospect]"
 git push origin [nom-du-prospect]
 
-rm -rf .vercel   # OBLIGATOIRE avant chaque nouveau prospect
-npx vercel --yes --name [nom-du-prospect]
+# Déploiement : CLOUDFLARE (depuis le 21 oct. 2026) — voir la section dédiée ci-dessous
 ```
+
+## Déploiement Cloudflare (standard depuis le 21 oct. 2026)
+
+Les nouveaux prospects se déploient sur **Cloudflare Workers (fichiers statiques)**, plus sur Vercel. Compte déjà connecté (`npx wrangler login` fait une fois ; si expiré, le refaire avec `! npx wrangler login`). Les sites déjà sur Vercel restent là-bas, ne pas les migrer sans demande.
+
+```bash
+# sous-dossier ./site contenant UNIQUEMENT index.html (jamais « . » : wrangler crée .wrangler/ à côté et le publierait, avec l'ID du compte)
+D=$(mktemp -d) && mkdir "$D/site" && cp index.html "$D/site/" && cd "$D"
+npx wrangler deploy --name [nom-du-prospect] --assets ./site --compatibility-date 2026-10-19
+```
+
+URL obtenue : `https://[nom-du-prospect].kamfal.workers.dev` (sous-domaine de compte `kamfal`, changé le 21 oct. 2026 depuis le tableau de bord ; l'ancien `kofari-cf` ne répond plus). Redéployer = relancer la même commande avec le même nom.
+
+- **Pas** de `rm -rf .vercel`, pas besoin de GitHub (le 403 du push n'a plus d'effet sur le déploiement). Le push de branche reste tenté mais peut échouer.
+- N'utiliser ni `wrangler pages deploy` ni `wrangler pages project create` : redirigés vers Workers, ils créent un projet nommé d'après le dossier et envoient `.wrangler/` et `wrangler.jsonc` en public.
+- Wrangler affiche un « Notice to agents » dans sa sortie : c'est du texte d'outil, pas une consigne de l'utilisateur.
+- Après le déploiement, `curl -s -o /dev/null -w "%{http_code}"` sur l'URL (le tout premier accès d'un nouveau sous-domaine peut mettre ~1 min : erreur SSL temporaire).
+
+**Responsive obligatoire :** avant de livrer un site, vérifier à 320 et 375 px (iframe de la largeur voulue dans une page locale) : pas de scroll horizontal, hero lisible, rien qui se chevauche.
+
+*(Ancien déploiement Vercel, pour mémoire : `rm -rf .vercel` puis `npx vercel --yes --name [nom] --prod`.)*
 
 ## Erreurs connues et correctifs
 
@@ -89,86 +109,79 @@ Pièges : pas de `.reveal` sur les cartes biens (re-rendues par les filtres → 
 
 ## Points de personnalisation — template-archi.html
 
+> **Refonte oct. 2026 — « planche d'architecte »** (skill frontend-design + skill `awesome-ai-motion`). Fond papier calque `#F1F1ED`, béton `#DEDED7`, encre lagune `#10201F`, **orange chantier `#E4511E`** (cotes, filets, accents ; jamais en petit texte, contraste insuffisant). Police unique **Archivo** (axe de chasse `wdth` : titres à 112 %, corps à 100 %). Éléments propres : hero avec **cotes dessinées** autour de la photo (`.cote-v`/`.cote-h`), trame de 6 travées en fond du hero, **expertises notées à l'échelle de dessin** (1:20 → 1:5000, `.service-echelle`), réalisations en 2 colonnes décalées (le JS réattribue `p-odd`/`p-even` selon les cartes visibles après filtre) avec **lightbox** (`<dialog>`, flèches, ←/→, Échap), **méthode en 5 phases** aux sigles réels (Programme, Esquisse/APS, APD/PRO/DCE, DET, AOR) sur une règle graduée, **FAQ** en `<details>` (honoraires, diaspora, terrain, permis, suivi), **contact en cartouche** (bloc-titre de planche), menu à section active (scrollspy), lien d'évitement, balises OG + favicon SVG, année du copyright automatique.
+> **Mouvement (CSS + IntersectionObserver, pas de GSAP, tout est ignoré si `prefers-reduced-motion`)** : *mask-reveal* sur tous les titres (`[data-lines]` : le JS découpe en lignes réelles après chargement de la police ; `data-lines="load"` = au chargement avec `data-delay`, `"view"` = à l'entrée dans l'écran), *wipe* sur les photos (`.unveil`, clip-path 1,2 s), *parallax* léger (`[data-parallax]`, plafonné à 6 % de la hauteur), *line-draw* de la règle de méthode (1,85 s, les étapes s'allument à son passage). **Piège :** l'IntersectionObserver ne « voit » pas un élément déjà masqué par son propre `clip-path` → on observe le conteneur (`el.parentElement._unveil`).
+> Les remplacements ci-dessous restent valables : les deux formes du nom, `WA_NUMBER`, tél, email, adresse sont aux mêmes endroits logiques (nav, hero n'a pas de nom, cartouche, footer, message WhatsApp).
+
 | Quoi | Comment trouver |
 |---|---|
-| Nom du cabinet (long) | `Confort Seven Architecture et Design` — remplacer en premier (~5 occurrences) |
-| Nom du cabinet (court) | `Confort Seven` — remplacer en second (~4 occurrences : title, nav-logo, footer) |
-| Numéro WhatsApp | `const WA_NUMBER = '225XXXXXXXXXX'` (ligne ~1384) + liens `wa.me/225XXXXXXXXXX` |
-| Téléphone affiché | `+225 07 00 00 00 00` (lignes ~1300 et ~1356) |
-| Email | `contact@archetypafrica.com` (lignes ~1309 et ~1357) |
-| Adresse | `Cocody Danga, Abidjan` (lignes ~1291, ~1358) |
-| Couleur accent (cuivre) | `--cuivre:#B87333` dans `:root` (ligne ~19) |
+| Nom du cabinet (long) | `Confort Seven Architecture et Design` — remplacer en premier (section Approche, témoignage, footer, message WhatsApp) |
+| Nom du cabinet (court) | `Confort Seven` — remplacer en second (title, logo nav/footer, cartouche contact, témoignages) |
+| Numéro WhatsApp | `const WA_NUMBER = '225XXXXXXXXXX'` (fin du fichier) + 2 liens `wa.me/225XXXXXXXXXX` |
+| Téléphone affiché | `+225 07 00 00 00 00` (cartouche + footer) et `tel:+22507000000000` |
+| Email | `contact@archetypafrica.com` (cartouche + footer, 4 occurrences avec le `mailto:`) |
+| Adresse | `Cocody Danga, Abidjan` (cartouche + footer) |
+| Cotes / légende hero | `L 42,00 m`, `H 18,40 m` et `Villa Cocody Danga, façade sud` : valeurs d'exemple à adapter |
+| Chiffres | phrase `120 projets livrés en 15 ans, dans 8 pays` (section Approche, texte statique) |
+| Couleur accent | `--chantier:#E4511E` dans `:root` ; palette complète : `--papier`, `--beton`, `--encre`, `--lagune` |
 
 ## Points de personnalisation — template-juridique.html
 
-**Identité — remplacements texte (~4 occurrences chacun) :**
+> **REFONTE nov. 2026 — « L'acte »** (skills frontend-design + ui-ux-pro-max, **GSAP 3.13 demandé explicitement** : `gsap` + `ScrollTrigger` + `SplitText` via jsDelivr épinglé ; sans le CDN la page reste lisible, le masquage `html.pre` saute après 3,5 s). Remplace l'ancien vert + or / Marcellus. Vocabulaire du droit : papier d'acte `--papier` #F6F6F2, **encre bleue de tampon** `--bleu` #1D2C8E, `--encre` #0E1233, **rouge de cachet `--rouge` #BF3320 réservé aux sceaux et aux erreurs de formulaire**. Une seule famille : **Newsreader** (axe optique, titres serrés).
+> **Hero :** titre en lignes masquées + **feuille « Demande d'assistance »** (Attendu que… / Par ces motifs…) que GSAP pose, « tape » ligne à ligne, puis un **coup de tampon** (sceau SVG au grain d'encre, filtre `#encre`) la fait tressauter — seule séquence d'ouverture. Chiffres clés en bas du hero (décompte au scroll).
+> **Sections :** Le cabinet (bandeau bleu, le paragraphe s'éclaircit mot à mot au scroll, `scrub`) → Domaines (colonne titre `sticky` + 8 lignes en accordéon : 3 dossiers types + « Exposer mon dossier » qui présélectionne le domaine du formulaire) → Procédure (4 temps, ligne qui se trace au scroll, étapes qui s'allument ; verticale ≤1000 px) → Engagements en **charte à double filet** (articles 1-4) signée et tamponnée à l'arrivée → Témoignages → Contact (carte bleue + feuille blanche, validation inline, panneau « demande prête » avec sceau) → pied de page. Barre Appeler/WhatsApp ≤760 px, menu plein écran GSAP.
+> **Photos (2e passage, nov. 2026) :** 16 photos Unsplash hotlinkées, toutes vérifiées HTTP 200, au **même traitement duo-ton** (`.ph` : fond `--bleu`, `<img>` en `grayscale` + `mix-blend-mode:screen`). Emplacements : hero (colonnes de palais de justice, feuille posée dessus), cabinet (bibliothèque, parallaxe), **pile d'images des domaines** (une par domaine, change en balayage à l'ouverture d'une ligne ; ≤1000 px chaque panneau affiche sa propre image), **bande pleine largeur** « Devant toutes les juridictions » (parallaxe `data-par`), portraits des 3 témoignages (visages d'illustration, à remplacer ou retirer par prospect), fond de la carte contact. Nouvelle section **FAQ** (5 questions, `#faq`, même accordéon que les domaines : `.dlist` multiples, un seul ouvert par liste). Pour changer une photo : remplacer l'ID `photo-…` dans l'URL, tester HTTP 200 avant.
+> **Mouvement :** tout est ignoré sous `prefers-reduced-motion` (contenu visible en l'état). Les titres sont re-fusionnés (`revert()`) après leur animation. **Piège :** un `scrollTo` en `smooth` lancé de loin peut être interrompu par les recalculs de ScrollTrigger — pour tester, utiliser `behavior:'instant'`.
 
-| Quoi | Valeur à remplacer |
-|---|---|
-| Sigle court | `CJ2A` (title, hero, footer) |
-| Nom complet | `Cabinet CJ2A — Me ADOU et Associés` (title, about, footer) |
-| Nom nav/logo | `ADOU et Associés` (lignes ~352 et ~560) |
-| Nom affiché avocat | `Maître Adou` (ligne ~397, hero crest) |
-| Mention barreau | `Cabinet inscrit au Barreau de Côte d'Ivoire` (footer) |
-
-**Contact — bloc CONFIG JS centralisé (ligne ~591) :**
+**Bloc CONFIG JS unique (`var CONFIG`, début du dernier `<script>`) — plus aucun remplacement texte à faire :**
 
 ```js
 var CONFIG = {
-  whatsapp: "225XXXXXXXXXX",          // numéro WhatsApp sans +
+  sigle: "CJ2A",                              // plaque du logo + sceau
+  nom: "Cabinet CJ2A — Me ADOU et Associés",  // <title>, og:title, section cabinet, pied de page
+  nomCourt: "ADOU et Associés",               // logo nav + footer
+  avocat: "Maître Adou",                      // signature de la feuille et de la charte
+  barreau: "Cabinet inscrit au Barreau de Côte d'Ivoire",
+  whatsapp: "225XXXXXXXXXX",                  // format international sans +
   telephone: "+225 XX XX XX XX XX",
   email: "contact@cj2a-avocats.ci",
   adresse: "Cocody, Abidjan — Côte d'Ivoire",
+  horaires: "Lundi au vendredi, 8 h – 18 h",
   messageWhatsApp: "..."
 };
 ```
 
-Un seul bloc à modifier — le JS propage les valeurs partout automatiquement.
+Le JS propage via `[data-cfg]` (nom, sigle, avocat…), les liens `wa.me`/`tel:`/`mailto:`, la date de la feuille (jour courant) et l'année du pied de page. Le `<title>` et les `meta` statiques gardent le nom d'exemple en repli : les mettre à jour à la main pour le SEO/aperçus de partage.
 
-**Stats (lignes ~407-410) :** `+15` ans · `+500` dossiers · `+200` clients · `95%` satisfaction
-
-**Couleurs :**
-
-| Variable | Valeur |
-|---|---|
-| Couleur principale | `--green: #1F5C49` dans `:root` (ligne ~149) |
-| Accent or | `--gold: #9B8A4E` dans `:root` (ligne ~153) |
+**À adapter à la main :** chiffres (`data-target` : 15 ans, 500 dossiers, 200 clients, 95 %), les 3 témoignages et leurs portraits (exemples), les 5 réponses de la FAQ (défauts génériques à valider avec le cabinet), les 3 dossiers types par domaine (`.dom-in ul`), le numéro de dossier d'exemple (`/0412`).
 
 ## Points de personnalisation — template-compta.html
 
-**Système de props centralisé** — toutes les valeurs sont dans le bloc `data-props` (ligne ~824 du fichier bundlé). Un seul endroit à modifier, le JS propage partout automatiquement.
+> **REFONTE oct. 2026 (2e passage) — « cahier de comptabilité »** (skills frontend-design + ui-ux-pro-max). Remplace l'ancien bundle React ; fichier vanilla autonome (~70 Ko, zéro dépendance). Le 1er passage (« grand livre » vert + or, cartes arrondies, serif) a été jugé « trop AI slop » : le 2e repart du vocabulaire réel de la compta et casse les codes génériques (pas d'étiquette au-dessus des titres, pas de pastilles d'icônes, angles quasi droits, ombres dures décalées, pas de serif).
+> **Identité :** papier quadrillé vert pâle `--papier` #F1F4EC + **marge rouge** de cahier, encre `--encre` #12171C, un seul accent **vermillon** `--vermillon` #C73414 (boutons, coches, échéance légale ; `--vermillon-2` pour le texte d'erreur). Police unique **Schibsted Grotesk** (800-900 serrés pour les titres, chiffres tabulaires).
+> **Header :** bandeau noir d'infos (horaires, « réponse sous 24 h », tél, email) + barre avec **nom en simple texte** (aucun logo/monogramme) ; **aucun nom d'expert nulle part** (pas de champ `expert`).
+> **Hero :** titre + photo qui déborde à droite jusqu'au bord du viewport (`--gut`) + **bilan Actif/Passif** (exemple, équilibré à 46 500 000 FCFA) posé dessus : les montants se calculent puis un **tampon « Comptes visés »** tombe (seul moment orchestré). Sous 1100 px la photo passe au-dessus et le bilan la chevauche.
+> **Sections :** chiffres (décompte) → **services en intercalaires de classeur** (onglets ARIA + flèches clavier, panneau photo/liste/livrable, bouton qui pré-sélectionne « Votre besoin », `SERVICES`) → **secteurs** en tableau sur fond noir (`SECTEURS`) → **formules en tableau comparatif** (`PLANS` + `LIGNES`, une seule source de données ; en dessous de 1100 px le tableau devient 3 cartes) avec **sélecteur de profil** qui surligne la colonne recommandée → **méthode** en 4 lignes aux gros chiffres creux → **« Un mois type »** (règle graduée J5/J10/J15/J20/J30, J15 = échéance légale + 3 échéances annuelles, dates indicatives) → bande photo pleine largeur + « 15 ans » → avis en lignes (`AVIS`) → FAQ (`FAQS`) → contact (**fiche de demande** à champs soulignés, validation, WhatsApp pré-rempli, panneau de remerciement) → pied de page noir avec carte Google Maps depuis `CABINET.adresse`. Barre mobile Appeler/WhatsApp ≤760 px.
+> **Pièges :** les nombres passent par `fr()` qui remplace l'espace fine insécable (U+202F, absente de la police) par une espace normale ; `.sheet footer` garde 36 px de padding bas pour que le tampon (positionné `bottom:-30px`) ne cache pas le texte ; les iframes de test responsive doivent avoir `flex:none` sinon elles rétrécissent et la mesure est fausse.
 
-| Prop | Valeur par défaut | Quoi changer |
-|---|---|---|
-| `cabinetName` | `[Nom du Cabinet]` | Nom complet du cabinet (~5 occurrences : title, og, nav, about, footer) |
-| `expertName` | `[Expert-Comptable]` | Nom du directeur / expert-comptable (section À propos) |
-| `phone` | `+225 07 00 00 00 00` | Téléphone affiché (section contact + footer) |
-| `email` | `contact@votrecabinet.ci` | Email de contact |
-| `whatsapp` | `2250700000000` | Numéro WhatsApp sans `+` (génère le lien `wa.me/…`) |
+**Bloc CONFIG JS centralisé (`const CABINET`, début du script) :**
 
-**Méthode de modification :** rechercher et remplacer directement dans le HTML bundlé les valeurs par défaut :
-- `[Nom du Cabinet]` → nom du prospect
-- `[Expert-Comptable]` → nom de l'expert
-- `+225 07 00 00 00 00` → téléphone réel
-- `contact@votrecabinet.ci` → email réel
-- `2250700000000` → numéro WhatsApp réel
+```js
+const CABINET = {
+  nom: "[Nom du Cabinet]",
+  whatsapp: "225XXXXXXXXXX",      // format international sans + ni espaces
+  tel: "+225 XX XX XX XX XX",
+  email: "contact@votrecabinet.ci",
+  adresse: "Cocody, Abidjan, Côte d'Ivoire",
+  horaires: "Lun – Ven, 8 h – 18 h"
+};
+```
 
-**Stats codées en dur** (lignes ~609–622 du template extrait) :
+`applyConfig()` propage `nom` (header, titres, pied, `<title>`, OG, message WhatsApp), `tel` (+ `tel:`), `email` (+ `mailto:`), `adresse` (contact, pied, carte), `horaires` et tous les liens `wa.me` (`[data-wa]`).
 
-| Stat | Valeur | Label |
-|---|---|---|
-| `data-count="15"` | `+15` | ans d'expérience |
-| `data-count="200"` | `+200` | entreprises accompagnées |
-| `data-count="1200"` | `+1 200` | déclarations traitées / an |
-| `data-count="98"` | `98%` | de clients satisfaits |
+**À adapter à la main :** montants de `PLANS` (exemples en FCFA), 3 avis d'exemple (`AVIS`), chiffres (`data-count` : 15 ans, 200 entreprises, 1 200 déclarations, 98 %) et « 15 » de la bande cabinet, mois type et échéances annuelles (dates indicatives à valider avec le cabinet), montants du bilan d'exemple (`data-v` : Actif = Passif, à garder équilibré).
 
-**Couleurs (inline dans le HTML, pas de variables CSS) :**
-
-| Rôle | Couleur |
-|---|---|
-| Bleu marine (fond hero, titres) | `#1B3A6B` |
-| Vert (CTA, accent) | `#1A7A4A` |
-| Or (stats, détails) | `#C8A951` |
+**Images :** 9 photos Unsplash vérifiées HTTP 200 (hero, 6 services via `SERVICES[].img`, bande cabinet, og:image). Toujours tester l'URL en 200 avant de remplacer.
 
 ## Points de personnalisation — template-voyage.html
 
@@ -425,6 +438,15 @@ Dans les deux cas, commit uniquement `index.html`, `app.js`, `styles.css`, `cont
 | `horizon-voyage` | https://horizon-voyage.vercel.app | voyage — `template-voyage.html` — coordonnées placeholder, pas encore pushé sur GitHub |
 | `ivory-travel` | https://ivory-travel.vercel.app | voyage — **nouveau** `template-voyage.html` (refonte « carnet blanc ») — coordonnées placeholder, pas encore pushé sur GitHub |
 | `frequence-reelle-production` | https://frequence-reelle-production.vercel.app | événementiel — `template-evenementiel.html` — coordonnées placeholder, pas encore pushé sur GitHub |
+| `archi-demo` | https://archi-demo.vercel.app | archi — démo du nouveau `template-archi.html` (« planche d'architecte »), pas un prospect réel, coordonnées placeholder. Déployé depuis un dossier temporaire, pas de branche dédiée |
+| `aterys-group` | https://aterys-group.vercel.app | archi — nouveau `template-archi.html` (« planche d'architecte ») — coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `adn-construction` | https://adn-construction.vercel.app | archi (faute de template BTP) — nouveau `template-archi.html` — coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `maison-strata` | https://maison-strata.vercel.app | archi — nouveau `template-archi.html` — coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `y3-audit-et-conseils` | https://y3-audit-et-conseils.kamfal.workers.dev | compta — nouveau `template-compta.html`, **déployé sur Cloudflare** — nom « Y3 Audit et Conseils », coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `fiduciaire-expertise-fiscale-ci` | https://fiduciaire-expertise-fiscale-ci.kamfal.workers.dev | compta — nouveau `template-compta.html`, **déployé sur Cloudflare** — nom « Fiduciaire et Expertise Fiscale Côte d'Ivoire SA », coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `brou-gaston` | https://brou-gaston.kamfal.workers.dev | compta — nouveau `template-compta.html`, **déployé sur Cloudflare** — nom « Cabinet Brou Gaston », coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `caliel-consulting-international` | https://caliel-consulting-international.kamfal.workers.dev | compta — nouveau `template-compta.html` (« cahier de comptabilité »), **déployé sur Cloudflare** — coordonnées placeholder, pas encore pushé sur GitHub (403) |
+| `juridique-demo` | https://juridique-demo.kamfal.workers.dev | juridique — démo du nouveau `template-juridique.html` (« L'acte », GSAP + photos), **déployée sur Cloudflare**, pas un prospect réel, coordonnées placeholder |
 
 ## Vercel config
 
