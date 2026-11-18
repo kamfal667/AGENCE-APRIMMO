@@ -75,6 +75,9 @@ button{font:inherit;color:inherit}
 @media(min-width:1000px){.lift{right:18px;top:50%;transform:translateY(-50%);flex-direction:column;width:70px;padding:10px 8px;gap:8px}.lift .sep{width:30px;height:2px;background:#ffffff33}}
 @media(max-width:999px){.lift{left:8px;right:8px;bottom:8px;height:62px;justify-content:space-between;gap:2px}.lift .sep{display:none}}
 @media(max-width:430px){.lift-d{display:none}}
+.lift{transition:transform .45s cubic-bezier(.6,.05,.25,1),opacity .35s,visibility 0s}
+.lift.cache{opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.6,.05,.25,1),opacity .35s,visibility 0s .45s;transform:translate(130%,-50%)}
+@media(max-width:999px){.lift.cache{transform:translateY(140%)}}
 
 /* hall */
 .hall{background-color:var(--aqua);background-image:linear-gradient(#ffffff80 2px,transparent 2px),linear-gradient(90deg,#ffffff80 2px,transparent 2px);background-size:52px 52px}
@@ -94,38 +97,34 @@ button{font:inherit;color:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #1830C477}70%{box-shadow:0 0 0 8px #1830C400}100%{box-shadow:0 0 0 0 #1830C400}}
 .note-notes{margin-top:18px;font-size:14px;color:var(--mut);font-weight:500}
 
-/* coupe interactive */
-.coupe{width:min(100%,470px);margin-inline:auto}
-@media(min-width:1000px){.coupe{margin-right:0}}
-.enseigne{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--encre);color:var(--jaune);border-radius:10px 10px 0 0;padding:10px 16px;font:400 18px 'Instrument Serif',Georgia,serif}
-.enseigne span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.enseigne span:last-child{color:#fff;font:500 13px 'Instrument Sans',sans-serif;white-space:nowrap}
-.niveaux{position:relative;border:3px solid var(--encre);border-bottom:0;background:var(--blanc)}
-.niv{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;align-items:stretch;width:100%;height:var(--h);border:0;border-bottom:3px solid var(--encre);background:var(--blanc);text-align:left;cursor:pointer;padding:0;position:relative}
-.niv .n{display:grid;place-items:center;background:var(--encre);color:#fff;font:400 28px 'Instrument Serif',Georgia,serif;transition:background .2s,color .2s}
-.niv .l{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0;position:relative;transition:background .2s}
-.niv .l b{font:400 21px/1.1 'Instrument Serif',Georgia,serif}
-.niv .l small{font-size:12.5px;color:var(--mut);line-height:1.2;margin-top:3px}
-.niv .l::after{content:"";position:absolute;right:8px;top:50%;width:62px;height:20px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--aqua) 0 12px,transparent 12px 20px)}
-@media(max-width:520px){.niv .l::after{display:none}.niv .l small{display:none}}
-.niv .s{background:repeating-linear-gradient(180deg,#0A125014 0 3px,transparent 3px 8px);border-left:3px solid var(--encre)}
-.niv:hover .l{background:var(--aqua-2)}
-.niv[aria-pressed="true"] .l{background:var(--aqua)}
-.niv[aria-pressed="true"] .n{background:var(--jaune);color:var(--encre)}
-.cab{position:absolute;right:0;top:calc(var(--i,4) * var(--h));width:64px;height:calc(var(--h) - 3px);background:#16205f;border-left:3px solid var(--encre);display:flex;transition:top .75s cubic-bezier(.6,.05,.25,1);pointer-events:none;z-index:2;overflow:hidden}
-.cab i{position:relative;flex:1;background:var(--jaune);border:2px solid var(--encre);transition:transform .45s}
-.cab.open i:first-child{transform:translateX(-92%)}
-.cab.open i:last-child{transform:translateX(92%)}
-.sol{height:14px;background:var(--encre);border-radius:0 0 8px 8px}
-.detail{margin-top:16px;background:var(--blanc);border:3px solid var(--encre);border-radius:14px;overflow:hidden}
-.media{position:relative;aspect-ratio:16/9;background:var(--encre)}
+/* cabine : la vidéo EST l'ascenseur */
+.lien-ligne{font-weight:600;text-underline-offset:5px;align-self:center;padding:10px 4px}
+.cabine{position:relative;width:min(100%,470px);margin-inline:auto;aspect-ratio:4/5;border:3px solid var(--encre);border-radius:20px;overflow:hidden;background:var(--encre);color:#fff}
+@media(min-width:1000px){.cabine{margin-right:0}}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media{position:absolute;inset:0}
 .media video{opacity:0;transition:opacity .6s}
 .media video.on{opacity:1}
-.detail .cap{padding:14px 16px 16px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
-.detail p{font-size:14.5px;line-height:1.4;flex:1 1 220px}
-.detail .btn{min-height:44px;padding:0 18px;font-size:14px}
-.hint{text-align:center;font-size:13px;color:var(--mut);margin-top:12px;font-weight:500}
+.cabine::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0A1250B3 0,#0A125000 22%,#0A125000 48%,#0A1250F2 100%)}
+.porte-g,.porte-d{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:repeating-linear-gradient(90deg,#ffffff14 0 2px,transparent 2px 7px),linear-gradient(90deg,#1830C4,#2441E0 60%,#1830C4);transition:transform .65s cubic-bezier(.6,.05,.25,1)}
+.porte-g{left:0;transform:translateX(-101%);border-right:3px solid var(--encre)}
+.porte-d{right:0;transform:translateX(101%);border-left:3px solid var(--encre)}
+.cabine.ferme .porte-g,.cabine.ferme .porte-d{transform:none}
+.cabine-haut{position:absolute;z-index:3;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:12px}
+.cabine-haut b{display:grid;place-items:center;min-width:46px;height:46px;padding:0 8px;background:#000;border-radius:10px;color:var(--jaune);font:400 34px 'Instrument Serif',Georgia,serif}
+.cabine-haut span{font-size:15px;font-weight:600;text-shadow:0 1px 8px #0008}
+.cabine-haut #clock{margin-left:auto;font-weight:500;font-size:13.5px;white-space:nowrap}
+.cabine-pan{position:absolute;z-index:3;right:14px;top:50%;transform:translateY(-58%);display:flex;flex-direction:column;gap:8px;background:var(--encre);padding:8px;border-radius:16px}
+.cabine-pan button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:400 24px 'Instrument Serif',Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,color .15s}
+.cabine-pan button:hover{background:#ffffff22}
+.cabine-pan button[aria-pressed="true"]{background:var(--jaune);color:var(--encre);border-color:var(--jaune)}
+.cabine-pan .pause{border-style:dashed;margin-top:4px}
+.cabine-pan .pause svg{width:16px;height:16px}
+.cabine-bas{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cabine-bas p{font:400 25px/1.15 'Instrument Serif',Georgia,serif;max-width:calc(100% - 74px);text-shadow:0 1px 10px #0008}
+.cabine-bas .btn{min-height:44px;padding:0 20px;font-size:14px}
+@media(max-width:520px){.cabine-bas p{font-size:21px}}
+@media(max-width:700px){.cabine-pan{flex-direction:row;top:70px;right:auto;left:14px;transform:none;gap:4px;padding:6px;border-radius:14px}.cabine-pan button{width:38px;height:38px;font-size:21px}.cabine-pan .pause{margin:0}.cabine-bas p{max-width:100%}}
 
 /* fiche d'arrivée */
 .fiche-grid{display:grid;gap:44px;align-items:center}.fiche-grid>*,.affaires-grid>*,.rec-grid>*,.hall-grid>*,.champs>*{min-width:0}
@@ -359,17 +358,15 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
         <p class="lead">Boutique-hôtel 4 étoiles à Cocody : des chambres calmes, des séminaires qui ne coupent jamais et un rooftop ouvert chaque soir.</p>
         <div class="hall-cta">
           <a class="btn" href="#fiche" data-go="#fiche">Réserver une chambre</a>
-          <a class="btn btn--ligne" id="waHero" href="#" target="_blank" rel="noopener">Écrire à la réception</a>
+          <a class="lien-ligne" id="waHero" href="#" target="_blank" rel="noopener">Écrire à la réception</a>
         </div>
-        <ul class="live" id="live" aria-label="L'hôtel en ce moment"></ul>
-        <p class="note-notes">4,7/5 sur Google · 4,5/5 sur Tripadvisor (notes d'exemple à remplacer)</p>
       </div>
-      <div class="coupe" role="group" aria-label="Coupe de l'hôtel : choisissez un étage">
-        <div class="enseigne"><span data-h="nom">[Nom de l'Hôtel]</span><span id="clock" aria-label="Heure à Abidjan"></span></div>
-        <div class="niveaux" id="niveaux"></div>
-        <div class="sol"></div>
-        <div class="detail" id="detail" aria-live="polite"></div>
-        <p class="hint">Touchez un étage pour y envoyer l'ascenseur.</p>
+      <div class="cabine" id="cabine" role="group" aria-label="Visite de l'hôtel en ascenseur">
+        <div class="media" id="cabVue"></div>
+        <i class="porte-g" aria-hidden="true"></i><i class="porte-d" aria-hidden="true"></i>
+        <div class="cabine-haut"><b id="cabEtage">R</b><span id="cabNom">Réception</span><span id="clock" aria-label="Heure à Abidjan"></span></div>
+        <div class="cabine-pan" id="cabPan"></div>
+        <div class="cabine-bas"><p id="cabTxt"></p><a class="btn" id="cabGo" href="#fiche" data-go="#fiche">Réserver</a></div>
       </div>
     </div>
   </div>
@@ -386,6 +383,8 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Annulation gratuite jusqu'à 48 h avant l'arrivée (tarif flexible).</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Facture au nom de votre société sur demande.</li>
       </ul>
+      <ul class="live" id="live" aria-label="L'hôtel en ce moment"></ul>
+      <p class="note-notes">4,7/5 sur Google · 4,5/5 sur Tripadvisor (notes d'exemple à remplacer)</p>
       <div class="cur" role="group" aria-label="Devise d'affichage" id="cur">
         <button type="button" data-cur="FCFA" aria-pressed="true">FCFA</button>
         <button type="button" data-cur="EUR" aria-pressed="false">EUR</button>
@@ -669,8 +668,6 @@ function applyConfig(){
 
 /* ============ RENDU ============ */
 function render(){
-  $("#niveaux").innerHTML = niveaux.map((n,i)=>`<button type="button" class="niv" data-i="${i}" aria-pressed="false" aria-label="Étage ${esc(n.k)}, ${esc(n.nom)}"><span class="n">${esc(n.k)}</span><span class="l"><b>${esc(n.nom)}</b><small>${esc(n.sub)}</small></span><span class="s"></span></button>`).join("")
-    + `<div class="cab" id="cab" style="--i:4" aria-hidden="true"><i></i><i></i></div>`;
   $("#couloir").innerHTML = chambres.map(c=>`
     <article class="porte" data-key="${c.key}">
       <div class="porte-n" aria-hidden="true">${c.num}</div>
@@ -718,22 +715,37 @@ function refresh(){
 }
 function swingTag(){ if(!hasG||reduced) return; gsap.fromTo("#tag",{rotation:-16},{rotation:0,duration:1.2,ease:"elastic.out(1,.3)"}); }
 
-/* ============ COUPE (objet signature) ============ */
-function bindCoupe(){
-  const rows=$$(".niv"), cab=$("#cab");
-  let cur=-1, t;
-  function pick(i, anim){
-    if(i===cur) return; cur=i;
-    rows.forEach((r,k)=>r.setAttribute("aria-pressed", k===i));
+/* ============ CABINE (objet signature) : la vidéo est l'ascenseur ============ */
+function bindCabine(){
+  const cab=$("#cabine"), vue=$("#cabVue"), pan=$("#cabPan");
+  const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  pan.innerHTML = niveaux.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Étage ${esc(n.k)}, ${esc(n.nom)}" aria-pressed="false">${esc(n.k)}</button>`).join("")
+    + (reduced?"":`<button type="button" class="pause" aria-label="Arrêter la visite automatique" aria-pressed="false">${PAUSE}</button>`);
+  const montee=[4,3,2,1,0];                    // R, 1, 2, 3, T : la cabine monte puis redescend au hall
+  let cur=-1, timer=null, busy=false, voulue=true;
+  function show(i){
     const n=niveaux[i];
-    clearTimeout(t); cab.classList.remove("open");
-    cab.style.setProperty("--i", i);
-    t=setTimeout(()=>cab.classList.add("open"), anim&&!reduced?780:0);
-    $("#detail").innerHTML = `<div class="media"><img src="${im(n.img,700)}" alt="" width="700" height="394">${n.vid?`<video muted loop playsinline preload="none" aria-hidden="true"></video>`:""}</div><div class="cap"><p><b>Étage ${esc(n.k)}, ${esc(n.nom)}.</b> ${esc(n.txt)}</p><a class="btn btn--bleu" href="${n.to}" data-go="${n.to}">Monter à l'étage ${esc(n.k)}</a></div>`;
-    const v=$("#detail video"); if(v) playVid(v, n.vid);
+    vue.innerHTML=`<img src="${im(n.img,800)}" alt="" width="800" height="1000">${n.vid?`<video muted loop playsinline preload="none" aria-hidden="true"></video>`:""}`;
+    const v=$("video",vue); if(v) playVid(v,n.vid);
+    $("#cabEtage").textContent=n.k; $("#cabNom").textContent=n.nom; $("#cabTxt").textContent=n.txt;
+    const g=$("#cabGo"); g.href=n.to; g.dataset.go=n.to; g.textContent = n.k==="R" ? "Réserver une chambre" : "Monter à l'étage "+n.k;
+    $$("button[data-i]",pan).forEach(b=>b.setAttribute("aria-pressed", +b.dataset.i===i));
   }
-  rows.forEach((r,i)=>r.addEventListener("click",()=>pick(i,true)));
-  pick(4,false);
+  function go(i){
+    if(i===cur||busy) return;
+    if(cur<0||reduced){ cur=i; show(i); return; }
+    busy=true; cab.classList.add("ferme");
+    setTimeout(()=>{ cur=i; show(i); cab.classList.remove("ferme"); busy=false; },720);
+  }
+  const prochain=()=>go(montee[(montee.indexOf(cur)+1)%montee.length]);
+  function marche(on){ clearInterval(timer); timer=null; if(on&&voulue&&!reduced) timer=setInterval(prochain,7500); }
+  pan.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    if(b.classList.contains("pause")){ voulue=!voulue; b.setAttribute("aria-pressed",!voulue); b.setAttribute("aria-label", voulue?"Arrêter la visite automatique":"Relancer la visite automatique"); marche(voulue); return; }
+    voulue=false; marche(false); go(+b.dataset.i);
+  });
+  new IntersectionObserver(es=>marche(es[0].isIntersecting),{threshold:.4}).observe(cab);
+  go(4);
 }
 
 /* ============ NAVIGATION D'ASCENSEUR ============ */
@@ -750,6 +762,7 @@ function bindLift(){
     disp.textContent=k;
     if(hasG&&!reduced) gsap.fromTo(disp,{yPercent:-70,opacity:0},{yPercent:0,opacity:1,duration:.3,ease:"power2.out"});
   }
+  new IntersectionObserver(es=>$("#lift").classList.toggle("cache",es[0].intersectionRatio>0.5),{threshold:[0,.5,1]}).observe($("#hall"));
   const io=new IntersectionObserver(es=>{
     es.forEach(en=>{ if(en.isIntersecting) setFloor(en.target.dataset.floor); });
   },{rootMargin:"-45% 0px -50% 0px"});
@@ -872,7 +885,7 @@ function openDoors(){
 
 /* ============ INIT ============ */
 document.addEventListener("DOMContentLoaded",()=>{
-  applyConfig(); render(); bindCoupe(); bindLift(); bindFiche(); bindSvcs(); bindDevis(); bindLife(); refresh(); openDoors();
+  applyConfig(); render(); bindCabine(); bindLift(); bindFiche(); bindSvcs(); bindDevis(); bindLife(); refresh(); openDoors();
 });
 </script>
 </body>
