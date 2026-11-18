@@ -12,12 +12,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231830C4'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FFC61A'/%3E%3Cpath d='M32 22v20M24 32h16' stroke='%230A1250' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --blanc:#FAFCFB; --aqua:#BFE8DF; --aqua-2:#E1F4EF;
   --bleu:#1830C4; --encre:#0A1250; --jaune:#FFC61A; --mut:#39427A;
-  --h:62px;
+  --h:56px;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
@@ -26,11 +26,12 @@ body{background:var(--blanc);color:var(--encre);font:400 16px/1.55 'Instrument S
 @media(min-width:1000px){body{padding-bottom:0}}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3,.sy{font-family:'Syne',system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h1,h2,h3,.sy{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic}
 h1,h2,h3{overflow-wrap:break-word}
-h2{font-size:clamp(24px,6.4vw,40px)}
-@media(min-width:1000px){h2{font-size:clamp(32px,5vw,64px)}}
-h3{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,9.5vw,52px)}
+@media(min-width:1000px){h2{font-size:clamp(46px,5.6vw,82px)}}
+h3{font-size:clamp(26px,2.6vw,34px)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
 .sombre :focus-visible,.lift :focus-visible,.doors :focus-visible{outline-color:var(--jaune)}
@@ -59,13 +60,13 @@ button{font:inherit;color:inherit}
 .doors i{flex:1;background:repeating-linear-gradient(90deg,#ffffff12 0 2px,transparent 2px 7px),linear-gradient(90deg,#1830C4,#2441E0 55%,#1830C4)}
 .doors i:first-child{border-right:3px solid var(--encre)}
 .doors i:last-child{border-left:3px solid var(--encre)}
-.doors b{position:absolute;left:50%;top:16%;transform:translateX(-50%);background:var(--encre);color:var(--jaune);font:800 clamp(34px,6vw,56px)/1 'Syne',sans-serif;padding:8px 26px;border-radius:12px}
+.doors b{position:absolute;left:50%;top:16%;transform:translateX(-50%);background:var(--encre);color:var(--jaune);font:400 clamp(44px,7vw,72px)/1 'Instrument Serif',Georgia,serif;padding:8px 26px;border-radius:12px}
 @keyframes doorsOut{to{visibility:hidden;pointer-events:none}}
 
 /* panneau d'ascenseur = navigation */
 .lift{position:fixed;z-index:60;background:var(--encre);color:#fff;display:flex;align-items:center;gap:6px;padding:8px;border-radius:18px}
-.lift-d{display:grid;place-items:center;width:46px;height:46px;background:#000;border-radius:10px;color:var(--jaune);font:800 24px 'Syne',sans-serif;overflow:hidden}
-.lift button,.lift a{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:800 16px 'Syne',sans-serif;display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;padding:0}
+.lift-d{display:grid;place-items:center;width:46px;height:46px;background:#000;border-radius:10px;color:var(--jaune);font:400 31px 'Instrument Serif',Georgia,serif;overflow:hidden}
+.lift button,.lift a{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:400 20px 'Instrument Serif',Georgia,serif;display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;padding:0}
 .lift button:hover{background:#ffffff22}
 .lift button[aria-current="true"]{background:var(--jaune);color:var(--encre);border-color:var(--jaune)}
 .lift .bell{border-color:var(--jaune);color:var(--jaune)}
@@ -77,28 +78,33 @@ button{font:inherit;color:inherit}
 
 /* hall */
 .hall{background-color:var(--aqua);background-image:linear-gradient(#ffffff80 2px,transparent 2px),linear-gradient(90deg,#ffffff80 2px,transparent 2px);background-size:52px 52px}
-.marque{display:inline-flex;align-items:center;gap:10px;background:var(--encre);color:var(--jaune);padding:10px 16px 10px 12px;border-radius:12px;font:700 16px 'Syne',sans-serif;text-decoration:none;max-width:100%}
+.marque{display:inline-flex;align-items:center;gap:10px;background:var(--encre);color:var(--jaune);padding:10px 16px 10px 12px;border-radius:12px;font:400 20px 'Instrument Serif',Georgia,serif;text-decoration:none;max-width:100%}
 .marque i{width:26px;height:26px;border-radius:50%;background:var(--jaune);flex:none;display:grid;place-items:center}
 .marque i::before{content:"";width:10px;height:10px;background:var(--encre);border-radius:50%}
 .marque span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hall-grid{display:grid;gap:40px;margin-top:44px;align-items:start}
 @media(min-width:1000px){.hall-grid{grid-template-columns:1.05fr .95fr;gap:56px;margin-top:56px}}
-.hall h1{font-size:clamp(32px,4.2vw,62px);line-height:1.04}
+.hall h1{font-size:clamp(46px,6.2vw,100px);line-height:.98}
 .hall .lead{margin-top:22px;color:var(--encre)}
 .hall-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.note-notes{margin-top:22px;font-size:14px;color:var(--mut);font-weight:500}
+.live{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.live li{display:inline-flex;align-items:center;gap:8px;background:var(--blanc);border:2px solid var(--encre);border-radius:999px;padding:6px 14px 6px 10px;font-size:13.5px;font-weight:600}
+.live i{width:10px;height:10px;border-radius:50%;border:2px solid var(--encre);flex:none}
+.live .ok i{background:var(--bleu);border-color:var(--bleu);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #1830C477}70%{box-shadow:0 0 0 8px #1830C400}100%{box-shadow:0 0 0 0 #1830C400}}
+.note-notes{margin-top:18px;font-size:14px;color:var(--mut);font-weight:500}
 
 /* coupe interactive */
 .coupe{width:min(100%,470px);margin-inline:auto}
 @media(min-width:1000px){.coupe{margin-right:0}}
-.enseigne{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--encre);color:var(--jaune);border-radius:10px 10px 0 0;padding:10px 16px;font:700 14px 'Syne',sans-serif}
+.enseigne{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--encre);color:var(--jaune);border-radius:10px 10px 0 0;padding:10px 16px;font:400 18px 'Instrument Serif',Georgia,serif}
 .enseigne span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .enseigne span:last-child{color:#fff;font:500 13px 'Instrument Sans',sans-serif;white-space:nowrap}
 .niveaux{position:relative;border:3px solid var(--encre);border-bottom:0;background:var(--blanc)}
 .niv{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;align-items:stretch;width:100%;height:var(--h);border:0;border-bottom:3px solid var(--encre);background:var(--blanc);text-align:left;cursor:pointer;padding:0;position:relative}
-.niv .n{display:grid;place-items:center;background:var(--encre);color:#fff;font:800 22px 'Syne',sans-serif;transition:background .2s,color .2s}
+.niv .n{display:grid;place-items:center;background:var(--encre);color:#fff;font:400 28px 'Instrument Serif',Georgia,serif;transition:background .2s,color .2s}
 .niv .l{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0;position:relative;transition:background .2s}
-.niv .l b{font:700 15px/1.15 'Syne',sans-serif}
+.niv .l b{font:400 21px/1.1 'Instrument Serif',Georgia,serif}
 .niv .l small{font-size:12.5px;color:var(--mut);line-height:1.2;margin-top:3px}
 .niv .l::after{content:"";position:absolute;right:8px;top:50%;width:62px;height:20px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--aqua) 0 12px,transparent 12px 20px)}
 @media(max-width:520px){.niv .l::after{display:none}.niv .l small{display:none}}
@@ -111,11 +117,14 @@ button{font:inherit;color:inherit}
 .cab.open i:first-child{transform:translateX(-92%)}
 .cab.open i:last-child{transform:translateX(92%)}
 .sol{height:14px;background:var(--encre);border-radius:0 0 8px 8px}
-.detail{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;margin-top:16px;background:var(--blanc);border:3px solid var(--encre);border-radius:14px;padding:12px;align-items:center}
-.detail img{width:116px;height:92px;object-fit:cover;border-radius:8px}
-.detail p{font-size:14.5px;line-height:1.4}
-.detail .btn{min-height:44px;padding:0 18px;font-size:14px;margin-top:10px}
-@media(max-width:420px){.detail{grid-template-columns:1fr}.detail img{width:100%;height:120px}}
+.detail{margin-top:16px;background:var(--blanc);border:3px solid var(--encre);border-radius:14px;overflow:hidden}
+.media{position:relative;aspect-ratio:16/9;background:var(--encre)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{opacity:0;transition:opacity .6s}
+.media video.on{opacity:1}
+.detail .cap{padding:14px 16px 16px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+.detail p{font-size:14.5px;line-height:1.4;flex:1 1 220px}
+.detail .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hint{text-align:center;font-size:13px;color:var(--mut);margin-top:12px;font-weight:500}
 
 /* fiche d'arrivée */
@@ -132,10 +141,10 @@ button{font:inherit;color:inherit}
 .tag .ring{display:block;width:22px;height:22px;margin:0 auto -8px;border:4px solid var(--encre);border-radius:50%;position:relative;z-index:1}
 .tag .body{background:var(--jaune);border:3px solid var(--encre);border-radius:14px 14px 26px 26px;padding:16px 6px 14px;display:block}
 .tag small{display:block;font-size:11px;font-weight:600;line-height:1.1}
-.tag b{display:block;font:800 30px/1 'Syne',sans-serif;margin:3px 0 4px}
+.tag b{display:block;font:400 38px/1 'Instrument Serif',Georgia,serif;margin:3px 0 4px}
 .tag span.nm{display:block;font-size:12px;font-weight:700;line-height:1.1}
 .fiche{background:#fff;border:3px solid var(--encre);border-radius:16px;padding:34px 26px 26px}
-.fiche h3{font-size:26px;margin-bottom:6px;padding-right:110px}
+.fiche h3{font-size:36px;margin-bottom:6px;padding-right:110px}
 .fiche .sub{font-size:14px;color:var(--mut);margin-bottom:18px;padding-right:110px;min-height:40px}
 .champs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:560px){.champs{grid-template-columns:1fr}.fiche h3,.fiche .sub{padding-right:100px}}
@@ -144,17 +153,17 @@ button{font:inherit;color:inherit}
 .f textarea{min-height:84px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;background:#FFC61A55;border-bottom-color:var(--bleu)}
 .step{display:flex;align-items:center;border-bottom:3px solid var(--encre);background:#1830C40d;min-height:48px}
-.step button{width:48px;height:48px;border:0;background:transparent;font:800 22px 'Syne',sans-serif;cursor:pointer}
+.step button{width:48px;height:48px;border:0;background:transparent;font:400 28px 'Instrument Serif',Georgia,serif;cursor:pointer}
 .step button:hover{background:#FFC61A88}
 .step output{flex:1;text-align:center;font-weight:600}
 .total{margin-top:22px;border-top:3px solid var(--encre);padding-top:14px;display:grid;gap:4px;font-size:15px}
 .total div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
-.total .t{font:800 22px 'Syne',sans-serif;margin-top:4px}.total span:last-child{white-space:nowrap}
+.total .t{font:400 28px 'Instrument Serif',Georgia,serif;margin-top:4px}.total span:last-child{white-space:nowrap}
 .err{color:#B3261E;font-weight:600;font-size:14px;margin-top:10px;min-height:20px}
 .fiche .btn{width:100%;margin-top:6px}
 .fiche .small{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
 
-@media(max-width:380px){.fiche{padding:30px 18px 22px}.fiche h3{font-size:20px;padding-right:84px}.fiche .sub{padding-right:84px;font-size:13px}.tag{width:78px;right:14px}.tag b{font-size:24px}.tag .body{padding:14px 4px 10px}}
+@media(max-width:380px){.fiche{padding:30px 18px 22px}.fiche h3{font-size:30px;padding-right:84px}.fiche .sub{padding-right:84px;font-size:13px}.tag{width:78px;right:14px}.tag b{font-size:24px}.tag .body{padding:14px 4px 10px}}
 .salles{table-layout:fixed}.salles th:first-child,.salles td:first-child{width:34%}
 
 /* chambres = couloir de portes */
@@ -165,23 +174,32 @@ button{font:inherit;color:inherit}
 .couloir{border-top:3px solid var(--encre)}
 .porte{display:grid;gap:18px 28px;padding:30px 0;border-bottom:3px solid var(--encre);align-items:start;grid-template-columns:1fr}
 @media(min-width:1000px){.porte{grid-template-columns:230px minmax(0,1fr) 300px;align-items:center}}
-.porte-n{font:800 clamp(54px,6vw,84px)/.9 'Syne',sans-serif;color:var(--bleu);letter-spacing:-.04em}
+.porte-n{font:italic 400 clamp(76px,8.5vw,132px)/.85 'Instrument Serif',Georgia,serif;color:var(--bleu);letter-spacing:-.02em}
 .porte-b h3{margin-bottom:4px}
 .porte-b .sp{color:var(--mut);font-weight:500}
 .porte-b ul{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .porte-b li{background:#fff;border:2px solid var(--encre);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:500}
 .flag{display:inline-block;background:var(--jaune);border:2px solid var(--encre);border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px;margin-bottom:10px}
 .prix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.prix b{font:800 26px 'Syne',sans-serif}
+.prix b{letter-spacing:0;font:400 33px 'Instrument Serif',Georgia,serif}
 .prix span{color:var(--mut);font-size:14px}
-.porte img{width:100%;aspect-ratio:10/7;object-fit:cover;border:3px solid var(--encre);border-radius:12px}
-@media(max-width:999px){.porte img{order:-1}.porte-n{margin-top:-6px}}
+.ph{position:relative;border:3px solid var(--encre);border-radius:12px;overflow:hidden;aspect-ratio:10/7;background:var(--encre)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.leaf{display:none;position:absolute;top:0;bottom:0;width:50%;z-index:1;background:repeating-linear-gradient(90deg,#ffffff14 0 2px,transparent 2px 7px),var(--bleu);transition:transform 1.1s cubic-bezier(.6,.05,.25,1) .2s}
+.js .leaf{display:block}
+.leaf:first-of-type{left:0;border-right:3px solid var(--encre)}
+.leaf:last-of-type{right:0;border-left:3px solid var(--encre)}
+.js .ph::before{content:attr(data-n);position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 400 56px 'Instrument Serif',Georgia,serif;color:var(--jaune);transition:opacity .3s}
+.ph.open::before{opacity:0}
+.ph.open .leaf:first-of-type{transform:translateX(-101%)}
+.ph.open .leaf:last-of-type{transform:translateX(101%)}
+@media(max-width:999px){.porte .ph{order:-1}.porte-n{margin-top:-6px}}
 .porte.pris{background:linear-gradient(90deg,#FFC61A88,transparent 75%)}
 .porte.pris .btn{background:var(--encre);color:var(--jaune)}
 
 /* offres = cartes-clés */
 .offres-t{margin:90px 0 34px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:flex-end}
-.offres-t h2{font-size:clamp(24px,6vw,48px);max-width:18ch}
+.offres-t h2{font-size:clamp(34px,8vw,60px);max-width:18ch}
 .offres-t .lead{color:var(--encre)}
 .cles{display:grid;gap:22px}
 @media(min-width:900px){.cles{grid-template-columns:repeat(3,1fr)}}
@@ -189,8 +207,8 @@ button{font:inherit;color:inherit}
 .cle::before{content:"";position:absolute;left:50%;top:12px;width:46px;height:12px;border-radius:99px;transform:translateX(-50%);background:var(--aqua);border:3px solid var(--encre)}
 .cle .bande{display:block;height:26px;background:var(--encre);margin:34px -24px 18px}
 .cle .tag2{font-size:13px;font-weight:700;color:var(--bleu)}
-.cle h3{font-size:28px;margin:6px 0 4px}
-.cle .p{font:800 24px 'Syne',sans-serif;margin-bottom:16px}
+.cle h3{font-size:38px;margin:6px 0 4px}
+.cle .p{font:400 31px 'Instrument Serif',Georgia,serif;margin-bottom:16px}
 .cle .p small{font:500 14px 'Instrument Sans',sans-serif;color:var(--mut)}
 .cle ul{list-style:none;padding:0;display:grid;gap:9px;margin-bottom:22px;flex:1}
 .cle li{display:flex;gap:10px;font-size:15px}
@@ -215,16 +233,16 @@ button{font:inherit;color:inherit}
 .salles{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:15px}
 .salles th,.salles td{padding:12px 10px;text-align:left;border-bottom:2px solid #ffffff55}
 .salles th{font:700 13px 'Instrument Sans',sans-serif;color:#D5DBFA}
-.salles td:first-child{font:800 18px 'Syne',sans-serif}
+.salles td:first-child{font:400 23px 'Instrument Serif',Georgia,serif}
 .tarifs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.tarifs{grid-template-columns:1fr}}
 .tarif{border:3px solid #fff;border-radius:14px;padding:16px}
 .tarif.is{background:var(--jaune);color:var(--encre);border-color:var(--jaune)}
 .tarif .lab{font-weight:700;font-size:14px}
-.tarif b{font:800 24px 'Syne',sans-serif;display:block;margin:4px 0}
+.tarif b{font:400 31px 'Instrument Serif',Georgia,serif;display:block;margin:4px 0}
 .tarif p{font-size:13.5px}
 .devis{background:#fff;color:var(--encre);border:3px solid var(--encre);border-radius:18px;padding:28px 24px}
-.devis h3{font-size:28px;margin-bottom:4px}
+.devis h3{font-size:38px;margin-bottom:4px}
 .devis .sub{color:var(--mut);margin-bottom:20px;font-size:15px}
 .devis .champs .full{grid-column:1/-1}
 .devis .btn{width:100%;margin-top:18px}
@@ -241,17 +259,20 @@ button{font:inherit;color:inherit}
 .svc.on{flex:4}
 .svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s}
 .svc.on img{opacity:.95}
+.svc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.svc video.ready{opacity:.55}
+.svc.on video.ready{opacity:.95}
 .svc>button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,transparent 40%,#0A1250E6);cursor:pointer;text-align:left;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
-.svc .vt{position:absolute;left:50%;bottom:22px;font:800 24px 'Syne',sans-serif;white-space:nowrap;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);transition:opacity .2s}
+.svc .vt{position:absolute;left:50%;bottom:22px;font:400 31px 'Instrument Serif',Georgia,serif;white-space:nowrap;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);transition:opacity .2s}
 .svc.on .vt{opacity:0}
 .svc .tx{display:block;opacity:0;transform:translateY(12px);transition:opacity .35s .15s,transform .35s .15s;max-width:420px}
 .svc.on .tx{opacity:1;transform:none}
-.svc .tx h3{color:#fff;margin-bottom:8px;font-size:clamp(22px,6vw,32px)}
+.svc .tx h3{color:#fff;margin-bottom:8px;font-size:clamp(34px,8vw,48px)}
 .svc .tx p{font-size:15.5px;line-height:1.5}
 @media(max-width:999px){
   .svcs{flex-direction:column;height:auto}
   .svc,.svc.on{flex:none;height:300px}
-  .svc img{opacity:.9}
+  .svc img,.svc video.ready{opacity:.9}
   .svc .vt{display:none}
   .svc .tx{opacity:1;transform:none}
   .svc>button{cursor:default}
@@ -260,6 +281,10 @@ button{font:inherit;color:inherit}
 
 /* toit */
 .toit{background:var(--encre);color:#fff;overflow:hidden}
+.toit .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.toit .bgv.ready{opacity:.5}
+.toit::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A1250 0,#0A125000 18%,#0A125000 70%,#0A1250 100%);z-index:1;pointer-events:none}
+.toit .shell{position:relative;z-index:2}
 .pellicule{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 20px 18px;margin:0 -20px;scrollbar-color:var(--jaune) transparent;scroll-padding-left:20px}
 @media(min-width:1000px){.pellicule{margin:0 -112px 0 -44px;padding:46px 112px 18px 44px;scroll-padding-left:44px}}
 .pellicule figure{flex:none;scroll-snap-align:start;width:min(78vw,380px)}
@@ -276,24 +301,24 @@ button{font:inherit;color:inherit}
 .reception{background:var(--blanc)}
 .rec-grid{display:grid;gap:56px}
 @media(min-width:1000px){.rec-grid{grid-template-columns:1fr 1fr;gap:72px}}
-.reception h2{font-size:clamp(24px,6vw,48px);margin-bottom:26px}
+.reception h2{font-size:clamp(34px,8vw,60px);margin-bottom:26px}
 details{border-top:3px solid var(--encre)}
 details:last-of-type{border-bottom:3px solid var(--encre)}
-summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;font:700 18px/1.3 'Syne',sans-serif;position:relative}
+summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;font:400 23px/1.3 'Instrument Serif',Georgia,serif;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:800 28px 'Syne',sans-serif;color:var(--bleu);transition:transform .2s}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:400 36px 'Instrument Serif',Georgia,serif;color:var(--bleu);transition:transform .2s}
 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
 .dist{list-style:none;padding:0;margin-bottom:26px}
 .dist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px solid #0A125033}
-.dist b{font:800 18px 'Syne',sans-serif;white-space:nowrap}
+.dist b{font:400 23px 'Instrument Serif',Georgia,serif;white-space:nowrap}
 .map{border:3px solid var(--encre);border-radius:16px;overflow:hidden;height:300px;background:var(--aqua)}
 .map iframe{width:100%;height:100%;border:0}
 .contacts{margin-top:80px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .contacts a{display:block;background:var(--aqua);border:3px solid var(--encre);border-radius:14px;padding:16px 18px;text-decoration:none;transition:background .15s}
 .contacts a:hover{background:var(--jaune)}
 .contacts small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
-.contacts span{display:block;font:700 18px/1.25 'Syne',sans-serif;overflow-wrap:anywhere;margin-top:3px}
+.contacts span{display:block;font:400 23px/1.25 'Instrument Serif',Georgia,serif;overflow-wrap:anywhere;margin-top:3px}
 .foot{margin-top:44px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--encre);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:350;max-width:calc(100vw - 32px);text-align:center;border:2px solid var(--jaune)}
@@ -330,16 +355,17 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
     <a class="marque" href="#hall" data-go="#hall" aria-label="Accueil"><i></i><span data-h="nom">[Nom de l'Hôtel]</span></a>
     <div class="hall-grid">
       <div>
-        <h1>Votre adresse à Abidjan, du hall jusqu'au rooftop.</h1>
+        <h1>Votre adresse à Abidjan, <em>du hall jusqu'au rooftop.</em></h1>
         <p class="lead">Boutique-hôtel 4 étoiles à Cocody : des chambres calmes, des séminaires qui ne coupent jamais et un rooftop ouvert chaque soir.</p>
         <div class="hall-cta">
           <a class="btn" href="#fiche" data-go="#fiche">Réserver une chambre</a>
           <a class="btn btn--ligne" id="waHero" href="#" target="_blank" rel="noopener">Écrire à la réception</a>
         </div>
+        <ul class="live" id="live" aria-label="L'hôtel en ce moment"></ul>
         <p class="note-notes">4,7/5 sur Google · 4,5/5 sur Tripadvisor (notes d'exemple à remplacer)</p>
       </div>
       <div class="coupe" role="group" aria-label="Coupe de l'hôtel : choisissez un étage">
-        <div class="enseigne"><span data-h="nom">[Nom de l'Hôtel]</span><span>Coupe de l'hôtel</span></div>
+        <div class="enseigne"><span data-h="nom">[Nom de l'Hôtel]</span><span id="clock" aria-label="Heure à Abidjan"></span></div>
         <div class="niveaux" id="niveaux"></div>
         <div class="sol"></div>
         <div class="detail" id="detail" aria-live="polite"></div>
@@ -479,6 +505,7 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
 
 <!-- T : le toit -->
 <section class="floor toit sombre" id="toit" data-floor="T">
+  <video class="bgv" muted loop playsinline preload="none" data-src="https://assets.mixkit.co/videos/41375/41375-720.mp4" aria-hidden="true"></video>
   <div class="shell">
     <h2>Le toit, avec la ville en dessous.</h2>
     <div class="pellicule" id="pellicule" tabindex="0" role="region" aria-label="Photos de l'hôtel, faire défiler"></div>
@@ -536,6 +563,8 @@ const HOTEL = {
 
 /* ============ DATA : modifier directement (prix de base en FCFA) ============ */
 const U = "https://images.unsplash.com/photo-";
+/* Vidéos libres de droits (Mixkit, licence gratuite usage commercial), hotlinkées en mp4 : 360 = vignette, 720 = grand format */
+const V = (id, q="360") => `https://assets.mixkit.co/videos/${id}/${id}-${q}.mp4`;
 const chambres = [
   { key:"classique", num:"104", court:"Classique", nom:"Chambre Classique", fcfa:65000, specs:"24 m² · lit queen · 1 à 2 personnes", flag:"",
     perks:["Bureau et Wi-Fi fibre","Douche à l'italienne","Insonorisation soignée"], img:U+"1731336478850-6bce7235e320" },
@@ -549,18 +578,18 @@ const chambres = [
 
 /* Les 5 niveaux de la coupe (haut vers bas) */
 const niveaux = [
-  { k:"T", nom:"Rooftop", sub:"Bar et vue", txt:"Cocktails au bissap et au gingembre, la ville qui s'allume en contrebas. Ouvert chaque soir de 17 h à 1 h.", to:"#toit", img:U+"1783261289469-469ba74a14a1" },
-  { k:"3", nom:"Restaurant, piscine, spa", sub:"Table et détente", txt:"Kedjenou, attiéké et alloco revisités, une eau tiède et des massages au beurre de karité.", to:"#table", img:U+"1618681850501-6e1aae4f916f" },
+  { k:"T", nom:"Rooftop", sub:"Bar et vue", txt:"Cocktails au bissap et au gingembre, la ville qui s'allume en contrebas. Ouvert chaque soir de 17 h à 1 h.", to:"#toit", img:U+"1783261289469-469ba74a14a1", vid:V(41375,"720") },
+  { k:"3", nom:"Restaurant, piscine, spa", sub:"Table et détente", txt:"Kedjenou, attiéké et alloco revisités, une eau tiède et des massages au beurre de karité.", to:"#table", img:U+"1618681850501-6e1aae4f916f", vid:V(4044,"720") },
   { k:"2", nom:"Salles de séminaire", sub:"Jusqu'à 80 personnes", txt:"Trois salles avec fibre, groupe électrogène, écran et sono. Devis sous 24 h ouvrées.", to:"#affaires", img:U+"1745920770891-b46fc1799646" },
-  { k:"1", nom:"Chambres et suites", sub:"Quatre catégories", txt:"Petit-déjeuner dès 5 h 30, et une clé que vous choisissez vous-même.", to:"#chambres", img:U+"1775866914882-9f0d58aa3372" },
-  { k:"R", nom:"Réception", sub:"Jour et nuit", txt:"Ouverte 24 h/24. Arrivée tardive, navette aéroport et facture entreprise : tout se règle ici.", to:"#fiche", img:U+"1758448500688-3ababa93fd67" }
+  { k:"1", nom:"Chambres et suites", sub:"Quatre catégories", txt:"Petit-déjeuner dès 5 h 30, et une clé que vous choisissez vous-même.", to:"#chambres", img:U+"1775866914882-9f0d58aa3372", vid:V(3109,"720") },
+  { k:"R", nom:"Réception", sub:"Jour et nuit", txt:"Ouverte 24 h/24. Arrivée tardive, navette aéroport et facture entreprise : tout se règle ici.", to:"#fiche", img:U+"1758448500688-3ababa93fd67", vid:V(41686,"720") }
 ];
 
 const experiences = [
-  { nom:"Le rooftop", desc:"Cocktails au bissap et au gingembre, la ville qui s'allume en contrebas. Ouvert chaque soir de 17 h à 1 h.", img:U+"1783261289469-469ba74a14a1" },
-  { nom:"Le restaurant", desc:"Kedjenou, attiéké et alloco revisités, à côté des grands classiques internationaux. Des produits du marché.", img:U+"1750943082231-0d84cfabc4dd" },
-  { nom:"La piscine", desc:"Une eau tiède, des transats à l'ombre, un jus frais apporté sans le demander. De 7 h à 20 h.", img:U+"1618681850501-6e1aae4f916f" },
-  { nom:"Le spa", desc:"Massages au beurre de karité, hammam et soins du visage. Sur rendez-vous, même le jour même.", img:U+"1745327883290-1e9c6447b938" }
+  { nom:"Le rooftop", desc:"Cocktails au bissap et au gingembre, la ville qui s'allume en contrebas. Ouvert chaque soir de 17 h à 1 h.", img:U+"1783261289469-469ba74a14a1", vid:V(4295) },
+  { nom:"Le restaurant", desc:"Kedjenou, attiéké et alloco revisités, à côté des grands classiques internationaux. Des produits du marché.", img:U+"1750943082231-0d84cfabc4dd", vid:V(15875) },
+  { nom:"La piscine", desc:"Une eau tiède, des transats à l'ombre, un jus frais apporté sans le demander. De 7 h à 20 h.", img:U+"1618681850501-6e1aae4f916f", vid:V(6773) },
+  { nom:"Le spa", desc:"Massages au beurre de karité, hammam et soins du visage. Sur rendez-vous, même le jour même.", img:U+"1745327883290-1e9c6447b938", vid:V(13059) }
 ];
 
 const offers = [
@@ -597,6 +626,7 @@ const faqsData = [
   ["Pouvez-vous facturer mon entreprise ?","Oui. Nous établissons une facture normalisée au nom de votre société, avec paiement par virement, carte ou mobile money. Les comptes entreprises bénéficient d'un tarif négocié."]
 ];
 
+document.documentElement.classList.add("js");
 /* ============ OUTILS ============ */
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -650,7 +680,7 @@ function render(){
         <ul>${c.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
         <div class="prix"><b data-fcfa="${c.fcfa}"></b><span>par nuit</span><button class="btn" type="button" data-take="${c.key}"></button></div>
       </div>
-      <img src="${im(c.img,700)}" srcset="${im(c.img,500)} 500w, ${im(c.img,800)} 800w" sizes="(max-width:999px) 92vw, 300px" alt="${esc(c.nom)}" width="700" height="490" loading="lazy">
+      <div class="ph" data-n="${c.num}"><img src="${im(c.img,700)}" srcset="${im(c.img,500)} 500w, ${im(c.img,800)} 800w" sizes="(max-width:999px) 92vw, 300px" alt="${esc(c.nom)}" width="700" height="490" loading="lazy"><i class="leaf"></i><i class="leaf"></i></div>
     </article>`).join("");
   $("#cles").innerHTML = offers.map((o,i)=>`
     <article class="cle${o.dark?" noire":""}"><span class="bande" aria-hidden="true"></span>
@@ -662,6 +692,7 @@ function render(){
   $("#svcs").innerHTML = experiences.map((e,i)=>`
     <div class="svc${i===0?" on":""}">
       <img src="${im(e.img,900)}" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" data-src="${e.vid}" aria-hidden="true"></video>
       <button type="button" aria-expanded="${i===0}" aria-label="${esc(e.nom)}"><span class="vt" aria-hidden="true">${esc(e.nom)}</span>
         <span class="tx"><h3>${esc(e.nom)}</h3><p>${esc(e.desc)}</p></span></button>
     </div>`).join("");
@@ -698,7 +729,8 @@ function bindCoupe(){
     clearTimeout(t); cab.classList.remove("open");
     cab.style.setProperty("--i", i);
     t=setTimeout(()=>cab.classList.add("open"), anim&&!reduced?780:0);
-    $("#detail").innerHTML = `<img src="${im(n.img,360)}" alt="" width="116" height="92"><div><p><b>Étage ${esc(n.k)}, ${esc(n.nom)}.</b> ${esc(n.txt)}</p><a class="btn btn--bleu" href="${n.to}" data-go="${n.to}">Monter à l'étage ${esc(n.k)}</a></div>`;
+    $("#detail").innerHTML = `<div class="media"><img src="${im(n.img,700)}" alt="" width="700" height="394">${n.vid?`<video muted loop playsinline preload="none" aria-hidden="true"></video>`:""}</div><div class="cap"><p><b>Étage ${esc(n.k)}, ${esc(n.nom)}.</b> ${esc(n.txt)}</p><a class="btn btn--bleu" href="${n.to}" data-go="${n.to}">Monter à l'étage ${esc(n.k)}</a></div>`;
+    const v=$("#detail video"); if(v) playVid(v, n.vid);
   }
   rows.forEach((r,i)=>r.addEventListener("click",()=>pick(i,true)));
   pick(4,false);
@@ -755,13 +787,58 @@ function bindFiche(){
   });
 }
 
+/* ============ VIDÉOS : chargées et lues seulement quand elles sont visibles ============ */
+function playVid(v, src){
+  if(!v || reduced) return;
+  if(src && v.getAttribute("src")!==src) v.src=src;
+  const p=v.play(); if(p&&p.then) p.then(()=>v.classList.add(v.closest(".media")?"on":"ready")).catch(()=>{});
+}
+function stopVid(v){ if(v) v.pause(); }
+
 /* ============ PANNEAUX DE LA TABLE ============ */
 function bindSvcs(){
   const mq=matchMedia("(min-width:1000px)");
+  const visible=new Set();
+  const want=s=>visible.has(s) && (!mq.matches || s.classList.contains("on"));
+  const sync=()=>$$(".svc").forEach(s=>{ const v=s.querySelector("video"); want(s)?playVid(v,v.dataset.src):stopVid(v); });
   $$(".svc").forEach(s=>s.querySelector("button").addEventListener("click",()=>{
     if(!mq.matches) return;
     $$(".svc").forEach(o=>{ const on=o===s; o.classList.toggle("on",on); o.querySelector("button").setAttribute("aria-expanded",on); });
+    sync();
   }));
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)); sync(); },{threshold:.35});
+  $$(".svc").forEach(s=>io.observe(s));
+  mq.addEventListener("change",sync);
+}
+
+/* ============ AMBIANCE : vidéo du toit, portes des chambres, horloge et services ============ */
+function bindLife(){
+  const bg=$(".toit .bgv");
+  if(bg) new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?playVid(bg,bg.dataset.src):stopVid(bg)),{threshold:.1}).observe($("#toit"));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("open"); io.unobserve(e.target); } }),{threshold:.55});
+  $$(".ph").forEach(p=>reduced ? p.classList.add("open") : io.observe(p));
+  tick(); setInterval(tick,30000);
+}
+/* Services de l'hôtel : [ouverture, fermeture] en heures, fermeture > 24 = après minuit. Modifier ici. */
+const SERVICES = [
+  { nom:"Réception", h:[0,24] },
+  { nom:"Rooftop", h:[17,25] },
+  { nom:"Piscine", h:[7,20] },
+  { nom:"Spa", txt:"sur rendez-vous" }
+];
+function heureAbidjan(){
+  const p=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Abidjan"}).formatToParts(new Date());
+  return { h:+p.find(x=>x.type==="hour").value%24, m:+p.find(x=>x.type==="minute").value };
+}
+function tick(){
+  const t=heureAbidjan(), dec=t.h+t.m/60;
+  $("#clock").textContent="Abidjan, "+String(t.h).padStart(2,"0")+":"+String(t.m).padStart(2,"0");
+  const hh=x=>(x%24)+" h";
+  $("#live").innerHTML = SERVICES.map(sv=>{
+    if(sv.txt) return `<li><i></i>${esc(sv.nom)} : ${esc(sv.txt)}</li>`;
+    const [o,f]=sv.h, ouvert = f-o>=24 || (dec>=o && dec<f) || (f>24 && dec<f-24);
+    return ouvert ? `<li class="ok"><i></i>${esc(sv.nom)} ${f-o>=24?"ouverte jour et nuit":"ouvert jusqu'à "+hh(f)}</li>` : `<li><i></i>${esc(sv.nom)} ouvre à ${hh(o)}</li>`;
+  }).join("");
 }
 
 /* ============ DEVIS ============ */
@@ -795,7 +872,7 @@ function openDoors(){
 
 /* ============ INIT ============ */
 document.addEventListener("DOMContentLoaded",()=>{
-  applyConfig(); render(); bindCoupe(); bindLift(); bindFiche(); bindSvcs(); bindDevis(); refresh(); openDoors();
+  applyConfig(); render(); bindCoupe(); bindLift(); bindFiche(); bindSvcs(); bindDevis(); bindLife(); refresh(); openDoors();
 });
 </script>
 </body>
