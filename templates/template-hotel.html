@@ -316,23 +316,24 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
 .map iframe{width:100%;height:100%;border:0}
 
 /* chambres : plan d'étage interactif */
-.plan-wrap{margin-top:8px}
+.dossier{margin-top:8px;background:#fff;border:3px solid var(--encre);border-radius:18px;overflow:hidden}
+.plan-wrap{padding:8px 22px 22px;background:var(--aqua-2) linear-gradient(#0A125012 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,#0A125012 2px,transparent 2px) 0 0/44px 44px}
 .plan{display:flex;align-items:flex-end;padding-top:40px}
-.rm{position:relative;flex:var(--a) 1 0;min-width:0;height:236px;margin-left:-3px;border:3px solid var(--encre);background:#fff;cursor:pointer;padding:0;text-align:left;transition:background .25s}
+.rm{position:relative;flex:var(--a) 1 0;min-width:0;height:284px;margin-left:-3px;border:3px solid var(--encre);background:#fff;cursor:pointer;padding:0;text-align:left;transition:background .25s}
 .rm:first-child{margin-left:0}
 .rm:hover{background:var(--aqua-2)}
 .rm[aria-pressed="true"]{background:var(--jaune)}
 .rm::after{content:"";position:absolute;z-index:2;left:50%;bottom:-3px;width:38px;height:6px;margin-left:-19px;background:var(--aqua-2)}
 .rm i{position:absolute;display:block}
 .d-fen{top:-3px;left:14%;right:14%;height:6px;background:var(--bleu)}
-.d-lit{left:12%;top:24%;width:36%;height:36%;border:3px solid var(--encre);border-radius:6px;background:var(--aqua-2)}
+.d-lit{left:12%;top:20%;width:36%;height:27%;border:3px solid var(--encre);border-radius:6px;background:var(--aqua-2)}
 .d-lit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:24%;border-right:3px solid var(--encre)}
 .rm[aria-pressed="true"] .d-lit{background:#fff}
 .d-balcon{top:-33px;left:9%;right:9%;height:30px;border:3px dashed var(--encre);border-bottom:0}
 .d-terrasse{top:-37px;left:0;right:0;height:34px;border:3px dashed var(--encre);border-bottom:0;background:repeating-linear-gradient(45deg,#0A125026 0 4px,transparent 4px 10px)}
 .d-cloison{top:0;bottom:38%;left:44%;width:3px;background:var(--encre)}
 .rm-junior .d-lit{left:56%;width:34%}
-.d-canape{left:8%;top:52%;width:28%;height:20%;border:3px solid var(--encre);border-radius:8px;background:var(--aqua-2)}
+.d-canape{left:8%;top:30%;width:28%;height:17%;border:3px solid var(--encre);border-radius:8px;background:var(--aqua-2)}
 .rm-lab{position:absolute;left:10px;right:8px;bottom:12px;display:block}
 .rm-n{display:block;font:italic 400 clamp(30px,3.4vw,46px)/.9 'Instrument Serif',Georgia,serif;color:var(--bleu)}
 .rm-lab b{display:block;font:700 13.5px/1.2 'Instrument Sans',sans-serif;margin-top:4px}
@@ -342,9 +343,9 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
 .corridor{position:relative;height:56px;margin-top:-3px;border:3px solid var(--encre);background:var(--aqua-2) repeating-linear-gradient(90deg,#0A125044 0 12px,transparent 12px 22px) 0 50%/100% 3px no-repeat;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 0}
 .asc{align-self:stretch;display:grid;place-items:center;padding:0 14px;background:var(--encre);color:var(--jaune);font-size:12.5px;font-weight:700}
 .corr-l{font-size:12.5px;color:var(--mut);font-weight:500;background:var(--aqua-2);padding:0 8px}
-.chambre-detail{display:grid;gap:30px 48px;margin-top:44px;align-items:center}
+.chambre-detail{display:grid;gap:30px 48px;padding:34px 22px;border-top:3px solid var(--encre);align-items:center}
 @media(min-width:900px){.chambre-detail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.chambre-detail .ph{aspect-ratio:4/3}
+.chambre-detail .ph{aspect-ratio:4/3;border-radius:10px}
 .ch-num{font:italic 400 clamp(76px,9vw,128px)/.85 'Instrument Serif',Georgia,serif;color:var(--bleu)}
 .ch-txt h3{font-size:clamp(34px,4vw,52px);margin:6px 0 4px}
 .ch-txt .sp{color:var(--mut);font-weight:500}
@@ -356,7 +357,8 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
 .prix span{color:var(--mut);font-size:14px}
 .ch-txt .btn.pris{background:var(--encre);color:var(--jaune)}
 @media(max-width:700px){
-  .plan-wrap{display:grid;grid-template-columns:54px minmax(0,1fr)}
+  .plan-wrap{display:grid;grid-template-columns:54px minmax(0,1fr);padding:14px 14px 14px 14px}
+  .chambre-detail{padding:22px 14px}
   .corridor{order:-1;height:auto;margin:0 -3px 0 0;padding:0;flex-direction:column;background:var(--aqua-2) repeating-linear-gradient(180deg,#0A125044 0 12px,transparent 12px 22px) 50% 0/3px 100% no-repeat}
   .corr-l{display:none}
   .asc{align-self:auto;padding:14px 0;width:100%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px}
@@ -368,7 +370,7 @@ details p{padding:0 0 20px;color:var(--mut);max-width:60ch}
   .d-balcon,.d-terrasse{top:auto;left:auto;right:12px;bottom:12px;width:30%;height:34%;border:3px dashed var(--encre)}
   .d-lit{left:auto;right:12%;top:14%;width:38%;height:30%}
   .rm-junior .d-lit{left:auto;right:12%;width:38%}
-  .d-cloison,.d-canape{display:none}
+  .rm .d-cloison,.rm .d-canape{display:none}
   .rm-lab{bottom:auto;top:12px}
 }
 
@@ -943,6 +945,7 @@ let TITRE_ACCUEIL = document.title;
 function render(){
   const decor=c=>({deluxe:'<i class="d-balcon"></i>',junior:'<i class="d-cloison"></i><i class="d-canape"></i>',rooftop:'<i class="d-terrasse"></i>'}[c.kind]||"");
   $("#couloir").innerHTML = `
+    <div class="dossier">
     <div class="plan-wrap">
       <div class="plan" role="group" aria-label="Plan de l'étage 1 : choisissez une chambre">
         ${chambres.map(c=>`<button type="button" class="rm rm-${c.kind}" data-room="${c.key}" style="--a:${c.m2}" aria-pressed="false" aria-label="Chambre ${c.num}, ${esc(c.court)}, ${c.m2} mètres carrés"><i class="d-fen"></i><i class="d-lit"></i>${decor(c)}<span class="cle-badge">Clé prise</span><span class="rm-lab"><span class="rm-n">${c.num}</span><b>${esc(c.court)}</b><small>${c.m2} m²</small></span></button>`).join("")}
@@ -958,6 +961,7 @@ function render(){
         <ul id="chPerks"></ul>
         <div class="prix"><b id="chPrix"></b><span>par nuit</span><button class="btn" type="button" id="takeBtn"></button></div>
       </div>
+    </div>
     </div>`;
   $("#cles").innerHTML = offers.map((o,i)=>`
     <article class="cle${o.dark?" noire":""}"><span class="bande" aria-hidden="true"></span>
